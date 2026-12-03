@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-04",
+  "batchId": "batch_2026-12-04_chatgpt",
+  "selectionText": "12/3最優先改訂にもとづく自律選定",
+  "articles": [
+    {
+      "candidateId": "job-comparison-when-you-like-the-work",
+      "order": 1,
+      "slug": "like-work-but-want-to-leave-company",
+      "title": "仕事は好きだけど会社を辞めたい。同じ職種で転職するか迷ったときの求人比較",
+      "workType": "new",
+      "branch": "article-factory/2026-12-04-job-comparison",
+      "prNumber": 307,
+      "prUrl": "https://github.com/nasagame8-del/naru-career/pull/307",
+      "headSha": "3325526c7348f1e17fab3ddb741e7998afe8317b",
+      "status": "DRAFT_PR",
+      "qa": {
+        "images": "four_webp_visual_and_size_verified",
+        "humanFactCheck": "pending",
+        "previewVisual": "pending",
+        "ci": {
+          "status": "in_progress",
+          "headSha": "3325526c7348f1e17fab3ddb741e7998afe8317b",
+          "validationRun": 47224600190,
+          "previewRun": 47224600192
+        }
+      }
+    }
+  ]
+}
