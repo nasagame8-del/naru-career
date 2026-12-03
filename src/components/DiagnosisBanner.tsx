@@ -75,7 +75,7 @@ export function DiagnosisBanner({ href, ctaFocus }: Props) {
   return (
     <aside
       aria-label="診断のご案内"
-      className="fixed bottom-0 left-0 right-0 md:bottom-6 md:left-auto md:right-6 md:w-[360px] z-40 animate-slide-up"
+      className="w-full md:w-[360px] shrink-0 animate-slide-up"
     >
       <div className="bg-surface border border-line shadow-lg md:rounded-lg p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:p-5 relative">
         <button
