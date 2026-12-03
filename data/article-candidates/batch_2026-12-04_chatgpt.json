@@ -1,0 +1,54 @@
+{
+  "batchId": "batch_2026-12-04_chatgpt",
+  "generatedAt": "2026-12-04T08:01:54+09:00",
+  "trigger": "cron",
+  "inventorySize": 84,
+  "nextArticleId": 87,
+  "candidates": [
+    {
+      "id": "job-comparison-when-you-like-the-work",
+      "title": "仕事は好きだけど会社を辞めたい。同じ職種で転職するか迷ったときの求人比較",
+      "primaryKeyword": "仕事は好きだけど会社を辞めたい",
+      "secondaryKeywords": [
+        "同じ職種 転職",
+        "求人 仕事内容 比較"
+      ],
+      "searchIntent": "compare",
+      "differenceFromExisting": "辞めたい理由の分解で止めず、同職種2件と近い別職種1件を比較し、未確認項目を面接質問にする。",
+      "reasonToWriteNow": "Google上位の判断ガイドを踏まえ、応募前に使える比較表を補う。経験者本人への追加取材なしに更新可能。",
+      "category": "業界解説",
+      "proposedSlug": "like-work-but-want-to-leave-company",
+      "riskFlags": [
+        "CANNIBALIZATION"
+      ],
+      "nearestExistingSlugs": [
+        "vaguely-want-to-quit",
+        "second-career-change-job-selection-axis",
+        "second-new-grad-april-entry-schedule"
+      ],
+      "searchEvidence": null,
+      "selectionEvidence": {
+        "gsc": "none",
+        "serp": "medium",
+        "trends": "unavailable",
+        "demandExpansions": "medium",
+        "clusterFit": "medium",
+        "originalAngle": true,
+        "cannibalizationRisk": "medium",
+        "checkedAt": "2026-12-04T08:01:54+09:00",
+        "notes": [
+          "選定1件：仕事は好きだけど会社を辞めたい（求人比較）。Google実検索12/4、広告外のQ&A・判断ガイド・動画を確認。共通は理由整理と異動・転職判断。確認範囲では同職種2件・近接職種1件を確認済/未確認と面接質問まで同じ表で比べる実例が見当たらない。架空例＋公的職業情報で継続更新可能。既存の原因整理とは役割分担（中程度の重複リスク、求人比較に限定）。独立新規、暫定本文85/100。応募・選考は契約終了の面接が#304でマージ済、入社前は配属質問が承諾記事と重複。転職エージェント追加なし。",
+          "主KWのGSC行・月間検索量未確認。"
+        ]
+      },
+      "blocked": false,
+      "blockedReasons": []
+    }
+  ],
+  "notes": [
+    "GSC確定11/17〜30 vs 11/3〜16：3276 vs3372表示（−2.8%）、71 vs98クリック（−27.6%）、CTR2.17% vs2.91%、平均10.74位 vs9.83位、Top3/10/20=6/49/77 vs10/46/81、可視143 vs137・新規65。run47209845355、master/Slack一致。12/1短期特需は確定窓外。",
+    "選定1件：仕事は好きだけど会社を辞めたい（求人比較）。Google実検索12/4、広告外のQ&A・判断ガイド・動画を確認。共通は理由整理と異動・転職判断。確認範囲では同職種2件・近接職種1件を確認済/未確認と面接質問まで同じ表で比べる実例が見当たらない。架空例＋公的職業情報で継続更新可能。既存の原因整理とは役割分担（中程度の重複リスク、求人比較に限定）。独立新規、暫定本文85/100。応募・選考は契約終了の面接が#304でマージ済、入社前は配属質問が承諾記事と重複。転職エージェント追加なし。",
+    "既存施策：通知書例文26表示/8クリックは同URL、契約更新しない伝え方は辞め方17/0と契約終了4/0、役割は区別。辞め方CTR変更は#306 Draftが担当、重複改稿なし。計測#303 Draft、指定日別比較の確定欠損・GA4は未確認。全体監査は別担当。",
+    "制作先：https://github.com/nasagame8-del/naru-career/pull/307"
+  ]
+}
