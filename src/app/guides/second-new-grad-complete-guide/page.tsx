@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FloatingTableOfContents } from "@/components/FloatingTableOfContents";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -306,6 +307,17 @@ function ArticleLink({
   );
 }
 
+const guideHeadings = {
+  basics: { id: "guide-basics", text: "第二新卒の基礎知識" },
+  worries: { id: "guide-worries", text: "今の会社で悩んでいる方へ" },
+  process: { id: "guide-process", text: "転職活動の進め方" },
+  it: { id: "guide-it", text: "第二新卒×IT転職" },
+  web: { id: "guide-web", text: "第二新卒×Web職種" },
+  trends: { id: "guide-trends", text: "知っておきたい採用トレンド用語集" },
+  experience: { id: "guide-experience", text: "実体験を読む" },
+  faq: { id: "guide-faq", text: "よくある質問" },
+};
+
 export default function GuideCompletePage() {
   const structuredData = buildStructuredData();
 
@@ -345,8 +357,8 @@ export default function GuideCompletePage() {
 
         {/* ── 第二新卒の基礎知識 ── */}
         <section className="mb-10">
-          <h2 className="text-lg font-bold mb-3 border-b-2 border-primary pb-2">
-            第二新卒の基礎知識
+          <h2 id={guideHeadings.basics.id} className="scroll-mt-6 text-lg font-bold mb-3 border-b-2 border-primary pb-2">
+            {guideHeadings.basics.text}
           </h2>
           <p className="text-sm text-ink-soft mb-4">
             まずは「第二新卒」の定義と、対象年齢の目安を押さえておきましょう。
@@ -360,8 +372,8 @@ export default function GuideCompletePage() {
 
         {/* ── 今の会社で悩んでいる方へ ── */}
         <section className="mb-10">
-          <h2 className="text-lg font-bold mb-3 border-b-2 border-primary pb-2">
-            今の会社で悩んでいる方へ
+          <h2 id={guideHeadings.worries.id} className="scroll-mt-6 text-lg font-bold mb-3 border-b-2 border-primary pb-2">
+            {guideHeadings.worries.text}
           </h2>
           <p className="text-sm text-ink-soft mb-4">
             「転職」という言葉が頭をよぎる前に、今の悩みを整理してみてください。同じモヤモヤを抱えていた僕の経験が、何かのヒントになるかもしれません。
@@ -375,8 +387,8 @@ export default function GuideCompletePage() {
 
         {/* ── 転職活動の進め方 ── */}
         <section className="mb-10">
-          <h2 className="text-lg font-bold mb-3 border-b-2 border-primary pb-2">
-            転職活動の進め方
+          <h2 id={guideHeadings.process.id} className="scroll-mt-6 text-lg font-bold mb-3 border-b-2 border-primary pb-2">
+            {guideHeadings.process.text}
           </h2>
           <p className="text-sm text-ink-soft mb-4">
             転職活動を「自己分析→書類→エージェント選び→面接→退職」の順で整理しました。順番に読んでも、気になるステップだけ読んでもOKです。
@@ -395,8 +407,8 @@ export default function GuideCompletePage() {
 
         {/* ── 第二新卒×IT転職 ── */}
         <section className="mb-10">
-          <h2 className="text-lg font-bold mb-3 border-b-2 border-primary pb-2">
-            第二新卒×IT転職
+          <h2 id={guideHeadings.it.id} className="scroll-mt-6 text-lg font-bold mb-3 border-b-2 border-primary pb-2">
+            {guideHeadings.it.text}
           </h2>
           <p className="text-sm text-ink-soft mb-4">
             IT/Web業界への未経験転職は、企業研究・面接・内定承諾・入社後準備まで段階ごとに確認すると迷いにくくなります。
@@ -410,8 +422,8 @@ export default function GuideCompletePage() {
 
         {/* ── 第二新卒×Web職種 ── */}
         <section className="mb-10">
-          <h2 className="text-lg font-bold mb-3 border-b-2 border-primary pb-2">
-            第二新卒×Web職種
+          <h2 id={guideHeadings.web.id} className="scroll-mt-6 text-lg font-bold mb-3 border-b-2 border-primary pb-2">
+            {guideHeadings.web.text}
           </h2>
           <p className="text-sm text-ink-soft mb-4">
             Web業界の全体像を入口に、マーケター・ディレクター・会社タイプ・実体験へ役割を分けています。
@@ -425,8 +437,8 @@ export default function GuideCompletePage() {
 
         {/* ── 採用トレンド用語集 ── */}
         <section className="mb-10">
-          <h2 className="text-lg font-bold mb-3 border-b-2 border-primary pb-2">
-            知っておきたい採用トレンド用語集
+          <h2 id={guideHeadings.trends.id} className="scroll-mt-6 text-lg font-bold mb-3 border-b-2 border-primary pb-2">
+            {guideHeadings.trends.text}
           </h2>
           <p className="text-sm text-ink-soft mb-4">
             転職活動中に出会う採用手法の新しい用語をまとめました。知っているだけで選考の場面で有利になることがあります。
@@ -449,8 +461,8 @@ export default function GuideCompletePage() {
 
         {/* ── 実体験を読む ── */}
         <section className="mb-10">
-          <h2 className="text-lg font-bold mb-3 border-b-2 border-primary pb-2">
-            実体験を読む
+          <h2 id={guideHeadings.experience.id} className="scroll-mt-6 text-lg font-bold mb-3 border-b-2 border-primary pb-2">
+            {guideHeadings.experience.text}
           </h2>
           <p className="text-sm text-ink-soft mb-4">
             飲食業界からIT/Web業界へ転職した僕のリアルな体験談です。成功も失敗も、できるだけ正直に書いています。
@@ -464,8 +476,8 @@ export default function GuideCompletePage() {
 
         {/* ── FAQ ── */}
         <section className="mb-10">
-          <h2 className="text-lg font-bold mb-3 border-b-2 border-primary pb-2">
-            よくある質問
+          <h2 id={guideHeadings.faq.id} className="scroll-mt-6 text-lg font-bold mb-3 border-b-2 border-primary pb-2">
+            {guideHeadings.faq.text}
           </h2>
           <div className="border border-line rounded-lg divide-y divide-line">
             {faqData.map((faq) => (
@@ -484,6 +496,7 @@ export default function GuideCompletePage() {
           </div>
         </section>
       </div>
+      <FloatingTableOfContents headings={Object.values(guideHeadings)} />
     </>
   );
 }

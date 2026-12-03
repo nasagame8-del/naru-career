@@ -11,6 +11,7 @@ import { EditorialSidebar } from "@/components/EditorialSidebar";
 import { MobileCareerCTA } from "@/components/MobileCareerCTA";
 import { FAQSection } from "@/components/FAQSection";
 import { ShareButtons } from "@/components/ShareButtons";
+import { FloatingTableOfContents } from "@/components/FloatingTableOfContents";
 import { TableOfContents } from "@/components/TableOfContents";
 import {
   ArticleJsonLd,
@@ -356,14 +357,16 @@ export default async function ArticlePage(props: {
         </div>
       </div>
 
-      <DiagnosisBanner
-        href={
-          article.category === "エージェント比較" || article.cta_agents.length > 0
-            ? "/agent-diagnosis"
-            : "/shindan"
-        }
-        ctaFocus={article.ctaFocus || undefined}
-      />
+      <FloatingTableOfContents key={slug} headings={article.headings}>
+        <DiagnosisBanner
+          href={
+            article.category === "エージェント比較" || article.cta_agents.length > 0
+              ? "/agent-diagnosis"
+              : "/shindan"
+          }
+          ctaFocus={article.ctaFocus || undefined}
+        />
+      </FloatingTableOfContents>
     </>
   );
 }
