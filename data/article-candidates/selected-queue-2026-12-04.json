@@ -12,18 +12,19 @@
       "branch": "article-factory/2026-12-04-job-comparison",
       "prNumber": 307,
       "prUrl": "https://github.com/nasagame8-del/naru-career/pull/307",
-      "headSha": "3325526c7348f1e17fab3ddb741e7998afe8317b",
+      "headSha": "9487310920745922125f676d6ac4a5f1fe39127c",
       "status": "PREVIEW_READY",
       "qa": {
         "images": "four_webp_visual_and_size_verified",
         "humanFactCheck": "pending",
-        "previewVisual": "assistant_desktop_pass_human_pending",
+        "previewVisual": "assistant_body_emphasis_verified_human_pending",
         "ci": {
           "status": "success",
-          "headSha": "3325526c7348f1e17fab3ddb741e7998afe8317b",
-          "validationRun": 47224600190,
-          "previewRun": 47224600192
-        }
+          "headSha": "9487310920745922125f676d6ac4a5f1fe39127c",
+          "validationRun": 47327139256,
+          "previewRun": 47327139249
+        },
+        "mobileListing": "pending"
       },
       "previewUrl": "https://naru-pr-307-preview.broad-fuchsia.workers.dev/articles/like-work-but-want-to-leave-company"
     }
