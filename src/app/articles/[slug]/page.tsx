@@ -73,7 +73,6 @@ export default async function ArticlePage(props: {
   if (!getArticleSlugs().includes(slug)) notFound();
 
   const article = await getArticle(slug);
-  const summaryPoints = article.summary.filter((point) => point.trim() !== "");
   const contextualAd = article.sidebarAd && shouldShowMobileArticleAd(slug)
     ? getContextualMobileAd(slug, article.contentHtml) : null;
   const allArticles = getAllArticleMetas();
@@ -156,9 +155,7 @@ export default async function ArticlePage(props: {
             </div>
 
             <p className="text-ink-soft leading-relaxed mb-8">
-              {summaryPoints.length === 0 && article.excerpt ? (
-                <mark className="article-highlight"><strong>{article.excerpt}</strong></mark>
-              ) : article.excerpt}
+              {article.excerpt}
             </p>
 
             {(article.heroImagePath || article.cardImagePath) && (
@@ -200,16 +197,12 @@ export default async function ArticlePage(props: {
             )}
 
 
-            {summaryPoints.length > 0 && (
+            {article.summary.length > 0 && (
               <LabeledBox label="この記事で分かること" className="mt-6 mb-5">
                 <ul>
-                  {summaryPoints.map((point, i) => (
+                  {article.summary.map((point, i) => (
                     <li key={i} className="text-[15px]">
-                      {i === 0 ? (
-                        <mark className="article-highlight">
-                          {summaryPoints.length === 1 ? <strong>{point}</strong> : point}
-                        </mark>
-                      ) : i === 1 ? <strong>{point}</strong> : point}
+                      {point}
                     </li>
                   ))}
                 </ul>

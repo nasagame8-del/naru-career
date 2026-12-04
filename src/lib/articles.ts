@@ -6,6 +6,7 @@ import { remark } from "remark";
 import html from "remark-html";
 import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
+import { articleBodyEmphasis, remarkArticleBodyEmphasis } from "./article-body-emphasis";
 import { GLOSSARY_MATCHERS } from "./glossary-links";
 
 const articlesDir = path.join(process.cwd(), "content", "articles");
@@ -81,9 +82,10 @@ export function convertBoldMarkers(markdown: string): string {
  * プレースホルダ変換の結果が実際にどうレンダリングされるかをテストから確認できるよう、
  * `getArticle` と同じ経路をここに切り出している。
  */
-export async function renderArticleMarkdown(markdown: string): Promise<string> {
+export async function renderArticleMarkdown(markdown: string, emphasis?: readonly string[]): Promise<string> {
   const result = await remark()
     .use(remarkGfm)
+    .use(remarkArticleBodyEmphasis, emphasis)
     .use(remarkBreaks)
     .use(html, { sanitize: false })
     .process(markdown);
@@ -324,7 +326,7 @@ export async function getArticle(slug: string): Promise<Article> {
   );
 
   // h2見出しを抽出し、IDを付与
-  let htmlStr = await renderArticleMarkdown(processedContent);
+  let htmlStr = await renderArticleMarkdown(processedContent, articleBodyEmphasis(slug));
   // Retired RPG diagnosis CTAs embedded in older Markdown/HTML must not render.
   const rpgLink = /<a\b[^>]*\bhref=["'](?:https:\/\/naru-career\.com)?\/shindan(?:[/?#][^"']*)?["']/i;
   htmlStr = htmlStr.replace(/<blockquote\b[^>]*>[\s\S]*?<\/blockquote>/gi, (block) => rpgLink.test(block) ? "" : block);
