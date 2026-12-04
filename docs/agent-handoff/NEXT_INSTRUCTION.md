@@ -112,3 +112,7 @@ User requested implementation using the Xserver readability article as reference
 ## USER-REWRITE-PUBLISH-20261126
 
 ユーザー「本番反映まで持って行って」により、PR #295〜#298の本番公開を承認。対象記事のプレビューとCIを確認し、対象headを指定してPR経由でマージする。Cloudflare本番デプロイと対象4記事の表示を確認する。
+
+## USER-NEW-QUERY-20261204
+
+承認された新規クエリ施策を進める。「業務委託から正社員」は既刊記事が同じ意図を扱うため既刊へ集約する。「離職後の最初の7日間」は専用ブランチとDraft PRで原稿を準備する。提携の相談導線は受け入れ条件・申込先を確認して設定する。

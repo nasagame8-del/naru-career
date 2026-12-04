@@ -958,3 +958,14 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - contractor-paid-leave-overtime: 報酬の計算方法別に契約の確認箇所を追加
 - 確認: 差分の空白チェックと本文内リンクの到達先を確認。Cloudflareの表示確認はPRで行う
 - 次の作業: 記事ごとのプレビューを確認し、公開判断へ進む
+
+## USER-NEW-QUERY-20261204
+
+- reportId / completedInstructionId: USER-NEW-QUERY-20261204
+- status: 原稿作成済み、画像未添付
+- branch: codex/after-resignation-first-week
+- 変更ファイル: content/articles/after-resignation-first-week.md と進行記録
+- 本文: 退職済み20代を対象に、職種未定と職種決定済みの初週を表で整理。
+- 既刊との照合: 業務委託から正社員への応募書類・面接は contractor-contract-end-interview-reason が扱うため新規URLを作らない。
+- 確認: frontmatterの読み込み、本文内のリンク先がmasterに存在することを確認。
+- 残作業: 画像4枚、プレビュー確認、実公開日に合わせた日付確定、提携導線の受け入れ条件と申込先の確認。
