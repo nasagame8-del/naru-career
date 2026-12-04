@@ -120,3 +120,7 @@ User requested implementation using the Xserver readability article as reference
 ## USER-ARTICLE310-PUBLISH-20261204
 
 ユーザーのNARU公開までの委任と今回の画像制作依頼に基づき、PR #310に記事画像4枚と本文の強調を追加する。記事QA・Cloudflareプレビュー確認後、PR経由で本番公開する。
+
+## USER-ARTICLE310-COVER-20261204
+
+ユーザーの「アイキャッチやり直し」に基づき、対象記事のアイキャッチを差し替え、PRとCloudflareプレビューを経て本番公開する。

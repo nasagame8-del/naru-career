@@ -978,3 +978,11 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - 差分: 記事画像4枚、本文の画像参照3件、本文内の太字とマーカー。
 - 検証: ローカル記事QAとGitHub Actionsで確認。
 - 残件: Cloudflare本番反映の確認。キャリアクエストの申込先確定後に相談導線を接続。
+
+## USER-ARTICLE310-COVER-20261204
+
+- reportId / completedInstructionId: USER-ARTICLE310-COVER-20261204
+- branch: codex/after-resignation-cover
+- status: アイキャッチ再制作済み
+- 差分: 対象カードのWebPと編集メモ。記事画像QA通過。
+- 次の確認: Cloudflareプレビューと本番で差し替えを確認。
