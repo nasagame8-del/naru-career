@@ -116,3 +116,7 @@ User requested implementation using the Xserver readability article as reference
 ## USER-NEW-QUERY-20261204
 
 承認された新規クエリ施策を進める。「業務委託から正社員」は既刊記事が同じ意図を扱うため既刊へ集約する。「離職後の最初の7日間」は専用ブランチとDraft PRで原稿を準備する。提携の相談導線は受け入れ条件・申込先を確認して設定する。
+
+## USER-ARTICLE310-PUBLISH-20261204
+
+ユーザーのNARU公開までの委任と今回の画像制作依頼に基づき、PR #310に記事画像4枚と本文の強調を追加する。記事QA・Cloudflareプレビュー確認後、PR経由で本番公開する。

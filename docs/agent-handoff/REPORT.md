@@ -969,3 +969,12 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - 既刊との照合: 業務委託から正社員への応募書類・面接は contractor-contract-end-interview-reason が扱うため新規URLを作らない。
 - 確認: frontmatterの読み込み、本文内のリンク先がmasterに存在することを確認。
 - 残作業: 画像4枚、プレビュー確認、実公開日に合わせた日付確定、提携導線の受け入れ条件と申込先の確認。
+
+## USER-ARTICLE310-PUBLISH-20261204
+
+- reportId / completedInstructionId: USER-ARTICLE310-PUBLISH-20261204
+- branch: codex/after-resignation-first-week
+- status: 画像・本文反映済み
+- 差分: 記事画像4枚、本文の画像参照3件、本文内の太字とマーカー。
+- 検証: ローカル記事QAとGitHub Actionsで確認。
+- 残件: Cloudflare本番反映の確認。キャリアクエストの申込先確定後に相談導線を接続。
