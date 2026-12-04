@@ -323,14 +323,13 @@ h1 {
   line-height: 1.7;
 }
 
-/* 同じマーカーを要約と、本文内で編集者が指定した箇所に使用する。 */
+/* 本文内で編集者が指定した箇所に蛍光ペン風の線を引く。 */
 .prose mark {
   background: linear-gradient(transparent 60%, var(--amber-soft) 60%);
   color: inherit;
   font-weight: 700;
 }
 
-.article-highlight,
 .prose.article-reading mark {
   background: linear-gradient(transparent 60%, #f7e2a3 60%, #f7e2a3 92%, transparent 92%);
   color: var(--ink);
