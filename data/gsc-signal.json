@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-03T21:45:24.816Z",
+  "generatedAt": "2026-12-04T11:14:16.890Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-11-17",
-    "endDate": "2026-11-30"
+    "startDate": "2026-11-18",
+    "endDate": "2026-12-01"
   },
   "previousRange": {
-    "startDate": "2026-11-03",
-    "endDate": "2026-11-16"
+    "startDate": "2026-11-04",
+    "endDate": "2026-11-17"
   },
   "visibleQueryCounts": {
-    "current": 143,
+    "current": 152,
     "previous": 137,
-    "new": 65
+    "new": 73
   },
   "positionBuckets": {
     "current": {
-      "top3": 6,
-      "top10": 49,
-      "top20": 77
+      "top3": 7,
+      "top10": 55,
+      "top20": 85
     },
     "previous": {
       "top3": 10,
@@ -29,6 +29,16 @@
     }
   },
   "querySignals": [
+    {
+      "query": "バックドアエコノミーとは",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
+      "query": "バックドアエコノミー",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
     {
       "query": "労働条件通知書 内定承諾前 メール",
       "positionBand": "11-20",
@@ -50,22 +60,12 @@
       "signal": "quick_win"
     },
     {
-      "query": "正社員から業務委託に変更",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
       "query": "業務委託 急に辞める",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 契約更新しない 伝え方",
-      "positionBand": "11-20",
-      "signal": "quick_win"
-    },
-    {
-      "query": "業務委託 辞め方",
+      "query": "正社員から業務委託に変更",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -75,27 +75,22 @@
       "signal": "quick_win"
     },
     {
+      "query": "業務委託 辞め方",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
       "query": "業務委託 切られる",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "doda dodax 違い",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
-      "query": "業務委託 辞める 何日前",
-      "positionBand": "4-10",
+      "query": "業務委託 契約更新しない 伝え方",
+      "positionBand": "11-20",
       "signal": "quick_win"
     },
     {
       "query": "労働条件通知書 欲しい メール例文",
-      "positionBand": "4-10",
-      "signal": "rising"
-    },
-    {
-      "query": "業務委託 辞める時 言い方",
       "positionBand": "4-10",
       "signal": "rising"
     },
@@ -110,6 +105,16 @@
       "signal": "rising"
     },
     {
+      "query": "アルムナイ 例",
+      "positionBand": "21-40",
+      "signal": "rising"
+    },
+    {
+      "query": "フリーランス 契約解除",
+      "positionBand": "41+",
+      "signal": "rising"
+    },
+    {
       "query": "フリーランス 未払い 契約書なし",
       "positionBand": "41+",
       "signal": "rising"
@@ -121,7 +126,7 @@
     },
     {
       "query": "内定 労働条件通知書 ない",
-      "positionBand": "11-20",
+      "positionBand": "21-40",
       "signal": "rising"
     },
     {
@@ -140,31 +145,26 @@
       "signal": "rising"
     },
     {
-      "query": "業務委託 クビ",
+      "query": "業務委託 出社",
       "positionBand": "11-20",
       "signal": "rising"
     },
     {
-      "query": "業務委託 切られる",
+      "query": "バックドアエコノミーとは",
       "positionBand": "4-10",
-      "signal": "rising"
-    },
-    {
-      "query": "業務委託 正社員",
-      "positionBand": "11-20",
       "signal": "new"
     }
   ],
   "pageSignals": [
     {
-      "page": "/articles/job-change-timing-3months",
-      "positionBand": "21-40",
+      "page": "/articles/backdoor-economy",
+      "positionBand": "4-10",
       "signal": "new"
     },
     {
-      "page": "/articles/company-reputation-search-reality",
-      "positionBand": "11-20",
-      "signal": "new"
+      "page": "/articles/job-change-timing-3months",
+      "positionBand": "21-40",
+      "signal": "rising"
     },
     {
       "page": "/articles/job-change-timing-3months",
@@ -189,7 +189,12 @@
     {
       "page": "/articles/alumni-hiring",
       "positionBand": "21-40",
-      "signal": "new"
+      "signal": "rising"
+    },
+    {
+      "page": "/articles/business-outsourcing-conversion-risk",
+      "positionBand": "4-10",
+      "signal": "rising"
     },
     {
       "page": "/articles/business-outsourcing-conversion-risk",
@@ -210,11 +215,6 @@
       "page": "/articles/contractor-no-written-contract",
       "positionBand": "11-20",
       "signal": "rising"
-    },
-    {
-      "page": "/articles/employee-contractor-pay-comparison",
-      "positionBand": "4-10",
-      "signal": "new"
     },
     {
       "page": "/articles/employee-contractor-pay-comparison",
