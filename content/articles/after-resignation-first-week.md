@@ -61,3 +61,5 @@ note_published: false
 ### 参考資料
 
 - [厚生労働省 マイジョブ・カード「転職活動はいつから始めるのが理想的？」](https://www.job-card.mhlw.go.jp/column/incumbent/jobchange)
+
+[//]: # (アイキャッチ見出し 退職後、最初の7日間)
