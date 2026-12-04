@@ -323,13 +323,37 @@ h1 {
   line-height: 1.7;
 }
 
-/* 蛍光ペン風ハイライト */
+/* 同じマーカーを要約と、本文内で編集者が指定した箇所に使用する。 */
 .prose mark {
   background: linear-gradient(transparent 60%, var(--amber-soft) 60%);
   color: inherit;
   font-weight: 700;
-  padding: 0 0.125em;
 }
+
+.article-highlight,
+.prose.article-reading mark {
+  background: linear-gradient(transparent 60%, #f7e2a3 60%, #f7e2a3 92%, transparent 92%);
+  color: var(--ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (max-width: 639px) {
+  .prose.article-reading {
+    font-size: 17px;
+    line-height: 1.78;
+  }
+
+  .article-reading p:not(:where(blockquote *, .not-prose *)) {
+    margin-bottom: 18px;
+  }
+
+  .article-reading h2 {
+    font-size: 20px;
+    line-height: 1.46;
+  }
+}
+
 
 .prose a:not(.cta-button) {
   color: var(--primary);
