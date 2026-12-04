@@ -73,6 +73,7 @@ export default async function ArticlePage(props: {
   if (!getArticleSlugs().includes(slug)) notFound();
 
   const article = await getArticle(slug);
+  const summaryPoints = article.summary.filter((point) => point.trim() !== "");
   const contextualAd = article.sidebarAd && shouldShowMobileArticleAd(slug)
     ? getContextualMobileAd(slug, article.contentHtml) : null;
   const allArticles = getAllArticleMetas();
@@ -155,7 +156,9 @@ export default async function ArticlePage(props: {
             </div>
 
             <p className="text-ink-soft leading-relaxed mb-8">
-              {article.excerpt}
+              {summaryPoints.length === 0 && article.excerpt ? (
+                <mark className="article-highlight"><strong>{article.excerpt}</strong></mark>
+              ) : article.excerpt}
             </p>
 
             {(article.heroImagePath || article.cardImagePath) && (
@@ -197,12 +200,16 @@ export default async function ArticlePage(props: {
             )}
 
 
-            {article.summary.length > 0 && (
+            {summaryPoints.length > 0 && (
               <LabeledBox label="この記事で分かること" className="mt-6 mb-5">
                 <ul>
-                  {article.summary.map((point, i) => (
+                  {summaryPoints.map((point, i) => (
                     <li key={i} className="text-[15px]">
-                      {point}
+                      {i === 0 ? (
+                        <mark className="article-highlight">
+                          {summaryPoints.length === 1 ? <strong>{point}</strong> : point}
+                        </mark>
+                      ) : i === 1 ? <strong>{point}</strong> : point}
                     </li>
                   ))}
                 </ul>
@@ -218,7 +225,7 @@ export default async function ArticlePage(props: {
             <TableOfContents headings={article.headings} />
 
             <ArticleBody
-              className="prose"
+              className="prose article-reading"
               style={{ "--category-color": theme.cssColor } as React.CSSProperties}
               contentHtml={article.contentHtml}
               widgets={ARTICLE_WIDGETS[slug] ?? []}
