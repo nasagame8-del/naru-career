@@ -1,39 +1,34 @@
 {
-  "generatedAt": "2026-12-05T03:48:07.841Z",
+  "generatedAt": "2026-12-06T03:27:27.380Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-11-18",
-    "endDate": "2026-12-01"
+    "startDate": "2026-11-19",
+    "endDate": "2026-12-02"
   },
   "previousRange": {
-    "startDate": "2026-11-04",
-    "endDate": "2026-11-17"
+    "startDate": "2026-11-05",
+    "endDate": "2026-11-18"
   },
   "visibleQueryCounts": {
-    "current": 152,
-    "previous": 137,
-    "new": 73
+    "current": 159,
+    "previous": 146,
+    "new": 70
   },
   "positionBuckets": {
     "current": {
-      "top3": 7,
+      "top3": 8,
       "top10": 55,
       "top20": 85
     },
     "previous": {
-      "top3": 10,
-      "top10": 46,
-      "top20": 81
+      "top3": 9,
+      "top10": 52,
+      "top20": 86
     }
   },
   "querySignals": [
-    {
-      "query": "バックドアエコノミーとは",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
     {
       "query": "バックドアエコノミー",
       "positionBand": "4-10",
@@ -50,22 +45,17 @@
       "signal": "quick_win"
     },
     {
-      "query": "労働条件通知書 内定承諾前",
-      "positionBand": "11-20",
-      "signal": "quick_win"
-    },
-    {
       "query": "労働条件通知書 内定承諾前 貰えない",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 急に辞める",
-      "positionBand": "4-10",
+      "query": "労働条件通知書 内定承諾前",
+      "positionBand": "11-20",
       "signal": "quick_win"
     },
     {
-      "query": "正社員から業務委託に変更",
+      "query": "業務委託 急に辞める",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -80,12 +70,22 @@
       "signal": "quick_win"
     },
     {
+      "query": "業務委託 契約更新しない 伝え方",
+      "positionBand": "11-20",
+      "signal": "quick_win"
+    },
+    {
       "query": "業務委託 切られる",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 契約更新しない 伝え方",
+      "query": "doda dodax 違い",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
+      "query": "失業手当 業務委託",
       "positionBand": "11-20",
       "signal": "quick_win"
     },
@@ -95,7 +95,17 @@
       "signal": "rising"
     },
     {
+      "query": "業務委託 辞める時 言い方",
+      "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
       "query": "doda dodax 違い",
+      "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
+      "query": "dodax doda違い",
       "positionBand": "4-10",
       "signal": "rising"
     },
@@ -130,22 +140,12 @@
       "signal": "rising"
     },
     {
-      "query": "失業手当 業務委託",
+      "query": "失業保険 業務委託",
       "positionBand": "11-20",
       "signal": "rising"
     },
     {
-      "query": "業務 委託 から 正社員",
-      "positionBand": "41+",
-      "signal": "rising"
-    },
-    {
-      "query": "業務 委託 契約 終了",
-      "positionBand": "41+",
-      "signal": "rising"
-    },
-    {
-      "query": "業務委託 出社",
+      "query": "失業手当 業務委託",
       "positionBand": "11-20",
       "signal": "rising"
     },
@@ -162,19 +162,14 @@
       "signal": "new"
     },
     {
-      "page": "/articles/job-change-timing-3months",
-      "positionBand": "21-40",
+      "page": "/agent-diagnosis",
+      "positionBand": "4-10",
       "signal": "rising"
     },
     {
       "page": "/articles/job-change-timing-3months",
       "positionBand": "21-40",
-      "signal": "new"
-    },
-    {
-      "page": "/articles/vaguely-want-to-quit",
-      "positionBand": "11-20",
-      "signal": "new"
+      "signal": "rising"
     },
     {
       "page": "/articles/agent-comparison-2026",
@@ -185,6 +180,11 @@
       "page": "/articles/agent-free-and-cancel",
       "positionBand": "4-10",
       "signal": "rising"
+    },
+    {
+      "page": "/articles/agent-referral-vs-self-apply",
+      "positionBand": "4-10",
+      "signal": "new"
     },
     {
       "page": "/articles/alumni-hiring",
@@ -212,9 +212,9 @@
       "signal": "new"
     },
     {
-      "page": "/articles/contractor-no-written-contract",
-      "positionBand": "11-20",
-      "signal": "rising"
+      "page": "/articles/disguised-contracting-freelance-difference",
+      "positionBand": "1-3",
+      "signal": "new"
     },
     {
       "page": "/articles/employee-contractor-pay-comparison",
