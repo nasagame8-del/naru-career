@@ -13,10 +13,10 @@
       "prNumber": 307,
       "prUrl": "https://github.com/nasagame8-del/naru-career/pull/307",
       "headSha": "9487310920745922125f676d6ac4a5f1fe39127c",
-      "status": "PREVIEW_READY",
+      "status": "PUBLISHED",
       "qa": {
         "images": "four_webp_visual_and_size_verified",
-        "humanFactCheck": "pending",
+        "humanFactCheck": "approved_same_head",
         "previewVisual": "assistant_body_emphasis_verified_human_approved_same_head",
         "ci": {
           "status": "success",
@@ -24,14 +24,26 @@
           "validationRun": 47327139256,
           "previewRun": 47327139249
         },
-        "mobileListing": "pending",
+        "mobileListing": "verified_320px_390px",
         "previewApproval": {
           "date": "2026-12-05",
           "source": "user_chat",
           "headSha": "9487310920745922125f676d6ac4a5f1fe39127c"
-        }
+        },
+        "humanFactCheckEvidence": "https://github.com/nasagame8-del/naru-career/pull/307#issuecomment-7457978639"
       },
-      "previewUrl": "https://naru-pr-307-preview.broad-fuchsia.workers.dev/articles/like-work-but-want-to-leave-company"
+      "previewUrl": "https://naru-pr-307-preview.broad-fuchsia.workers.dev/articles/like-work-but-want-to-leave-company",
+      "publication": {
+        "publishedDateJst": "2026-12-06",
+        "mergedAt": "2026-12-06T13:13:00Z",
+        "productionRun": 47653677099,
+        "url": "https://naru-career.com/articles/like-work-but-want-to-leave-company",
+        "measurementDays": [
+          7,
+          28,
+          90
+        ]
+      }
     }
   ]
 }
