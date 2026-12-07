@@ -49,9 +49,6 @@ export function Footer() {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 .279c4.623 0 10.953-.235 15.498-.117 6.099.156 8.39 2.813 8.468 9.374.077 3.71 0 14.335 0 14.335h-6.598c0-9.296.04-10.83 0-13.759-.078-2.578-.814-3.807-2.795-4.041-2.097-.235-7.975-.04-7.975-.04v17.84H0Z" /></svg>
           </a>
         </div>
-        <p className="text-xs text-white/80 mt-4">
-          ※ 当サイトは一部アフィリエイト広告を利用しています。
-        </p>
         <p className="text-xs text-white/80 mt-2">
           &copy; {new Date().getFullYear()} NARU
         </p>
