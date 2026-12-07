@@ -1005,3 +1005,11 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - 長文表はスマホのみ行単位で縦積み。短文・数値表は列を維持。行・列見出しのHTMLを保持。
 - TimeRex導線は既存2記事のみ、比較・応募手順の直後に移す。リンク先と提供者は従前どおり。
 - ローカルのテスト・型チェック・ESLint・Next.jsビルドの結果を確認。端末確認とCloudflareプレビューはPRで追跡する。
+
+## 2026-12-07: 縦積み表のみ切り戻し
+
+- reportId / completedInstructionId: USER-NARU-STOP-STACKED-TABLE-20261207
+- status: READY_FOR_PREVIEW
+- branch: `ui/restore-comparison-table-grid-20261207`
+- #317の本文14px・23.8px行高・20px段落間隔と承認済み2記事のCTA位置は保持。表レンダリングと専用スタイルだけを従来の横並びへ戻す。
+- 今回は第二案の実装を行わない。テストとCloudflare公開確認をPRで追跡。

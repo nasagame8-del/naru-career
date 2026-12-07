@@ -136,3 +136,7 @@ User requested implementation using the Xserver readability article as reference
 ## USER-NARU-MOBILE-READING-20261207
 
 ユーザー依頼に基づき、経営ハッカー実測の本文文字組み、スマホの長文表の縦積み、承認済み2記事の相談CTAの見た目と位置を改善する。記事本文・URL・著者・検索メタデータ・予約先・掲載対象は維持。専用UI PRとCloudflareプレビューを使い、端末幅と通常の公開条件を検証する。master直接pushなし。
+
+## USER-NARU-STOP-STACKED-TABLE-20261207
+
+ユーザーの訂正「それはなし。もっと見づらい」に基づき、#317の表変更だけを切り戻す。経営ハッカーを参考にした本文の文字組み、既存2記事のCTA、URL・記事内容・著者は維持。新しい表は提案のみ。専用UI PRで同headのCloudflareプレビューを確認してから本番へ反映し、公開URLで確認する。
