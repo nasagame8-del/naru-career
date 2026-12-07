@@ -14,10 +14,6 @@ import {
   naruArticleUrl,
   NARU_TOP_URL,
   SURVEY_URL,
-  YUMECAREER_TYPE_IDS,
-  YUMECAREER_URL,
-  AFFILIATE_DISCLOSURE,
-  getAffiliateCTAForType,
 } from "../_lib/cta-data";
 
 const SITE_URL = "https://naru-career.com";
@@ -78,8 +74,6 @@ export default function ResultContent({
   const shareUrl = `${SITE_URL}/shindan?utm_source=x&utm_medium=share&utm_campaign=shindan_result`;
   const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
   const articles = getArticlesForType(typeId);
-  const showYumecareer = YUMECAREER_TYPE_IDS.has(typeId);
-  const affiliateCTA = getAffiliateCTAForType(typeId);
   const [instaState, setInstaState] = useState<
     "idle" | "loading" | "shared" | "downloaded" | "error"
   >("idle");
@@ -262,51 +256,6 @@ export default function ResultContent({
               アンケートに回答する →
             </a>
           </div>
-
-          {/* ── ユメキャリCTA(営業系タイプのみ) ── */}
-          {showYumecareer && (
-            <div className="cta-yumecareer">
-              <div className="cta-yumecareer-body">
-                <div className="cta-yumecareer-badge">PR</div>
-                <h3 className="cta-yumecareer-title">ユメキャリ</h3>
-                <p className="cta-yumecareer-desc">
-                  人事経験者の運営を掲げる、20〜30代向けの転職エージェントです（厚生労働大臣許可事業者）
-                </p>
-                <a
-                  className="cta-yumecareer-btn"
-                  href={YUMECAREER_URL}
-                  target="_blank"
-                  rel="nofollow noopener noreferrer"
-                  onClick={() => trackEvent("cta_yumecareer")}
-                >
-                  詳細を見る
-                </a>
-              </div>
-              <p className="cta-affiliate-disclosure">{AFFILIATE_DISCLOSURE}</p>
-            </div>
-          )}
-
-          {affiliateCTA && (
-            <div className="cta-yumecareer">
-              <div className="cta-yumecareer-body">
-                <div className="cta-yumecareer-badge">PR</div>
-                <h3 className="cta-yumecareer-title">{affiliateCTA.name}</h3>
-                <p className="cta-yumecareer-desc">
-                  {affiliateCTA.desc}
-                </p>
-                <a
-                  className="cta-yumecareer-btn"
-                  href={affiliateCTA.url}
-                  target="_blank"
-                  rel="nofollow sponsored noopener noreferrer"
-                  onClick={() => trackEvent(affiliateCTA.eventName)}
-                >
-                  詳細を見る
-                </a>
-              </div>
-              <p className="cta-affiliate-disclosure">{AFFILIATE_DISCLOSURE}</p>
-            </div>
-          )}
         </div>
 
         {/* ── もう一度診断する ── */}

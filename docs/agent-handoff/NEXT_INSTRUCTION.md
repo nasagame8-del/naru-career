@@ -124,3 +124,7 @@ User requested implementation using the Xserver readability article as reference
 ## USER-ARTICLE310-COVER-20261204
 
 ユーザーの「アイキャッチやり直し」に基づき、対象記事のアイキャッチを差し替え、PRとCloudflareプレビューを経て本番公開する。
+
+## USER-AFFILIATE-REMOVE-20261207
+
+ユーザーの「今日切り替えしたい」「アフィリエイトリンク全部剥がしてほしい」に基づき、公開サイト上の成果報酬リンク・バナー・計測画像・専用CTAの停止に限り、専用PR、通常の検証、head固定マージ、Cloudflare本番検証を許可。記事URL・著者・検索メタデータ・通常の出典と内部リンク・GA4・AdSenseは維持。相談予約リンクの公開と法人表記・権限移管は本PRに含めない。master直接push・Claudeタスクなし。

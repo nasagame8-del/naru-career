@@ -1,3 +1,4 @@
+import { stripAffiliateMarkup } from "./strip-affiliate-markup";
 import { getArticleAd, type ArticleAd } from "./article-ads";
 import fs from "fs";
 import path from "path";
@@ -287,15 +288,12 @@ export async function getArticle(slug: string): Promise<Article> {
 
   // Process CTA placeholders before markdown rendering
   const ctaRegistry = getCTARegistry();
-  let processedContent = convertBoldMarkers(convertLabeledBoxes(content)).replace(
+  let processedContent = convertBoldMarkers(convertLabeledBoxes(stripAffiliateMarkup(content))).replace(
     /\[CTA_BUTTON:(\w+)\]/g,
     (_match, key: string) => {
       const cta = ctaRegistry[key];
-      if (!cta) return "";
-      const href = cta.url || "#";
-      const relAttr = cta.affiliate === false ? "nofollow" : "nofollow sponsored";
-      const noteText = cta.affiliate === false ? "" : `<span class="cta-note" aria-label="広告">広告（PR）</span>`;
-      return `<a href="${href}" class="cta-button" rel="${relAttr}" target="_blank">${cta.cta_text}（${cta.name}）</a>${noteText}`;
+      if (cta?.affiliate !== false || !cta.url) return "";
+      return `<a href="${cta.url}" class="cta-button" rel="nofollow noopener noreferrer" target="_blank">${cta.cta_text}（${cta.name}）</a>`;
     }
   );
 
@@ -326,7 +324,7 @@ export async function getArticle(slug: string): Promise<Article> {
   );
 
   // h2見出しを抽出し、IDを付与
-  let htmlStr = await renderArticleMarkdown(processedContent, articleBodyEmphasis(slug));
+  let htmlStr = stripAffiliateMarkup(await renderArticleMarkdown(processedContent, articleBodyEmphasis(slug)));
   // Retired RPG diagnosis CTAs embedded in older Markdown/HTML must not render.
   const rpgLink = /<a\b[^>]*\bhref=["'](?:https:\/\/naru-career\.com)?\/shindan(?:[/?#][^"']*)?["']/i;
   htmlStr = htmlStr.replace(/<blockquote\b[^>]*>[\s\S]*?<\/blockquote>/gi, (block) => rpgLink.test(block) ? "" : block);

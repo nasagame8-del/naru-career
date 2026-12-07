@@ -986,3 +986,12 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - status: アイキャッチ再制作済み
 - 差分: 対象カードのWebPと編集メモ。記事画像QA通過。
 - 次の確認: Cloudflareプレビューと本番で差し替えを確認。
+
+## 2026-12-07 成果報酬リンクの停止
+
+- reportId / completedInstructionId: USER-AFFILIATE-REMOVE-20261207
+- status: IMPLEMENTED_PENDING_DEPLOY
+- branch: `fix/disable-affiliate-links-20261207`
+- 記事のPC・モバイル用広告枠、本文の広告リンク・計測画像、診断結果の成果報酬CTAを公開時に出力しない。通常の出典・内部リンク、記事原稿・日付・メタデータは維持。AdSenseは対象外。
+- 記事の表示テストを追加。ローカルテストは407件成功。GitHubの検証、本番デプロイと公開URLの確認はPRで追跡する。
+- 予約導線と運営者情報の切替は別変更。本PRに含めない。

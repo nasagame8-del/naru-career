@@ -1,11 +1,8 @@
-import { getContextualMobileAd } from "@/lib/contextual-article-ads";
-import { shouldShowMobileArticleAd } from "@/lib/article-ads";
-import { AffiliateBanner } from "@/components/AffiliateBanner";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { getArticle, getArticleSlugs, getAllArticleMetas, getCTARegistry } from "@/lib/articles";
+import { getArticle, getArticleSlugs, getAllArticleMetas } from "@/lib/articles";
 import { getCategorySlug, getCategoryTheme } from "@/lib/categories";
 import { EditorialSidebar } from "@/components/EditorialSidebar";
 import { MobileCareerCTA } from "@/components/MobileCareerCTA";
@@ -73,8 +70,6 @@ export default async function ArticlePage(props: {
   if (!getArticleSlugs().includes(slug)) notFound();
 
   const article = await getArticle(slug);
-  const contextualAd = article.sidebarAd && shouldShowMobileArticleAd(slug)
-    ? getContextualMobileAd(slug, article.contentHtml) : null;
   const allArticles = getAllArticleMetas();
   const relatedArticles = allArticles
     .filter(
@@ -89,16 +84,6 @@ export default async function ArticlePage(props: {
   // note連携: 対応するnote記事があればリンクを表示
   const noteLinkMap = await getNoteLinkMap();
   const noteLink = noteLinkMap.get(slug);
-
-  // affiliate判定
-  const ctaRegistry = getCTARegistry();
-  const hasAffiliate = Boolean(article.sidebarAd) || article.cta_agents.some(
-    (key) => ctaRegistry[key]?.affiliate !== false
-  );
-  const hasNonAffiliate = article.cta_agents.some(
-    (key) => ctaRegistry[key]?.affiliate === false
-  );
-  const isMixed = hasAffiliate && hasNonAffiliate;
 
   const categoryHref = `/category/${getCategorySlug(article.category) ?? "industry-guide"}`;
 
@@ -130,7 +115,7 @@ export default async function ArticlePage(props: {
           <span className="text-ink" aria-current="page" title={article.title}>{article.title}</span>
         </nav>
 
-        <div className={`editorial-layout article-detail-layout${article.sidebarAd ? " article-with-ad" : ""}`}>
+        <div className="editorial-layout article-detail-layout">
           <article className="article-sheet">
             <span
               className={`ui-nowrap inline-block text-xs font-mono font-medium px-2 py-0.5 rounded ${theme.tag}`}
@@ -173,30 +158,6 @@ export default async function ArticlePage(props: {
               </div>
             )}
 
-            {hasAffiliate && (
-              <details className="mb-4">
-                <summary className="inline-flex items-center gap-1.5 text-[11px] text-ink-soft cursor-pointer hover:text-ink transition-colors">
-                  <span className="border border-ink-soft/30 rounded px-1.5 py-0.5 font-mono font-medium">PR</span>
-                  プロモーションを含みます
-                  <span className="text-[10px]" aria-hidden="true">▼</span>
-                </summary>
-                <div className="mt-2 bg-bg-soft border border-line rounded-lg px-4 py-3">
-                  <p className="text-[12px] text-ink-soft leading-relaxed">
-                    {isMixed
-                      ? "本記事の一部リンクはプロモーションを含みます。広告を含まないリンクと区別せず掲載していますが、紹介内容・評価はいずれも公平に記載しています。"
-                      : "本記事はプロモーションを含みます。当サイトのリンクから商品・サービスにお申し込みいただいた場合、当サイト運営者に成果報酬が支払われることがあります。ただし、これは記事の内容・評価に一切影響を与えません。"}
-                    <Link
-                      href="/privacy#ads"
-                      className="text-primary hover:underline ml-1"
-                    >
-                      詳しくはプライバシーポリシーをご覧ください
-                    </Link>
-                  </p>
-                </div>
-              </details>
-            )}
-
-
             {article.summary.length > 0 && (
               <LabeledBox label="この記事で分かること" className="mt-6 mb-5">
                 <ul>
@@ -222,15 +183,7 @@ export default async function ArticlePage(props: {
               style={{ "--category-color": theme.cssColor } as React.CSSProperties}
               contentHtml={article.contentHtml}
               widgets={ARTICLE_WIDGETS[slug] ?? []}
-              inlineAd={contextualAd && article.sidebarAd ? {
-                index: contextualAd.index,
-                content: <AffiliateBanner ad={article.sidebarAd} slug={slug} placement="article_body_mobile" intro={contextualAd.intro} className="my-8 lg:hidden" />,
-              } : undefined}
             />
-
-            {article.sidebarAd && shouldShowMobileArticleAd(slug) && !contextualAd && (
-              <AffiliateBanner ad={article.sidebarAd} slug={slug} placement="article_end_mobile" className="mt-8 lg:hidden" />
-            )}
 
             <MobileCareerCTA />
 
@@ -353,7 +306,7 @@ export default async function ArticlePage(props: {
             )}
           </article>
 
-          <EditorialSidebar ad={article.sidebarAd} slug={slug} />
+          <EditorialSidebar />
         </div>
       </div>
 
