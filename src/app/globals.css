@@ -1152,16 +1152,16 @@ time, .date-text {
   margin-top: 10px;
   padding: 8px 12px;
   border-radius: 999px;
-  background: #a8d7d3;
-  color: #173536;
+  background: #d12b34;
+  color: #fff;
   text-decoration: none;
   font-size: 13px;
   font-weight: 700;
 }
-.career-talk-card a.career-talk-card__action:hover { background: #c0e3df; color: #173536; text-decoration: none; }
+.career-talk-card a.career-talk-card__action:hover { background: #b71f2c; color: #fff; text-decoration: none; }
 .career-talk-card a:focus-visible { outline: 2px solid #ffdb9a; outline-offset: 3px; }
 .career-talk-card p.career-talk-card__note { display: grid; gap: 1px; margin: 8px 0 0; color: #c7d5cb; font-size: 10px; line-height: 1.6; }
-.career-talk-card .career-talk-card__note a { width: fit-content; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.career-talk-card .career-talk-card__note a, .career-talk-card .career-talk-card__note a:hover { width: fit-content; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .career-talk-card__visual { background: #f8ecd3; }
 .career-talk-card .career-talk-card__visual img { display: block; width: 100%; height: clamp(116px, 34vw, 144px); margin: 0; border-radius: 0; object-fit: contain; }
 @media (min-width: 1024px) {
