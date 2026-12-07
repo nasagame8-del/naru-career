@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE_OPERATOR } from "@/lib/site-operator";
 import { CATEGORIES } from "@/lib/categories";
 import { SurveyLink } from "./SurveyLink";
 
@@ -49,6 +50,9 @@ export function Footer() {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 .279c4.623 0 10.953-.235 15.498-.117 6.099.156 8.39 2.813 8.468 9.374.077 3.71 0 14.335 0 14.335h-6.598c0-9.296.04-10.83 0-13.759-.078-2.578-.814-3.807-2.795-4.041-2.097-.235-7.975-.04-7.975-.04v17.84H0Z" /></svg>
           </a>
         </div>
+        <p className="mt-4 text-xs text-white/80">
+          メディア運営：<Link href="/about#operation" className="underline underline-offset-4 hover:text-white">{SITE_OPERATOR}</Link>
+        </p>
         <p className="text-xs text-white/80 mt-2">
           &copy; {new Date().getFullYear()} NARU
         </p>

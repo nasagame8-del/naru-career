@@ -1,3 +1,4 @@
+import { SITE_OPERATOR } from "@/lib/site-operator";
 import type { FAQ, ArticleMeta } from "@/lib/articles";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://naru-career.com";
@@ -11,7 +12,7 @@ const authorPerson = {
   name: "磯貝アルト",
   alternateName: "アルト",
   url: `${baseUrl}/about`,
-  jobTitle: "転職メディア「NARU」運営",
+  jobTitle: "転職メディア「NARU」創設者・著者",
   description:
     "飲食業界から第二新卒でIT/Web業界へ転職し、SEO・AIO領域の法人営業を経験。その後、再び転職活動に取り組み、IT/Web企業への転職が決まりました。自身の転職経験と法人営業の経験をもとに、第二新卒の仕事選びや転職活動に役立つ情報を発信しています。",
   sameAs: [
@@ -24,6 +25,7 @@ const publisherOrganization = {
   "@type": "Organization",
   "@id": publisherId,
   name: "NARU",
+  parentOrganization: { "@type": "Organization", name: SITE_OPERATOR },
   url: baseUrl,
   logo: {
     "@type": "ImageObject",
