@@ -314,7 +314,7 @@ export default async function ArticlePage(props: {
             )}
           </article>
 
-          <EditorialSidebar />
+          <EditorialSidebar lead={<CareerConsultationCard slug={slug} placement="sidebar" />} />
         </div>
       </div>
 
