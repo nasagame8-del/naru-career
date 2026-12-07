@@ -995,3 +995,13 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - 記事のPC・モバイル用広告枠、本文の広告リンク・計測画像、診断結果の成果報酬CTAを公開時に出力しない。通常の出典・内部リンク、記事原稿・日付・メタデータは維持。AdSenseは対象外。
 - 記事の表示テストを追加。ローカルテストは407件成功。GitHubの検証、本番デプロイと公開URLの確認はPRで追跡する。
 - 予約導線と運営者情報の切替は別変更。本PRに含めない。
+
+## 2026-12-07: スマホの比較表・本文・相談ボタン
+
+- reportId / completedInstructionId: USER-NARU-MOBILE-READING-20261207
+- status: READY_FOR_DEVICE_AND_PREVIEW_CHECK
+- branch: `ui/mobile-article-readability-20261207`
+- 経営ハッカーの通常段落の14px・23.8px・20pxを採用。本文と見出しの内容や強調は変更しない。
+- 長文表はスマホのみ行単位で縦積み。短文・数値表は列を維持。行・列見出しのHTMLを保持。
+- TimeRex導線は既存2記事のみ、比較・応募手順の直後に移す。リンク先と提供者は従前どおり。
+- ローカルのテスト・型チェック・ESLint・Next.jsビルドの結果を確認。端末確認とCloudflareプレビューはPRで追跡する。

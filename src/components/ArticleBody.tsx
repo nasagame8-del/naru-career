@@ -8,19 +8,19 @@ type Props = {
   widgets: ArticleWidget[];
   className?: string;
   style?: React.CSSProperties;
-  inlineAd?: { index: number; content: ReactNode };
+  inlineCallout?: { index: number; content: ReactNode };
 };
 
 const WIDGET_RE = /<div data-widget="([\w-]+)" data-widget-id="([\w-]+)"><\/div>/g;
 
-export function ArticleBody({ contentHtml, widgets, className, style, inlineAd }: Props) {
-  // Split only at a validated top-level paragraph/heading boundary. Keep widget rendering intact.
-  if (inlineAd && inlineAd.index > 0 && inlineAd.index < contentHtml.length) {
+export function ArticleBody({ contentHtml, widgets, className, style, inlineCallout }: Props) {
+  // Split only at a validated top-level heading boundary. Keep widget rendering intact.
+  if (inlineCallout && inlineCallout.index > 0 && inlineCallout.index < contentHtml.length) {
     return (
       <div className={className} style={style}>
-        <ArticleBody contentHtml={contentHtml.slice(0, inlineAd.index)} widgets={widgets} />
-        <div className="not-prose">{inlineAd.content}</div>
-        <ArticleBody contentHtml={contentHtml.slice(inlineAd.index)} widgets={widgets} />
+        <ArticleBody contentHtml={contentHtml.slice(0, inlineCallout.index)} widgets={widgets} />
+        <div className="not-prose">{inlineCallout.content}</div>
+        <ArticleBody contentHtml={contentHtml.slice(inlineCallout.index)} widgets={widgets} />
       </div>
     );
   }

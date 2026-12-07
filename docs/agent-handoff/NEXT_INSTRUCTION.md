@@ -132,3 +132,7 @@ User requested implementation using the Xserver readability article as reference
 ## USER-NARU-OPERATOR-CONSULTATION-20261207
 
 ユーザー確認済みの体制に基づき、運営表記は株式会社キャリアクエスト、予約受付・職業紹介は株式会社エアーアクション。成果報酬リンク停止の本番確認後、運営表記と2本限定の外部予約導線を別々の変更として公開する。TimeRexには直接リンクし、NARU側で予約情報を入力・転送させない。記事URL・既存著者・タイトル・本文・公開日を維持。権限変更・ドメイン移管・個人データ移管・マスター直接pushなし。
+
+## USER-NARU-MOBILE-READING-20261207
+
+ユーザー依頼に基づき、経営ハッカー実測の本文文字組み、スマホの長文表の縦積み、承認済み2記事の相談CTAの見た目と位置を改善する。記事本文・URL・著者・検索メタデータ・予約先・掲載対象は維持。専用UI PRとCloudflareプレビューを使い、端末幅と通常の公開条件を検証する。master直接pushなし。
