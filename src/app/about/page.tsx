@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { SITE_OPERATOR } from "@/lib/site-operator";
 import { SurveyLink } from "@/components/SurveyLink";
 import { PersonJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "磯貝アルト（著者）について",
   description:
-    "「NARU」運営者・磯貝アルトのプロフィール。第二新卒で飲食業界からIT/Web業界へ転職。SEO・AIO領域の法人営業を経験し、IT/Web企業への転職が決まりました。",
+    "「NARU」創設者・磯貝アルトのプロフィール。第二新卒で飲食業界からIT/Web業界へ転職。SEO・AIO領域の法人営業を経験し、IT/Web企業への転職が決まりました。",
   alternates: {
     canonical: "/about",
   },
@@ -48,10 +50,16 @@ export default function AboutPage() {
           </div>
         </div>
 
+        <section id="operation" aria-label="NARUの運営情報" className="mb-8 rounded-lg border border-line p-4 text-sm">
+          <p><strong>メディア運営：</strong>{SITE_OPERATOR}</p>
+          <p className="mt-2">転職体験談は、記事に記載された著者本人の経験に基づいています。</p>
+          <Link href="/contact" className="mt-2 inline-flex min-h-11 items-center text-primary underline">記事・サイトについてのお問い合わせ</Link>
+        </section>
+
         <div className="prose">
           <p>こんにちは、磯貝アルトです。</p>
           <p>
-            「NARU」は、僕が個人で運営している第二新卒向けの転職メディアです。
+            「NARU」は、僕が立ち上げた第二新卒向けの転職メディアです。現在の運営は{SITE_OPERATOR}です。
           </p>
           <p>
             僕は24歳のとき、新卒で入社した飲食業界の会社を約1年で退職し、第二新卒としてIT/Web業界に転職しました。転職活動ではdodaとワークポートの2社を利用し、最終的にdoda経由の自己応募で内定をもらいました。ワークポートとの接点は、ビズリーチに登録した際にエージェントから連絡をもらったのがきっかけです。
@@ -72,7 +80,7 @@ export default function AboutPage() {
             <tbody>
               {[
                 ["名前", "磯貝アルト"],
-                ["運営サイト", "NARU"],
+                ["立ち上げたメディア", "NARU"],
                 [
                   "専門分野",
                   "第二新卒転職、IT/Web転職、転職エージェント、SEO、AIO",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_OPERATOR } from "@/lib/site-operator";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export default function PrivacyPage() {
         </h1>
         <div className="prose">
           <p>
-            NARU（以下「当サイト」）は、ユーザーの個人情報の取り扱いについて、以下のとおりプライバシーポリシーを定めます。
+            {SITE_OPERATOR}が運営するNARU（以下「当サイト」）は、当サイトでの個人情報の取り扱いについて、以下のとおりプライバシーポリシーを定めます。
           </p>
 
           <h2>個人情報の収集について</h2>
@@ -102,7 +103,7 @@ export default function PrivacyPage() {
           <p className="text-ink-soft text-sm mt-8">
             制定日: <time dateTime="2026-07-10">2026年7月10日</time>
             <br />
-            最終更新日: <time dateTime="2026-10-10">2026年10月10日</time>
+            最終更新日: <time dateTime="2026-12-07">2026年12月7日</time>
           </p>
         </div>
       </div>
