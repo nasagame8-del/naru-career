@@ -21,6 +21,7 @@ import { MiniAlto } from "@/components/MiniAlto";
 import { SurveyLink } from "@/components/SurveyLink";
 import { getNoteLinkMap } from "@/lib/note-feed";
 import { ArticleBody } from "@/components/ArticleBody";
+import { CareerConsultationCard } from "@/components/CareerConsultationCard";
 import { LabeledBox } from "@/components/LabeledBox";
 import { ARTICLE_WIDGETS } from "@/lib/article-widgets";
 
@@ -184,6 +185,8 @@ export default async function ArticlePage(props: {
               contentHtml={article.contentHtml}
               widgets={ARTICLE_WIDGETS[slug] ?? []}
             />
+
+            <CareerConsultationCard slug={slug} />
 
             <MobileCareerCTA />
 
