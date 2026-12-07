@@ -21,6 +21,7 @@ import { MiniAlto } from "@/components/MiniAlto";
 import { SurveyLink } from "@/components/SurveyLink";
 import { getNoteLinkMap } from "@/lib/note-feed";
 import { ArticleBody } from "@/components/ArticleBody";
+import { getCareerConsultationOffset } from "@/lib/career-consultation";
 import { CareerConsultationCard } from "@/components/CareerConsultationCard";
 import { LabeledBox } from "@/components/LabeledBox";
 import { ARTICLE_WIDGETS } from "@/lib/article-widgets";
@@ -71,6 +72,7 @@ export default async function ArticlePage(props: {
   if (!getArticleSlugs().includes(slug)) notFound();
 
   const article = await getArticle(slug);
+  const consultationOffset = getCareerConsultationOffset(slug, article.headings, article.contentHtml);
   const allArticles = getAllArticleMetas();
   const relatedArticles = allArticles
     .filter(
@@ -184,9 +186,12 @@ export default async function ArticlePage(props: {
               style={{ "--category-color": theme.cssColor } as React.CSSProperties}
               contentHtml={article.contentHtml}
               widgets={ARTICLE_WIDGETS[slug] ?? []}
+              inlineCallout={consultationOffset > 0 ? {
+                index: consultationOffset, content: <CareerConsultationCard slug={slug} />,
+              } : undefined}
             />
 
-            <CareerConsultationCard slug={slug} />
+            {consultationOffset <= 0 && <CareerConsultationCard slug={slug} />}
 
             <MobileCareerCTA />
 

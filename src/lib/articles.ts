@@ -1,3 +1,4 @@
+import { formatArticleTables } from "./article-tables";
 import { stripAffiliateMarkup } from "./strip-affiliate-markup";
 import { getArticleAd, type ArticleAd } from "./article-ads";
 import fs from "fs";
@@ -355,16 +356,11 @@ export async function getArticle(slug: string): Promise<Article> {
   // 対になっていない ** が残っても画面に露出させない
   htmlStr = htmlStr.replace(/\*\*/g, "");
 
-  // 表はスマホで横スクロールできるようにラップする
-  htmlStr = htmlStr
-    .replace(/<table>/g, '<div class="table-scroll"><table>')
-    .replace(/<\/table>/g, "</table></div>");
-
   // 本文画像は遅延読み込み
   htmlStr = htmlStr.replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ');
 
   // 専門用語の初出箇所に <dfn>（DefinedTermマイクロデータ付き）を付与
-  htmlStr = annotateGlossaryTerms(htmlStr);
+  htmlStr = formatArticleTables(annotateGlossaryTerms(htmlStr));
 
   const cardImagePath = getArticleImagePath(slug, "card");
   const heroImagePath = getArticleImagePath(slug, "hero");
