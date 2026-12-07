@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { getAuthorProfileLabel } from "@/lib/author";
@@ -6,10 +7,11 @@ export function CareerDiscoveryCard() {
   return null;
 }
 
-export function EditorialSidebar() {
+export function EditorialSidebar({ lead }: { lead?: ReactNode } = {}) {
   return (
     <aside aria-label="キャリアを考えるヒント" className="hidden lg:block min-w-0">
       <div className="editorial-sticky space-y-6">
+        {lead}
         <CareerDiscoveryCard />
         <Link href="/guides/second-new-grad-complete-guide" className="group block bg-primary-soft rounded-sm p-5">
           <p className="text-xl font-bold text-primary">はじめての転職に、<br />一冊の道しるべ。</p>
