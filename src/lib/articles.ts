@@ -8,6 +8,7 @@ import html from "remark-html";
 import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
 import { articleBodyEmphasis, remarkArticleBodyEmphasis } from "./article-body-emphasis";
+import { renderTablesByPurpose } from "./article-table-purpose";
 import { GLOSSARY_MATCHERS } from "./glossary-links";
 
 const articlesDir = path.join(process.cwd(), "content", "articles");
@@ -359,6 +360,7 @@ export async function getArticle(slug: string): Promise<Article> {
   htmlStr = htmlStr
     .replace(/<table>/g, '<div class="table-scroll"><table>')
     .replace(/<\/table>/g, "</table></div>");
+  htmlStr = renderTablesByPurpose(htmlStr, slug);
 
   // 本文画像は遅延読み込み
   htmlStr = htmlStr.replace(/<img (?![^>]*\bloading=)/g, '<img loading="lazy" decoding="async" ');

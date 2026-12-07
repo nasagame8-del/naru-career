@@ -1026,3 +1026,81 @@ time, .date-text {
 
 /* A8 300×250素材の原寸を確保。広告のないページの幅は維持する。 */
 .article-with-ad { --sidebar-width: 300px; }
+
+/* Read across a comparison; follow a schedule from one step to the next. */
+.prose .article-purpose-comparison,
+.prose .article-purpose-timeline {
+  scroll-margin-top: 6rem;
+}
+
+.prose .article-purpose-comparison table {
+  table-layout: fixed;
+  min-width: 288px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.prose .article-purpose-comparison :is(th, td) {
+  min-width: 0;
+  padding: 0.625rem 0.3125rem;
+  border-color: #bed4cd;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  vertical-align: top;
+}
+
+.prose .article-purpose-comparison thead th:first-child { width: 34%; background: #e9efeb; }
+.prose .article-purpose-comparison thead th:nth-child(2) { width: 33%; background: #28665e; color: #fff; }
+.prose .article-purpose-comparison thead th:nth-child(3) { background: #184f48; color: #fff; }
+.prose .article-purpose-comparison tbody th { background: #f5f5ef; }
+.prose .article-purpose-comparison tbody td:nth-child(2) { background: #edf7f3; }
+.prose .article-purpose-comparison tbody td:nth-child(3) { background: #e0f1ed; }
+
+.prose ol.article-purpose-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  border: 1px solid #bed4cd;
+  border-radius: 0.625rem;
+  overflow: hidden;
+}
+
+.prose .article-purpose-timeline li {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.prose .article-purpose-timeline li + li { border-top: 1px solid #bed4cd; }
+.prose .article-timeline-date {
+  position: relative;
+  align-content: center;
+  text-align: center;
+  white-space: nowrap;
+  background: #28665e;
+  color: #fff;
+  font-weight: 700;
+  padding: 0.5rem 0.625rem;
+}
+.prose .article-purpose-timeline li:not(:last-child) .article-timeline-date::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(50% - 0.3125rem);
+  bottom: -0.375rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  z-index: 1;
+  transform: rotate(45deg);
+  background: #28665e;
+  border-inline-end: 1px solid #fff;
+  border-bottom: 1px solid #fff;
+}
+.prose .article-timeline-task {
+  align-self: center;
+  padding: 0.625rem 0.75rem;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
