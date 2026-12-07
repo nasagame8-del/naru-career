@@ -1122,52 +1122,52 @@ time, .date-text {
 .career-talk-card::before, .career-talk-card::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
 .career-talk-card::before {
   inset: 0 auto auto 0;
-  width: 76px;
-  height: 72px;
+  width: 48px;
+  height: 46px;
   background: linear-gradient(130deg, #9cd4d3, #47878c);
   clip-path: polygon(0 0, 100% 0, 0 100%);
   opacity: .73;
 }
 .career-talk-card::after {
   inset: auto 0 0 auto;
-  width: 94px;
-  height: 85px;
+  width: 58px;
+  height: 48px;
   background: #72bab8;
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
   opacity: .58;
 }
-.career-talk-card--inline { margin-block: 26px; }
+.career-talk-card--inline { margin-block: 20px; }
 .career-talk-card--sidebar { display: none; }
-.career-talk-card__copy { padding: 25px 23px 23px; }
-.career-talk-card__header { text-align: center; margin-bottom: 21px; color: #9fd4d5; }
-.career-talk-card__wordmark { margin: 0; font: 550 38px/1.02 "Trebuchet MS", "DejaVu Sans", sans-serif; letter-spacing: -.05em; }
-.career-talk-card__label { margin: 8px 0 0; font-size: 12px; line-height: 1.4; letter-spacing: .15em; font-weight: 700; }
-.career-talk-card__prompt { margin: 0; color: #f9f4ec; font-size: 14px; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
-.career-talk-card__action {
+.career-talk-card__copy { padding: 15px 18px 12px; }
+.career-talk-card__header { text-align: center; margin-bottom: 8px; color: #9fd4d5; }
+.career-talk-card p.career-talk-card__wordmark { margin: 0; font: 550 32px/1.02 "Trebuchet MS", "DejaVu Sans", sans-serif; letter-spacing: -.05em; }
+.career-talk-card p.career-talk-card__label { margin: 3px 0 0; font-size: 12px; line-height: 1.4; letter-spacing: .15em; font-weight: 700; }
+.career-talk-card p.career-talk-card__prompt { margin: 0; color: #f9f4ec; font-size: 14px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.career-talk-card a.career-talk-card__action {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 9px;
-  min-height: 47px;
-  margin-top: 19px;
+  min-height: 44px;
+  margin-top: 10px;
   padding: 8px 12px;
   border-radius: 999px;
-  background: #d12b34;
-  color: #fff;
+  background: #a8d7d3;
+  color: #173536;
   text-decoration: none;
   font-size: 13px;
   font-weight: 700;
 }
-.career-talk-card__action:hover { background: #b71f2c; }
+.career-talk-card a.career-talk-card__action:hover { background: #c0e3df; color: #173536; text-decoration: none; }
 .career-talk-card a:focus-visible { outline: 2px solid #ffdb9a; outline-offset: 3px; }
-.career-talk-card__note { display: grid; gap: 3px; margin: 11px 0 0; color: #c7d5cb; font-size: 10px; line-height: 1.6; }
-.career-talk-card__note a { width: fit-content; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.career-talk-card__visual { padding-bottom: 15px; }
-.career-talk-card__visual img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; }
+.career-talk-card p.career-talk-card__note { display: grid; gap: 1px; margin: 8px 0 0; color: #c7d5cb; font-size: 10px; line-height: 1.6; }
+.career-talk-card .career-talk-card__note a { width: fit-content; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.career-talk-card__visual { background: #f8ecd3; }
+.career-talk-card .career-talk-card__visual img { display: block; width: 100%; height: clamp(116px, 34vw, 144px); margin: 0; border-radius: 0; object-fit: contain; }
 @media (min-width: 1024px) {
   .career-talk-card--inline { display: none; }
   .career-talk-card--sidebar { display: block; }
-  .career-talk-card__copy { padding-top: 29px; }
-  .career-talk-card__wordmark { font-size: 42px; }
-  .career-talk-card__note { font-size: 9px; }
+  .career-talk-card__copy { padding-top: 18px; }
+  .career-talk-card p.career-talk-card__wordmark { font-size: 36px; }
+  .career-talk-card p.career-talk-card__note { font-size: 10px; }
 }
