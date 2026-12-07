@@ -128,3 +128,7 @@ User requested implementation using the Xserver readability article as reference
 ## USER-AFFILIATE-REMOVE-20261207
 
 ユーザーの「今日切り替えしたい」「アフィリエイトリンク全部剥がしてほしい」に基づき、公開サイト上の成果報酬リンク・バナー・計測画像・専用CTAの停止に限り、専用PR、通常の検証、head固定マージ、Cloudflare本番検証を許可。記事URL・著者・検索メタデータ・通常の出典と内部リンク・GA4・AdSenseは維持。相談予約リンクの公開と法人表記・権限移管は本PRに含めない。master直接push・Claudeタスクなし。
+
+## USER-NARU-OPERATOR-CONSULTATION-20261207
+
+ユーザー確認済みの体制に基づき、運営表記は株式会社キャリアクエスト、予約受付・職業紹介は株式会社エアーアクション。成果報酬リンク停止の本番確認後、運営表記と2本限定の外部予約導線を別々の変更として公開する。TimeRexには直接リンクし、NARU側で予約情報を入力・転送させない。記事URL・既存著者・タイトル・本文・公開日を維持。権限変更・ドメイン移管・個人データ移管・マスター直接pushなし。

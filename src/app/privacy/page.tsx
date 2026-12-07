@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_OPERATOR } from "@/lib/site-operator";
+import { SITE_OPERATOR, CAREER_CONSULTATION_OPERATOR, CAREER_CONSULTATION_PRIVACY_URL } from "@/lib/site-operator";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -32,6 +32,16 @@ export default function PrivacyPage() {
           <h2>個人情報の収集について</h2>
           <p>
             当サイトでは、お問い合わせの際にお名前・メールアドレス等の個人情報をご提供いただく場合があります。これらの情報は、お問い合わせへの回答にのみ使用し、それ以外の目的では利用いたしません。
+          </p>
+
+          <h2 id="career-consultation">外部の転職相談会について</h2>
+          <p>
+            当サイトから案内する転職相談会と職業紹介は、{CAREER_CONSULTATION_OPERATOR}が提供します。
+            予約画面（TimeRex）で入力した情報は、予約の受付・連絡のため同社が受け取ります。
+            NARUの問い合わせフォームでは、相談会の予約情報を受け付けません。
+            予約情報の取り扱いについては、同社の
+            <a href={CAREER_CONSULTATION_PRIVACY_URL} rel="noopener noreferrer">個人情報保護方針</a>
+            をご確認ください。
           </p>
 
           <h2>アクセス解析ツールについて</h2>
