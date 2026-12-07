@@ -1,3 +1,4 @@
+import { stripAffiliateMarkup } from "./strip-affiliate-markup";
 import fsp from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -195,17 +196,35 @@ describe("ラベル付き囲みボックス記法", () => {
   });
 });
 
-describe("退職代行の広告リンクとバナー", () => {
-  it("Jobs CTAとユーザー提供ZENバナーを広告開示付きで描画する", async () => {
-    const article = await getArticle("retirement-agency-second-new-grad-how-to-choose");
-    const rendered = article.contentHtml;
-    expect(rendered).toContain('href="https://h.accesstrade.net/sp/cc?rk=0100q25q00ovm3"');
-    expect(rendered).toContain('href="https://h.accesstrade.net/sp/cc?rk=0100q5nd00ovm3"');
-    expect(rendered).toContain('src="https://h.accesstrade.net/sp/rr?rk=0100q5nd00ovm3"');
-    expect(rendered).toContain('alt="ZENの退職代行"');
-    expect(rendered).toContain('rel="nofollow sponsored"');
-    expect(rendered).toContain('<span class="cta-note" aria-label="広告">広告（PR）</span>');
-    expect(rendered).not.toContain("※提携先のサービスです");
-    expect(rendered).not.toContain("[CTA_BUTTON:retirement_jobs]");
+
+describe("アフィリエイト停止", () => {
+  it("広告のバナーと計測画像を削除し、本文中のサービス名・通常リンクは残す", () => {
+    const text = `本文 <a href="https://ck.jp.ap.valuecommerce.com/ref">サービス名</a>
+<a href="https://authority.example/official">出典</a>
+<aside class="affiliate-banner"><p>広告のみ</p><a href="https://px.a8.net/a">バナー</a></aside>
+<img src="//www17.a8.net/0.gif" alt="">
+<a href="https://h.accesstrade.net/sp/cc"><img src="https://h.accesstrade.net/sp/rr"></a>
+<a href="https://example.com/partner" rel="nofollow sponsored">提携の名称</a>
+<aside class="editorial"><p>通常の補足</p></aside>`;
+    const cleaned = stripAffiliateMarkup(text);
+    expect(cleaned).toContain("本文 サービス名");
+    expect(cleaned).toContain('<a href="https://authority.example/official">出典</a>');
+    expect(cleaned).toContain("通常の補足");
+    expect(cleaned).toContain("提携の名称");
+    expect(cleaned).not.toMatch(/valuecommerce|accesstrade|a8\.net|sponsored|広告のみ/);
+  });
+
+  it.each([
+    "retirement-agency-second-new-grad-how-to-choose",
+    "contractor-exclusivity-noncompete-checks",
+    "new-grad-early-resignation-career-plan",
+    "unfair-evaluation-not-spoiled",
+    "promotion-blocked-by-boss",
+    "how-to-resign-experience",
+    "agent-comparison-2026",
+  ])("%s の記事本文には広告リンクや計測画像を出力しない", async (slug) => {
+    const { contentHtml } = await getArticle(slug);
+    expect(contentHtml).not.toMatch(/CTA_BUTTON:|valuecommerce\.com|accesstrade\.net|a8\.net|sponsored|affiliate-banner/);
+    expect(contentHtml).toContain("<h2");
   });
 });

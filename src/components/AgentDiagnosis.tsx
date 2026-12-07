@@ -352,8 +352,8 @@ function ResultScreen({ agent, onRestart }: { agent: AgentInfo; onRestart: () =>
 
       {/* CTA */}
       <div className="mb-3">
-        {agent.url ? (
-          <a href={agent.url} target="_blank" rel={agent.affiliate ? "nofollow sponsored" : "nofollow"}
+        {!agent.affiliate && agent.url ? (
+          <a href={agent.url} target="_blank" rel="nofollow noopener noreferrer"
             className="block w-full bg-primary text-white font-bold py-4 rounded-full text-center text-[14px] hover:bg-primary/90 transition-colors">
             {agent.ctaText}
           </a>
@@ -364,7 +364,6 @@ function ResultScreen({ agent, onRestart }: { agent: AgentInfo; onRestart: () =>
             エージェント比較で詳しく見る
           </Link>
         )}
-        {agent.affiliate && agent.url && <p className="text-[11px] text-ink-soft text-center mt-2">※提携先のサービスです</p>}
       </div>
 
       {/* 免責 */}
