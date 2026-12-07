@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-06T03:27:27.380Z",
+  "generatedAt": "2026-12-07T03:46:14.127Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-11-19",
-    "endDate": "2026-12-02"
+    "startDate": "2026-11-20",
+    "endDate": "2026-12-03"
   },
   "previousRange": {
-    "startDate": "2026-11-05",
-    "endDate": "2026-11-18"
+    "startDate": "2026-11-06",
+    "endDate": "2026-11-19"
   },
   "visibleQueryCounts": {
-    "current": 159,
-    "previous": 146,
-    "new": 70
+    "current": 175,
+    "previous": 145,
+    "new": 85
   },
   "positionBuckets": {
     "current": {
-      "top3": 8,
-      "top10": 55,
-      "top20": 85
+      "top3": 10,
+      "top10": 66,
+      "top20": 102
     },
     "previous": {
       "top3": 9,
-      "top10": 52,
-      "top20": 86
+      "top10": 51,
+      "top20": 85
     }
   },
   "querySignals": [
@@ -35,8 +35,13 @@
       "signal": "quick_win"
     },
     {
-      "query": "労働条件通知書 内定承諾前 メール",
+      "query": "エンジニアのミカタ 倒産",
       "positionBand": "11-20",
+      "signal": "quick_win"
+    },
+    {
+      "query": "ses 倒産",
+      "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
@@ -55,12 +60,12 @@
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 急に辞める",
+      "query": "第二新卒 4月入社",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "第二新卒 4月入社",
+      "query": "業務委託 急に辞める",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -83,16 +88,6 @@
       "query": "doda dodax 違い",
       "positionBand": "4-10",
       "signal": "quick_win"
-    },
-    {
-      "query": "失業手当 業務委託",
-      "positionBand": "11-20",
-      "signal": "quick_win"
-    },
-    {
-      "query": "労働条件通知書 欲しい メール例文",
-      "positionBand": "4-10",
-      "signal": "rising"
     },
     {
       "query": "業務委託 辞める時 言い方",
@@ -150,7 +145,12 @@
       "signal": "rising"
     },
     {
-      "query": "バックドアエコノミーとは",
+      "query": "業務 委託 から 正社員",
+      "positionBand": "41+",
+      "signal": "rising"
+    },
+    {
+      "query": "バックドアエコノミー",
       "positionBand": "4-10",
       "signal": "new"
     }
@@ -162,13 +162,23 @@
       "signal": "new"
     },
     {
-      "page": "/agent-diagnosis",
-      "positionBand": "4-10",
+      "page": "/articles/ses-company-bankruptcy",
+      "positionBand": "11-20",
+      "signal": "new"
+    },
+    {
+      "page": "/articles/ai-interview-screening",
+      "positionBand": "1-3",
       "signal": "rising"
     },
     {
-      "page": "/articles/job-change-timing-3months",
+      "page": "/glossary",
       "positionBand": "21-40",
+      "signal": "rising"
+    },
+    {
+      "page": "/about",
+      "positionBand": "4-10",
       "signal": "rising"
     },
     {
@@ -192,7 +202,7 @@
       "signal": "rising"
     },
     {
-      "page": "/articles/business-outsourcing-conversion-risk",
+      "page": "/articles/bizreach-second-new-grad",
       "positionBand": "4-10",
       "signal": "rising"
     },
@@ -204,30 +214,20 @@
     {
       "page": "/articles/business-outsourcing-conversion-risk",
       "positionBand": "4-10",
-      "signal": "new"
+      "signal": "rising"
     },
     {
       "page": "/articles/business-outsourcing-conversion-risk",
       "positionBand": "4-10",
-      "signal": "new"
+      "signal": "rising"
     },
     {
-      "page": "/articles/disguised-contracting-freelance-difference",
-      "positionBand": "1-3",
-      "signal": "new"
-    },
-    {
-      "page": "/articles/employee-contractor-pay-comparison",
+      "page": "/articles/certification-exam-on-hold",
       "positionBand": "4-10",
       "signal": "new"
     },
     {
-      "page": "/articles/employee-contractor-pay-comparison",
-      "positionBand": "4-10",
-      "signal": "new"
-    },
-    {
-      "page": "/articles/employee-contractor-pay-comparison",
+      "page": "/articles/contractor-client-bankruptcy",
       "positionBand": "4-10",
       "signal": "new"
     }
