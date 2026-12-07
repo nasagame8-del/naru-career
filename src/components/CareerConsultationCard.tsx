@@ -29,7 +29,8 @@ export function CareerConsultationCard({ slug, placement = "inline" }: {
           href={CAREER_CONSULTATION_URL}
           rel="nofollow sponsored noreferrer"
           className="career-talk-card__action"
-          data-track-event="career_consultation_click"
+          data-track-event="cta_click"
+          data-track-cta_kind="career_consultation"
           data-track-article_slug={slug}
           data-track-placement={placement}
         >
