@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from urllib.parse import parse_qs, urlsplit
 
@@ -45,25 +46,30 @@ class Article(HTMLParser):
         if tag == 'article':
             self.in_article = False
 
-def fetch(url, headers=False):
-    return subprocess.check_output(['curl', '--rate', '2/s', '--silent', '--show-error', '--suppress-connect-headers',
-        '--fail', '--retry', '2', '--max-time', '20', str(url), *(['-i'] if headers else [])])
+def fetch(url, headers=False, propagation_attempts=1):
+    for attempt in range(propagation_attempts):
+        try:
+            return subprocess.check_output(['curl', '--silent', '--show-error', '--suppress-connect-headers',
+                '--fail', '--retry', '2', '--max-time', '20', str(url), *(['-i'] if headers else [])])
+        except subprocess.CalledProcessError as exc:
+            if exc.returncode != 22 or attempt + 1 == propagation_attempts:
+                raise
+            time.sleep(5)
+
 
 origin = sys.argv[1].rstrip('/')
 production = 'https://naru-career.com'
 assert re.fullmatch(r'https://naru-pr-\d+-preview\.broad-fuchsia\.workers\.dev', origin)
 slugs = os.environ['EDITORIAL_SLUGS'].split()
 assert 1 <= len(slugs) <= 10 and all(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', s) for s in slugs)
+verified_assets = set()
+def check_asset(asset):
+    assert fetch(origin + asset, propagation_attempts=6), 'Empty image ' + asset
+    return asset
+
 for slug in slugs:
     path = '/articles/' + slug
-    for attempt in range(12):
-        try:
-            raw = fetch(origin + path, headers=True).decode('utf-8')
-            break
-        except subprocess.CalledProcessError as exc:
-            if exc.returncode != 22 or attempt == 11:
-                raise
-            time.sleep(5)
+    raw = fetch(origin + path, headers=True, propagation_attempts=12).decode('utf-8')
     headers, _, html = raw.partition('\r\n\r\n')
     assert re.search(r'^x-robots-tag:.*noindex', headers, re.I | re.M), slug + ': missing noindex'
     before = Article(fetch(production + path).decode('utf-8'))
@@ -73,6 +79,6 @@ for slug in slugs:
     assert actual.body and expected.body and actual.body[1] == expected.body[1], slug + ': body from wrong build'
     assert actual.bold and not actual.fragments - actual.ids and 'width=device-width' in html, slug + ': markup check failed'
     assert before.images == expected.images == actual.images, slug + ': existing images changed'
-    for asset in sorted(actual.images):
-        assert fetch(origin + asset), slug + ': empty image ' + asset
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        verified_assets.update(pool.map(check_asset, sorted(actual.images - verified_assets)))
     print(slug, 'body', hashlib.sha256(actual.body[1].encode()).hexdigest(), 'assets', len(actual.images), flush=True)
