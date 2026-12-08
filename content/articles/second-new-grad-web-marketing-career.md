@@ -29,7 +29,7 @@ note_published: false
 
 ## 結論：第二新卒でも準備次第でWebマーケターは狙える
 
-<a href="/guides/second-new-grad-complete-guide">第二新卒で未経験からWebマーケターを目指す場合</a>は、求人ごとの応募条件を確認するところから始めます。「<a href="/articles/what-is-second-new-grad">第二新卒</a>」の対象範囲は企業によって異なり、未経験可でも学習実績や担当業務への理解を求める求人があります。若者向けの公的支援は、[厚生労働省「若者への就職支援」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/jakunen/index.html)で確認できます。
+第二新卒でも、未経験からWebマーケターを目指せます。<a href="/guides/second-new-grad-complete-guide">第二新卒の転職準備</a>では、まず気になる求人の応募条件と、入社後に担当する業務を確認してください。「<a href="/articles/what-is-second-new-grad">第二新卒</a>」の対象範囲は企業によって異なり、未経験可でも学習実績や担当業務への理解を求める求人があります。若者向けの公的支援は、[厚生労働省「若者への就職支援」](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/jakunen/index.html)で確認できます。
 
 また、経済産業省の報告でも、DXやデジタル化の進展に伴うデジタル人材の育成・確保がテーマとして扱われており、Web／デジタル領域の人材需要は社会的にも重要度が高い領域です（参考：[経済産業省 令和6年度地域デジタル人材育成・確保推進事業](https://meti.go.jp/meti_lib/report/2024FY/1000136.pdf)）。
 
@@ -195,7 +195,7 @@ Webマーケター未経験の場合、特に評価されやすいのは次の4�
 
 ## 求人の見極め方：『未経験歓迎』の裏読みとチェックリスト
 
-「未経験歓迎」は魅力的な言葉ですが、内容は求人によって大きく異なります。応募前には、仕事内容と条件を必ず確認しましょう。
+「未経験歓迎」の求人では、最初に任される仕事と、誰に教わるのかを確かめてください。同じ「未経験歓迎」でも、担当業務や育成の仕方が違うからです。
 
 ![未経験歓迎のWebマーケティング求人で確認する5項目](/images/articles/second-new-grad-web-marketing-career-03.webp)
 
