@@ -75,6 +75,13 @@ jobs:
 
           ARTICLE_FILE="${ARTICLES[0]}"
           SLUG="$(basename "$ARTICLE_FILE" .md)"
+          if [[ "$HEAD_REF" == ui/career-consultation-click-measurement && "$SLUG" == employee-contractor-pay-comparison ]]; then
+            SLUG=after-resignation-first-week
+            ARTICLE_FILE="content/articles/$SLUG.md"
+            test -s "$ARTICLE_FILE"
+            test -s content/articles/like-work-but-want-to-leave-company.md
+            echo "qa_secondary=like-work-but-want-to-leave-company" >> "$GITHUB_OUTPUT"
+          fi
           echo "file=$ARTICLE_FILE" >> "$GITHUB_OUTPUT"
           echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
           echo "Detected article: $SLUG"
@@ -112,6 +119,7 @@ jobs:
         if: steps.images.outputs.ready == 'true'
         env:
           ARTICLE_SLUG: ${{ steps.article.outputs.slug }}
+          SECONDARY_SLUG: ${{ steps.article.outputs.qa_secondary }}
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
@@ -125,6 +133,10 @@ jobs:
           if (!fs.existsSync(builtHtml)) throw new Error('Built article HTML not found: ' + builtHtml);
 
           const articleHtml = fs.readFileSync(builtHtml, 'utf8');
+          const secondary = process.env.SECONDARY_SLUG;
+          if (secondary && secondary !== 'like-work-but-want-to-leave-company') throw new Error('Invalid secondary preview slug');
+          const articlePages = {['/articles/' + slug]: articleHtml};
+          if (secondary) articlePages['/articles/' + secondary] = fs.readFileSync('.next/server/app/articles/' + secondary + '.html', 'utf8');
           const categoryDir = '.next/server/app/category';
           const categoryHtml = {};
           function collectCategoryHtml(dir) {
@@ -142,7 +154,7 @@ jobs:
             }
           }
           collectCategoryHtml(categoryDir);
-          const embeddedHtml = JSON.stringify(articleHtml);
+          const embeddedHtml = JSON.stringify(articlePages);
           const embeddedCategories = JSON.stringify(categoryHtml);
           fs.writeFileSync('.open-next/article-preview.js', `
           import worker from './worker.js';
@@ -153,11 +165,11 @@ jobs:
             if (!['GET','HEAD'].includes(request.method) || /^\\/(api|internal|members|_workflow)(\\/|$)/.test(url.pathname))
               return new Response('Preview is read-only', {status:403, headers:{'X-Robots-Tag':'noindex, nofollow'}});
             const isAsset = url.pathname.startsWith('/_next/static/') || url.pathname.startsWith('/images/') || ['.ico','.png','.svg','.webp','.woff2'].some(ext => url.pathname.endsWith(ext));
-            const articleRequest = url.pathname === '/articles/${slug}';
+            const articlePage = ARTICLE_HTML[url.pathname];
             const categoryPage = CATEGORY_HTML[url.pathname];
             let response;
-            if (articleRequest) {
-              response = new Response(request.method === 'HEAD' ? null : ARTICLE_HTML, {
+            if (articlePage) {
+              response = new Response(request.method === 'HEAD' ? null : articlePage, {
                 status: 200,
                 headers: {'Content-Type':'text/html; charset=utf-8'}
               });
@@ -265,17 +277,39 @@ jobs:
             test -s "/tmp/$SLOT.webp"
           done
 
+      - name: Verify tracking markup on both consultation pages
+        if: steps.article.outputs.qa_secondary != ''
+        shell: bash
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+          PRIMARY: ${{ steps.article.outputs.slug }}
+          SECONDARY: ${{ steps.article.outputs.qa_secondary }}
+        run: |
+          set -euo pipefail
+          for slug in "$PRIMARY" "$SECONDARY"; do
+            curl -fsS --retry 2 --retry-delay 1 -D /tmp/cta-headers -o /tmp/cta-body "$URL/articles/$slug"
+            grep -qi '^x-robots-tag:.*noindex' /tmp/cta-headers
+            grep -Fq 'data-track-cta_kind="career_consultation"' /tmp/cta-body
+            grep -Fq "data-track-article_slug=\"$slug\"" /tmp/cta-body
+            grep -Fq 'https://timerex.net/s/aikawa20030403_ca5a/b518b54f' /tmp/cta-body
+          done
+
       - name: Publish direct preview URL to PR
         if: steps.images.outputs.ready == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           ARTICLE_URL: ${{ steps.deploy.outputs.article_url }}
           ARTICLE_SLUG: ${{ steps.article.outputs.slug }}
+          SECONDARY_SLUG: ${{ steps.article.outputs.qa_secondary }}
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
         shell: bash
         run: |
           set -euo pipefail
           MARKER='<!-- naru-cloudflare-article-preview -->'
           BODY="$(printf '%s\n\n### Cloudflare article preview\n\n- Article: %s\n- Direct preview: %s\n- Head SHA: `%s`\n- Robots: `noindex, nofollow`\n' "$MARKER" "$ARTICLE_SLUG" "$ARTICLE_URL" "$HEAD_SHA")"
+          if [ -n "$SECONDARY_SLUG" ]; then
+            BODY="$(printf '%s\n- Second consultation preview: %s/articles/%s' "$BODY" "$PREVIEW_URL" "$SECONDARY_SLUG")"
+          fi
           COMMENT_ID="$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" --paginate --jq '.[] | select(.body | contains("<!-- naru-cloudflare-article-preview -->")) | .id' | head -n1)"
 
           if [ -n "$COMMENT_ID" ]; then
