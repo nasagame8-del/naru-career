@@ -50,8 +50,16 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           set -euo pipefail
+          if [[ "$HEAD_REF" == editorial/publish-answer-first-batch-* ]]; then
+            git fetch --no-tags origin "$BASE_SHA" 206609d1572c53a1a54281549032134aaafd6d77 9cad9b387d7e5b6303d2d0fd0d3ba70545768ce8 0669a4f6ae695875561aed74c88066c70b346359
+            SLUG_LIST="$(node scripts/editorial-rewrite-cohort.mjs "$BASE_SHA" "$HEAD_SHA")"
+            echo "batch_slugs=$SLUG_LIST" >> "$GITHUB_OUTPUT"
+            echo "mode=editorial_batch" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           mapfile -t FILES < <(git diff --name-only --diff-filter=AM "$BASE_SHA...$HEAD_SHA")
           declare -A SLUGS=()
 
@@ -87,6 +95,18 @@ jobs:
       - name: Full article local QA
         if: steps.article.outputs.mode == 'article'
         run: npm run article:local-qa -- --slug "${{ steps.article.outputs.slug }}"
+
+      - name: Check each approved existing article
+        if: steps.article.outputs.mode == 'editorial_batch'
+        env:
+          EDITORIAL_SLUGS: ${{ steps.article.outputs.batch_slugs }}
+        run: |
+          set -euo pipefail
+          for slug in $EDITORIAL_SLUGS; do
+            node scripts/article-fact-check.mjs --slug "$slug"
+          done
+          npm test
+          npm run build
 
       - name: Generic tests
         if: steps.article.outputs.mode == 'generic'

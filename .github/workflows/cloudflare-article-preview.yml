@@ -49,7 +49,7 @@ jobs:
       - name: Verify credentials
         run: test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID"
 
-      - name: Detect single article
+      - name: Detect article preview scope
         id: article
         shell: bash
         run: |
@@ -59,6 +59,15 @@ jobs:
             git diff --name-only --diff-filter=AM "$BASE_SHA...$HEAD_SHA" -- 'content/articles/*.md' |
             grep -E '^content/articles/[a-z0-9]+([a-z0-9-]*[a-z0-9])?\.md$' || true
           )
+
+          if [[ "$HEAD_REF" == editorial/publish-answer-first-batch-* ]]; then
+            git fetch --no-tags origin 206609d1572c53a1a54281549032134aaafd6d77 9cad9b387d7e5b6303d2d0fd0d3ba70545768ce8 0669a4f6ae695875561aed74c88066c70b346359
+            SLUG_LIST="$(node scripts/editorial-rewrite-cohort.mjs "$BASE_SHA" "$HEAD_SHA")"
+            read -r FIRST _ <<< "$SLUG_LIST"
+            echo "slug=$FIRST" >> "$GITHUB_OUTPUT"
+            echo "batch_slugs=$SLUG_LIST" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
 
           # UI-only branches preview an existing representative article.
           # Article PRs still require exactly one changed Markdown file.
@@ -91,8 +100,14 @@ jobs:
         shell: bash
         env:
           ARTICLE_SLUG: ${{ steps.article.outputs.slug }}
+          EDITORIAL_SLUGS: ${{ steps.article.outputs.batch_slugs }}
         run: |
           set -euo pipefail
+          if [[ -n "$EDITORIAL_SLUGS" ]]; then
+            # Existing rendered assets (including legacy PNGs) are compared and fetched after build.
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           MISSING=()
           for SLOT in card 01 02 03; do
             FILE="public/images/articles/$ARTICLE_SLUG-$SLOT.webp"
@@ -119,6 +134,7 @@ jobs:
         if: steps.images.outputs.ready == 'true'
         env:
           ARTICLE_SLUG: ${{ steps.article.outputs.slug }}
+          EDITORIAL_SLUGS: ${{ steps.article.outputs.batch_slugs }}
           SECONDARY_SLUG: ${{ steps.article.outputs.qa_secondary }}
         run: |
           node --input-type=module <<'NODE'
@@ -137,6 +153,10 @@ jobs:
           if (secondary && secondary !== 'like-work-but-want-to-leave-company') throw new Error('Invalid secondary preview slug');
           const articlePages = {['/articles/' + slug]: articleHtml};
           if (secondary) articlePages['/articles/' + secondary] = fs.readFileSync('.next/server/app/articles/' + secondary + '.html', 'utf8');
+          for (const item of (process.env.EDITORIAL_SLUGS || '').split(' ').filter(Boolean)) {
+            if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item)) throw new Error('Invalid editorial slug');
+            articlePages['/articles/' + item] = fs.readFileSync('.next/server/app/articles/' + item + '.html', 'utf8');
+          }
           const categoryDir = '.next/server/app/category';
           const categoryHtml = {};
           function collectCategoryHtml(dir) {
@@ -217,7 +237,7 @@ jobs:
           echo "Head SHA: $HEAD_SHA" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Smoke test article and noindex
-        if: steps.images.outputs.ready == 'true'
+        if: steps.images.outputs.ready == 'true' && steps.article.outputs.batch_slugs == ''
         shell: bash
         env:
           URL: ${{ steps.deploy.outputs.url }}
@@ -277,6 +297,13 @@ jobs:
             test -s "/tmp/$SLOT.webp"
           done
 
+      - name: Verify all rewritten articles and existing images
+        if: steps.article.outputs.batch_slugs != ''
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+          EDITORIAL_SLUGS: ${{ steps.article.outputs.batch_slugs }}
+        run: python3 scripts/editorial-rewrite-preview.py "$URL"
+
       - name: Verify tracking markup on both consultation pages
         if: steps.article.outputs.qa_secondary != ''
         shell: bash
@@ -302,6 +329,7 @@ jobs:
           ARTICLE_SLUG: ${{ steps.article.outputs.slug }}
           SECONDARY_SLUG: ${{ steps.article.outputs.qa_secondary }}
           PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+          EDITORIAL_SLUGS: ${{ steps.article.outputs.batch_slugs }}
         shell: bash
         run: |
           set -euo pipefail
@@ -310,6 +338,9 @@ jobs:
           if [ -n "$SECONDARY_SLUG" ]; then
             BODY="$(printf '%s\n- Second consultation preview: %s/articles/%s' "$BODY" "$PREVIEW_URL" "$SECONDARY_SLUG")"
           fi
+          for item in $EDITORIAL_SLUGS; do
+            BODY="$(printf '%s\n- %s/articles/%s' "$BODY" "$PREVIEW_URL" "$item")"
+          done
           COMMENT_ID="$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" --paginate --jq '.[] | select(.body | contains("<!-- naru-cloudflare-article-preview -->")) | .id' | head -n1)"
 
           if [ -n "$COMMENT_ID" ]; then
