@@ -25,7 +25,15 @@ export function CareerConsultationCard({ slug, placement = "inline" }: {
             <span key={phrase}>{i > 0 && <wbr />}{phrase}</span>
           ))}
         </p>
-        <a href={CAREER_CONSULTATION_URL} rel="nofollow sponsored noreferrer" className="career-talk-card__action">
+        <a
+          href={CAREER_CONSULTATION_URL}
+          rel="nofollow sponsored noreferrer"
+          className="career-talk-card__action"
+          data-track-event="cta_click"
+          data-track-cta_kind="career_consultation"
+          data-track-article_slug={slug}
+          data-track-placement={placement}
+        >
           相談会の日程を見る
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3 13 13 3M5 3h8v8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
