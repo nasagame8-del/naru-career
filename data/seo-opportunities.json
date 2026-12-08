@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T03:46:14.537Z",
+  "generatedAt": "2026-12-08T07:51:53.814Z",
   "window": "過去28日",
   "privacy": "metrics_omitted",
   "aggregation": "canonical_slug_query; additive_clicks_impressions; impression_weighted_position",
@@ -21,98 +21,104 @@
     },
     {
       "rank": 2,
+      "slug": "offer-letter-before-acceptance-not-provided",
+      "query": "労働条件通知書 内定承諾前 メール",
+      "reason": "position_11_30"
+    },
+    {
+      "rank": 3,
       "slug": "contractor-paid-leave-overtime",
       "query": "業務委託 有給",
       "reason": "position_11_30"
     },
     {
-      "rank": 3,
+      "rank": 4,
       "slug": "contractor-how-to-quit",
       "query": "業務委託 退職",
       "reason": "position_11_30"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "slug": "contractor-how-to-quit",
       "query": "業務委託 契約更新しない 伝え方",
       "reason": "position_11_30"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "slug": "second-new-grad-sns-background-check",
       "query": "sns調査 (裏アカ調査) 採用",
       "reason": "position_11_30"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "slug": "contractor-attendance-control-worker-status",
       "query": "業務委託 時間外",
       "reason": "position_11_30"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "slug": "offer-letter-before-acceptance-not-provided",
       "query": "労働条件通知書 事前にもらえない",
       "reason": "position_11_30"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "slug": "business-outsourcing-conversion-risk",
       "query": "正社員 業務委託 切り替え",
       "reason": "position_11_30"
     },
     {
-      "rank": 9,
-      "slug": "employee-to-contractor-unemployment-benefit",
-      "query": "業務委託 失業保険",
-      "reason": "position_11_30"
-    },
-    {
       "rank": 10,
-      "slug": "contractor-paid-leave-overtime",
-      "query": "委託 有給",
-      "reason": "position_11_30"
-    },
-    {
-      "rank": 11,
       "slug": "offer-letter-before-acceptance-not-provided",
       "query": "内定 労働条件通知書 ない",
       "reason": "position_11_30"
     },
     {
+      "rank": 11,
+      "slug": "employee-to-contractor-unemployment-benefit",
+      "query": "業務委託 失業保険",
+      "reason": "position_11_30"
+    },
+    {
       "rank": 12,
+      "slug": "contractor-paid-leave-overtime",
+      "query": "委託 有給",
+      "reason": "position_11_30"
+    },
+    {
+      "rank": 13,
       "slug": "employee-to-contractor-unemployment-benefit",
       "query": "業務委託失業保険",
       "reason": "position_11_30"
     },
     {
-      "rank": 13,
+      "rank": 14,
       "slug": "ses-company-bankruptcy",
       "query": "エンジニア の ミカタ 倒産",
       "reason": "position_11_30"
     },
     {
-      "rank": 14,
-      "slug": "offer-letter-before-acceptance-not-provided",
-      "query": "労働条件通知書 メール",
-      "reason": "position_11_30"
-    },
-    {
       "rank": 15,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託契約 解除",
+      "slug": "employee-to-contractor-unemployment-benefit",
+      "query": "再就職手当 業務委託契約書 ない",
       "reason": "position_11_30"
     },
     {
       "rank": 16,
-      "slug": "employee-to-contractor-unemployment-benefit",
-      "query": "再就職手当 業務委託契約書 ない",
+      "slug": "offer-letter-before-acceptance-not-provided",
+      "query": "労働条件通知書 内定 前",
       "reason": "position_11_30"
     },
     {
       "rank": 17,
       "slug": "job-change-timing-3months",
       "query": "第二新卒 3ヶ月",
+      "reason": "position_11_30"
+    },
+    {
+      "rank": 18,
+      "slug": "offer-letter-before-acceptance-not-provided",
+      "query": "労働条件通知書 メール",
       "reason": "position_11_30"
     }
   ],
@@ -137,14 +143,14 @@
     },
     {
       "rank": 4,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託 辞める時",
+      "slug": "business-outsourcing-conversion-risk",
+      "query": "正社員 から業務委託 違法",
       "reason": "low_ctr_top10"
     },
     {
       "rank": 5,
-      "slug": "business-outsourcing-conversion-risk",
-      "query": "正社員 から業務委託 違法",
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託 辞める時",
       "reason": "low_ctr_top10"
     },
     {
@@ -161,68 +167,68 @@
     },
     {
       "rank": 8,
+      "slug": "business-outsourcing-conversion-risk",
+      "query": "正社員から業務委託に変更",
+      "reason": "low_ctr_top10"
+    },
+    {
+      "rank": 9,
       "slug": "contractor-how-to-quit",
       "query": "業務委託 辞め方",
       "reason": "low_ctr_top10"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "slug": "outsourcing-contract-termination-worker-status",
       "query": "業務委託 切られる",
       "reason": "low_ctr_top10"
     },
     {
-      "rank": 10,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託 退職 何 日前",
-      "reason": "low_ctr_top10"
-    },
-    {
       "rank": 11,
-      "slug": "business-outsourcing-conversion-risk",
-      "query": "正社員 から業務委託 クビ",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 12,
       "slug": "contractor-how-to-quit",
       "query": "業務委託 退職 言い方",
       "reason": "low_ctr_top10"
     },
     {
+      "rank": 12,
+      "slug": "business-outsourcing-conversion-risk",
+      "query": "正社員 から業務委託 クビ",
+      "reason": "low_ctr_top10"
+    },
+    {
       "rank": 13,
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託 退職 何 日前",
+      "reason": "low_ctr_top10"
+    },
+    {
+      "rank": 14,
       "slug": "outsourcing-contract-termination-worker-status",
       "query": "業務委託 急に辞める",
       "reason": "low_ctr_top10"
     },
     {
-      "rank": 14,
+      "rank": 15,
       "slug": "contractor-how-to-quit",
       "query": "業務委託 辞める 何日前",
       "reason": "low_ctr_top10"
     },
     {
-      "rank": 15,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託辞める時",
-      "reason": "low_ctr_top10"
-    },
-    {
       "rank": 16,
-      "slug": "agent-comparison-2026",
-      "query": "doda dodax 違い",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 17,
       "slug": "outsourcing-contract-termination-worker-status",
       "query": "業務委託 急に切られる",
       "reason": "low_ctr_top10"
     },
     {
+      "rank": 17,
+      "slug": "agent-comparison-2026",
+      "query": "doda dodax 違い",
+      "reason": "low_ctr_top10"
+    },
+    {
       "rank": 18,
-      "slug": "offer-letter-before-acceptance-not-provided",
-      "query": "転職 労働条件通知書 来ない",
+      "slug": "agent-comparison-2026",
+      "query": "dodax doda違い",
       "reason": "low_ctr_top10"
     },
     {
@@ -233,56 +239,56 @@
     },
     {
       "rank": 20,
-      "slug": "agent-comparison-2026",
-      "query": "dodax doda違い",
+      "slug": "offer-letter-before-acceptance-not-provided",
+      "query": "転職 労働条件通知書 来ない",
       "reason": "low_ctr_top10"
     },
     {
       "rank": 21,
-      "slug": "fake-freelancer-worker-status-guide",
-      "query": "業務委託 社員扱い",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 22,
       "slug": "contractor-how-to-quit",
       "query": "業務委託 辞める メール",
       "reason": "low_ctr_top10"
     },
     {
+      "rank": 22,
+      "slug": "fake-freelancer-worker-status-guide",
+      "query": "業務委託 社員扱い",
+      "reason": "low_ctr_top10"
+    },
+    {
       "rank": 23,
-      "slug": "employee-contractor-pay-comparison",
-      "query": "業務委託 正社員",
+      "slug": "ses-company-bankruptcy",
+      "query": "ses倒産",
       "reason": "low_ctr_top10"
     },
     {
       "rank": 24,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託契約 辞める時",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 25,
       "slug": "agent-comparison-2026",
       "query": "dodax doda 違い",
       "reason": "low_ctr_top10"
     },
     {
+      "rank": 25,
+      "slug": "employee-contractor-pay-comparison",
+      "query": "業務委託 正社員",
+      "reason": "low_ctr_top10"
+    },
+    {
       "rank": 26,
-      "slug": "agent-site-vs-agent-usage",
-      "query": "転職エージェントしごとウェブ",
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託契約 辞める時",
       "reason": "low_ctr_top10"
     },
     {
       "rank": 27,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託 辞めさせてくれない",
+      "slug": "employee-contractor-pay-comparison",
+      "query": "正社員 から業務委託 収入",
       "reason": "low_ctr_top10"
     },
     {
       "rank": 28,
-      "slug": "ses-company-bankruptcy",
-      "query": "ses倒産",
+      "slug": "agent-site-vs-agent-usage",
+      "query": "転職エージェントしごとウェブ",
       "reason": "low_ctr_top10"
     },
     {
@@ -316,15 +322,24 @@
         "outsourcing-contract-termination-worker-status"
       ],
       "reason": "multiple_articles_same_query"
+    },
+    {
+      "rank": 3,
+      "query": "業務委託 契約解除",
+      "slugs": [
+        "contractor-how-to-quit",
+        "outsourcing-contract-termination-worker-status"
+      ],
+      "reason": "multiple_articles_same_query"
     }
   ],
   "prioritySlugs": [
     "ses-company-bankruptcy",
+    "offer-letter-before-acceptance-not-provided",
     "contractor-paid-leave-overtime",
     "contractor-how-to-quit",
     "second-new-grad-sns-background-check",
     "contractor-attendance-control-worker-status",
-    "offer-letter-before-acceptance-not-provided",
     "business-outsourcing-conversion-risk",
     "employee-to-contractor-unemployment-benefit",
     "job-change-timing-3months",
