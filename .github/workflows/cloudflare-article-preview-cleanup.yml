@@ -4,28 +4,128 @@ on:
     branches: [ops/naru-preview-retention-20261208]
 permissions:
   contents: read
+concurrency:
+  group: naru-preview-retention-20261208
+  cancel-in-progress: false
 jobs:
   inventory:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - name: Check read-only inventory access
+      - name: Verify isolated preview candidates
         shell: bash
         run: |
           set -euo pipefail
-          test -n "$CLOUDFLARE_API_TOKEN"
-          test -n "$CLOUDFLARE_ACCOUNT_ID"
-          base=https://api.cloudflare.com/client/v4
-          check() {
-            local name="$1" url="$2" status
-            status="$(curl --silent --show-error --max-time 30 -o /tmp/naru-cf-read.json -w '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$url")"
-            echo "$name: HTTP $status"
-            if [ "$status" = 200 ]; then jq -e '.success == true' /tmp/naru-cf-read.json >/dev/null; fi
-          }
-          check scripts "$base/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts"
-          check domains "$base/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/domains"
-          check schedules "$base/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/naru-pr-313-preview/schedules"
-          check zones "$base/zones?account.id=$CLOUDFLARE_ACCOUNT_ID&per_page=50"
+          python - <<'PY'
+          import json, os, re, sys, time, urllib.request, urllib.error
+          base = "https://api.cloudflare.com/client/v4"
+          aid = os.environ["CLOUDFLARE_ACCOUNT_ID"]
+          auth = {"Authorization": "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"]}
+          if not re.fullmatch("[0-9a-f]{32}", aid): sys.exit("Missing expected account")
+          ap = "/accounts/" + aid
+          wp = ap + "/workers"
+          allowed = {f"naru-pr-{i}-preview" for i in "313 321 320 319 318 317 316 315 314 307 311 310 309 308 306 305 304 301 302 300 299 291 293 292 288 287 283 285 286 284 249 281 280 279 278 276 277 275 274 273 272 271 263 261 262 259 223 258 234 230 232 228 227 229 225 226 224 216 222 221 209 214 213 212 211 191 206 205 204 203 200 199 196 194 195 193 192 188 187 176 178 177 174 172 171 173 155 157 170 166".split()}
+          keep = "naru-pr-323-preview"
+          dry = True
+          def get(path, method="GET"):
+              req = urllib.request.Request(base + path, headers=auth, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=25) as res:
+                      payload = json.load(res)
+              except urllib.error.HTTPError as exc:
+                  detail = json.loads(exc.read() or "{}") if exc.headers.get("Content-Type","").startswith("application/json") else {}
+                  codes = [e.get("code") for e in detail.get("errors", []) if isinstance(e, dict)]
+                  label = path.split("?")[0].rsplit("/", 1)[-1]
+                  if re.fullmatch("[0-9a-f]{32}", label): label = "resource"
+                  raise RuntimeError(f"{method} {label} HTTP {exc.code} codes {codes}") from None
+              if payload.get("success") is not True: raise RuntimeError("API operation unconfirmed")
+              return payload
+          def entries(path):
+              data = get(path)
+              out = data["result"]
+              if not isinstance(out, list): raise RuntimeError("Enumeration not a list")
+              info = data.get("result_info") or {}
+              if info.get("total_pages", 1) > 1 or info.get("total_count",len(out)) > len(out) or info.get("cursor") or (info.get("cursors") or {}).get("after"):
+                  raise RuntimeError("More pages than expected; no changes attempted")
+              return out
+          def paths():
+              return {v["id"] for v in entries(wp + "/scripts")}
+          names = paths()
+          if "naru-career" not in names: sys.exit("Production sentinel is not present")
+          if not dry:
+              if keep not in names: sys.exit("Latest preview is not deployed")
+              req = urllib.request.Request("https://naru-pr-323-preview.broad-fuchsia.workers.dev/articles/employee-contractor-pay-comparison")
+              with urllib.request.urlopen(req,timeout=20) as res:
+                  if res.status != 200 or "noindex" not in res.headers.get("X-Robots-Tag","").lower() or b"<h1" not in res.read(3000000):
+                      sys.exit("Latest preview failed verification")
+          target = sorted(names & allowed)
+          blocked = set()
+          checks = {}
+          def examine(label, work):
+              try:
+                  work()
+                  checks[label] = True
+              except Exception as exc:
+                  checks[label] = False
+                  print(f"Unsafe to change: {label}: {exc}", flush=True)
+          def add(values):
+              blocked.update(x for x in values if isinstance(x, str) and x in allowed)
+          examine("domains", lambda: add(x.get("service") for x in entries(wp + "/domains?per_page=100")))
+          zones = entries("/zones?account.id=" + aid + "&per_page=50")
+          if not zones: sys.exit("No visible zones; unable to verify routes")
+          def routes():
+              for z in zones:
+                  add(r.get("script") for r in entries("/zones/" + z["id"] + "/workers/routes"))
+          examine("routes", routes)
+          def queues():
+              for q in entries(ap + "/queues?per_page=100"):
+                  for key, field in [("consumers","script_name"),("producers","script")]:
+                      items = q.get(key) or []
+                      if q.get(key + "_total_count",len(items)) > len(items): raise RuntimeError("Queue bindings truncated")
+                      add(i.get(field) for i in items)
+          examine("queues", queues)
+          def inspect_email(rule):
+              for a in rule.get("actions", []):
+                  if a.get("type") == "worker": add(a.get("value") or [])
+          def emails():
+              for z in zones:
+                  zm = "/zones/" + z["id"] + "/email/routing/rules"
+                  for rule in entries(zm + "?per_page=50"): inspect_email(rule)
+                  ignore = get(zm + "/catch_all")["result"]
+                  if ignore is not None: inspect_email(ignore)
+          examine("email", emails)
+          if not all(checks.values()):
+              sys.exit("Dependency checks incomplete; no deletion")
+          ready = []
+          for name in target:
+              if name in blocked: continue
+              try:
+                  st = get(wp + "/scripts/" + name + "/settings")["result"]
+                  cron = get(wp + "/scripts/" + name + "/schedules")["result"]
+                  schedules = cron if isinstance(cron,list) else cron.get("schedules") if isinstance(cron,dict) else None
+                  if schedules != [] or any(x.get("type") != "assets" or x.get("name") != "ASSETS" for x in st.get("bindings") or []):
+                      blocked.add(name)
+                      continue
+                  ready.append(name)
+              except RuntimeError as exc:
+                  print(f"Worker dependency check failed: {name}: {exc}")
+                  blocked.add(name)
+                  if "HTTP 429" in str(exc): sys.exit("Rate limit; no deletion")
+          print("Dependency checks:", json.dumps(checks))
+          print(f"Before: {len(names)} workers; {len(target)} inventoried old previews; ready {len(ready)}; held {len(blocked)}.")
+          print("Held:", " ".join(sorted(blocked)))
+          print("Verified candidates:", " ".join(ready))
+          if dry: sys.exit(0)
+          for name in ready:
+              if name not in allowed or name == keep or not re.fullmatch(r"naru-pr-[0-9]+-preview",name):
+                  sys.exit("Unexpected target")
+              get(wp + "/scripts/" + name + "?force=false", method="DELETE")
+              print("Deleted " + name, flush=True)
+              time.sleep(.5)
+          after = paths()
+          if keep not in after or "naru-career" not in after or set(ready) & after: sys.exit("Need to verify removal")
+          print(f"After: {len(after)} workers. Old NARU preview names still present: {sorted(after & allowed)}")
+          PY
