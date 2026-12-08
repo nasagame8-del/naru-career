@@ -5,6 +5,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import time
 from html.parser import HTMLParser
 from urllib.parse import parse_qs, urlsplit
 
@@ -55,7 +56,14 @@ slugs = os.environ['EDITORIAL_SLUGS'].split()
 assert 1 <= len(slugs) <= 10 and all(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', s) for s in slugs)
 for slug in slugs:
     path = '/articles/' + slug
-    raw = fetch(origin + path, headers=True).decode('utf-8')
+    for attempt in range(12):
+        try:
+            raw = fetch(origin + path, headers=True).decode('utf-8')
+            break
+        except subprocess.CalledProcessError as exc:
+            if exc.returncode != 22 or attempt == 11:
+                raise
+            time.sleep(5)
     headers, _, html = raw.partition('\r\n\r\n')
     assert re.search(r'^x-robots-tag:.*noindex', headers, re.I | re.M), slug + ': missing noindex'
     before = Article(fetch(production + path).decode('utf-8'))

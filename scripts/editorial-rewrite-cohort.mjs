@@ -8,7 +8,7 @@ assert(checkSha(base) && checkSha(head), 'Expected exact commit IDs');
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
 const prior = '206609d1572c53a1a54281549032134aaafd6d77';
 const approved = '9cad9b387d7e5b6303d2d0fd0d3ba70545768ce8';
-const corrections = '0669a4f6ae695875561aed74c88066c70b346359';
+const corrections = '8d14c8ee4cde4a779deeae20d3445a0549758597';
 const listing = (a, b) => git('diff', '--name-only', a, b).trim().split('\n').filter(Boolean);
 const pattern = /^content\/articles\/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
 const changed = listing(base, head);
@@ -26,7 +26,7 @@ const permitted = new Set([
 assert(changed.every(p => permitted.has(p)), 'Content rollout includes unrelated changes');
 const slugs = articles.map(p => p.match(pattern)[1]);
 const json = (ref) => JSON.parse(git('show', ref + ':data/article-body-emphasis.json'));
-const before = json(base), after = json(head), target = json(approved);
+const before = json(base), after = json(head), target = json(corrections);
 for (const [i, p] of articles.entries()) {
   assert(allow.has(p), 'Not among approved 77: ' + p);
   const beforeBlob = git('show', base + ':' + p);
