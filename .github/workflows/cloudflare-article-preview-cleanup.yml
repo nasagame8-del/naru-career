@@ -97,7 +97,7 @@ jobs:
                   ignore = get(zm + "/catch_all")["result"]
                   if ignore is not None: inspect_email(ignore)
           examine("email", emails)
-          if not all(checks.values()):
+          if not dry and not all(checks.values()):
               sys.exit("Dependency checks incomplete; no deletion")
           ready = []
           for name in target:
