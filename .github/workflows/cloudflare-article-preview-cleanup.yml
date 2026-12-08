@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, os, re, sys, time, urllib.request, urllib.error
+          import json, os, re, subprocess, sys, time, urllib.request, urllib.error
           base = "https://api.cloudflare.com/client/v4"
           aid = os.environ["CLOUDFLARE_ACCOUNT_ID"]
           auth = {"Authorization": "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"]}
@@ -57,10 +57,12 @@ jobs:
           if "naru-career" not in names: sys.exit("Production sentinel is not present")
           if not dry:
               if keep not in names: sys.exit("Latest preview is not deployed")
-              req = urllib.request.Request("https://naru-pr-323-preview.broad-fuchsia.workers.dev/articles/employee-contractor-pay-comparison")
-              with urllib.request.urlopen(req,timeout=20) as res:
-                  if res.status != 200 or "noindex" not in res.headers.get("X-Robots-Tag","").lower() or b"<h1" not in res.read(3000000):
-                      sys.exit("Latest preview failed verification")
+              url = "https://naru-pr-323-preview.broad-fuchsia.workers.dev/articles/employee-contractor-pay-comparison"
+              code = subprocess.check_output(["curl","--silent","--show-error","--max-time","20","-D","/tmp/naru-preview.headers","-o","/tmp/naru-preview.body","-w","%{http_code}",url],text=True)
+              with open("/tmp/naru-preview.headers") as file: headers = file.read().lower()
+              with open("/tmp/naru-preview.body","rb") as file: article = file.read()
+              if code != "200" or not re.search(r"^x-robots-tag:.*noindex",headers,re.M) or b"<h1" not in article:
+                  sys.exit("Latest preview failed verification")
           target = sorted(names & allowed)
           blocked = set()
           checks = {}
