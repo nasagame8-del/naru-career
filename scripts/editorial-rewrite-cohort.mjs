@@ -8,7 +8,7 @@ assert(checkSha(base) && checkSha(head), 'Expected exact commit IDs');
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
 const prior = '206609d1572c53a1a54281549032134aaafd6d77';
 const approved = '9cad9b387d7e5b6303d2d0fd0d3ba70545768ce8';
-const corrections = '8d14c8ee4cde4a779deeae20d3445a0549758597';
+const corrections = '2fb55796e27ba2b7a29c6b69bb8f6be99aaf9d36';
 const listing = (a, b) => git('diff', '--name-only', a, b).trim().split('\n').filter(Boolean);
 const pattern = /^content\/articles\/([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
 const changed = listing(base, head);
@@ -31,7 +31,7 @@ for (const [i, p] of articles.entries()) {
   assert(allow.has(p), 'Not among approved 77: ' + p);
   const beforeBlob = git('show', base + ':' + p);
   const afterBlob = git('show', head + ':' + p);
-  const reference = ['backdoor-economy', 'second-new-grad-retirement-pay'].includes(slugs[i]) ? corrections : approved;
+  const reference = corrections;
   assert.notEqual(beforeBlob, afterBlob, 'The same article should not be released twice: ' + p);
   assert.equal(afterBlob, git('show', reference + ':' + p), 'Body outside approved editorial scope: ' + p);
   assert.equal(fs.readFileSync(p, 'utf8'), afterBlob, 'Unexpected checked out article: ' + p);

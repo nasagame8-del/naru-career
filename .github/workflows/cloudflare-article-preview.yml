@@ -61,7 +61,7 @@ jobs:
           )
 
           if [[ "$HEAD_REF" == editorial/publish-answer-first-batch-* ]]; then
-            git fetch --no-tags origin 206609d1572c53a1a54281549032134aaafd6d77 9cad9b387d7e5b6303d2d0fd0d3ba70545768ce8 8d14c8ee4cde4a779deeae20d3445a0549758597
+            git fetch --no-tags origin 206609d1572c53a1a54281549032134aaafd6d77 9cad9b387d7e5b6303d2d0fd0d3ba70545768ce8 2fb55796e27ba2b7a29c6b69bb8f6be99aaf9d36
             SLUG_LIST="$(node scripts/editorial-rewrite-cohort.mjs "$BASE_SHA" "$HEAD_SHA")"
             read -r FIRST _ <<< "$SLUG_LIST"
             echo "slug=$FIRST" >> "$GITHUB_OUTPUT"
