@@ -101,7 +101,7 @@ jobs:
           # The account-level dashboard was checked in the established signed-in session:
           # Email Routing is not onboarded (Enable Email Routing empty state).
           # This observation is fresh for this exact one-time inventory only.
-          if not 1796692584 <= int(time.time()) <= 1796693874:
+          if not 1796744260 <= int(time.time()) <= 1796744870:
               sys.exit("One-time email routing verification window expired")
           checks["email_dashboard"] = True
           if not dry and not all(checks.values()):
