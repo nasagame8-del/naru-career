@@ -22,7 +22,7 @@ import { SurveyLink } from "@/components/SurveyLink";
 import { getNoteLinkMap } from "@/lib/note-feed";
 import { ArticleBody } from "@/components/ArticleBody";
 import { getCareerConsultationOffset } from "@/lib/career-consultation";
-import { CareerConsultationCard } from "@/components/CareerConsultationCard";
+import { CareerConsultationArticleEnd, CareerConsultationCard } from "@/components/CareerConsultationCard";
 import { LabeledBox } from "@/components/LabeledBox";
 import { ARTICLE_WIDGETS } from "@/lib/article-widgets";
 
@@ -200,6 +200,8 @@ export default async function ArticlePage(props: {
             {article.resume_template && <TemplateDownload />}
 
             <FAQSection faqs={article.faq} borderClass={theme.border} />
+
+            <CareerConsultationArticleEnd slug={slug} />
 
             {noteLink && (
               <div className="mt-10 p-5 bg-bg-soft border border-line rounded-lg">

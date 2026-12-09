@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { CAREER_CONSULTATION_URL, getCareerConsultationPrompt } from "@/lib/career-consultation";
-import { CAREER_CONSULTATION_OPERATOR } from "@/lib/site-operator";
+import { CAREER_CONSULTATION_URL, getCareerConsultationEndCopy, getCareerConsultationPrompt } from "@/lib/career-consultation";
+import { CAREER_CONSULTATION_OPERATOR, SITE_OPERATOR } from "@/lib/site-operator";
 
 export function CareerConsultationCard({ slug, placement = "inline" }: {
   slug: string;
@@ -49,6 +49,35 @@ export function CareerConsultationCard({ slug, placement = "inline" }: {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/cta/career-consultation-talk.webp" alt="" width="768" height="512" loading="lazy" decoding="async" />
       </div>
+    </aside>
+  );
+}
+
+// 情報目的の記事では、本文やFAQを読んだあとにだけ案内する。
+export function CareerConsultationArticleEnd({ slug }: { slug: string }) {
+  const copy = getCareerConsultationEndCopy(slug);
+  if (!copy) return null;
+
+  return (
+    <aside className="career-consultation not-prose" aria-label="キャリア相談会" data-cta-placement="inline" data-nosnippet="">
+      <p className="career-consultation__title">{copy.heading}</p>
+      <p className="career-consultation__prompt">{copy.description}</p>
+      <a
+        href={CAREER_CONSULTATION_URL}
+        rel="nofollow sponsored noreferrer"
+        className="career-consultation__action"
+        data-track-event="cta_click"
+        data-track-cta_kind="career_consultation"
+        data-track-article_slug={slug}
+        data-track-placement="inline"
+      >
+        相談会の日程を見る
+      </a>
+      <p className="career-consultation__note text-xs">
+        NARU運営：{SITE_OPERATOR}<br />
+        予約受付・相談・職業紹介：{CAREER_CONSULTATION_OPERATOR}<br />
+        <Link href="/privacy#career-consultation">予約情報の取り扱い</Link>
+      </p>
     </aside>
   );
 }
