@@ -1236,86 +1236,91 @@ time, .date-text {
   font-size: 19px;
   line-height: 1.55;
 }
-.reading-cta-dock {
+/* Supported native dialog, with a dark backdrop and a focused single action. */
+.reading-consultation-modal {
   position: fixed;
-  z-index: 35;
-  inset-inline-start: 14px;
-  inset-block-end: max(16px, env(safe-area-inset-bottom));
-}
-body:has([data-naru-toc-open="true"]) .reading-cta-dock { display: none; }
-body:has(.reading-cta-dock[data-expanded="true"]) .reading-cta-dock {
-  inset-block-end: max(80px, calc(74px + env(safe-area-inset-bottom)));
-}
-.reading-cta-trigger {
-  min-height: 44px;
-  padding: 0 15px;
-  border: 1px solid var(--primary);
-  border-radius: 999px;
-  color: #fff;
-  background: var(--primary);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 700;
-}
-.reading-cta-panel {
-  position: relative;
-  display: none;
-  grid-template-columns: minmax(80px, 30%) 1fr;
-  align-items: center;
-  width: min(332px, calc(100vw - 28px));
+  inset: 0;
+  margin: auto;
+  width: min(784px, calc(100vw - 32px));
+  max-height: min(720px, calc(100dvh - 36px));
+  padding: 0;
   overflow: auto;
-  max-height: min(335px, 55dvh);
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 0;
+  border-radius: 12px;
   background: #fff;
-  color: #252923;
-  box-shadow: 0 8px 32px #18281f25;
+  color: #15264b;
+  box-shadow: 0 16px 64px #10132635;
 }
-.reading-cta-dock[data-expanded="true"] .reading-cta-panel { display: grid; }
-.reading-cta-dock[data-expanded="true"] .reading-cta-trigger { display: none; }
-.reading-cta-panel img { width: 100%; height: auto; }
-.reading-cta-close {
+.reading-consultation-modal::backdrop { background: rgba(0, 0, 0, .55); }
+.reading-consultation-modal__grid {
+  display: grid;
+  grid-template-columns: 48.5% 51.5%;
+  min-height: 314px;
+  position: relative;
+}
+.reading-consultation-modal__visual {
+  display: grid;
+  place-items: center;
+  background: #f6efe4;
+}
+.reading-consultation-modal__visual img { width: 100%; height: auto; }
+.reading-consultation-modal__content {
+  padding: 44px 36px 27px;
+}
+.reading-consultation-modal__content h2 {
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0 0 13px;
+}
+.reading-consultation-modal__content h2 span { display: block; }
+.reading-consultation-modal__content p {
+  margin: 0 0 16px;
+  color: #374151;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.reading-consultation-modal__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 0 23px;
+  border-radius: 14px;
+  background: #14254e;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+}
+.reading-consultation-modal__action:hover { background: #253a69; }
+.reading-consultation-modal__content small {
+  display: block;
+  color: #525866;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-block-start: 10px;
+}
+.reading-consultation-modal__content small a { text-decoration: underline; }
+.reading-consultation-modal__close {
   position: absolute;
-  inset: 0 0 auto auto;
+  inset: 8px 8px auto auto;
+  display: grid;
+  place-items: center;
   width: 44px;
   height: 44px;
   border-radius: 50%;
   background: #fff;
-  color: #202624;
-  font-size: 25px;
+  color: #15264b;
+  font-size: 28px;
   line-height: 1;
 }
-.reading-cta-copy { padding: 34px 16px 14px 12px; }
-.reading-cta-copy p { font-size: 16px; font-weight: 700; line-height: 1.5; margin: 0 0 8px; }
-.reading-cta-copy small { color: #515650; font-size: 11px; display: block; }
-.reading-cta-copy small a { text-decoration: underline; }
-.reading-cta-action {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  gap: 6px;
-  margin-block-end: 6px;
-  padding-inline: 12px;
-  border-radius: 6px;
-  background: var(--primary);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-}
+html:has(.reading-consultation-modal[open]) { overflow: hidden; }
 @media (max-width: 639px) {
   .reading-reference-sheet .article-reading > p { margin-block-end: 24px; }
   .reading-reference-sheet .article-reading > h2 { font-size: 20px; margin-block: 40px 18px; }
-}
-@media (min-width: 1200px) {
-  .reading-cta-dock, body:has(.reading-cta-dock[data-expanded="true"]) .reading-cta-dock {
-    inset-inline: auto 20px;
-    inset-block-end: 88px;
-  }
-  .reading-cta-dock .reading-cta-trigger { display: none; }
-  .reading-cta-dock .reading-cta-panel {
-    display: grid;
-    width: min(360px, 25vw);
-    grid-template-columns: minmax(96px, 34%) 1fr;
-  }
-  .reading-cta-copy { padding-inline-end: 20px; }
+  .reading-consultation-modal { width: min(380px, calc(100vw - 28px)); }
+  .reading-consultation-modal__grid { grid-template-columns: 1fr; }
+  .reading-consultation-modal__visual img { width: 100%; max-height: min(165px, 30dvh); object-fit: contain; }
+  .reading-consultation-modal__content { padding: 20px 22px 22px; }
+  .reading-consultation-modal__content h2 { font-size: 20px; }
 }
