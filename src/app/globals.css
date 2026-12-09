@@ -1214,13 +1214,18 @@ time, .date-text {
 }
 .reading-reference-sheet .article-reading > h2 {
   margin-block: 54px 24px;
-  padding-block-end: 9px;
+  padding: 0 0 9px;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 0;
   border-block-end: 1px solid var(--primary);
   font-size: 23px;
   line-height: 1.55;
   word-break: auto-phrase;
   overflow-wrap: anywhere;
 }
+.reading-reference-sheet .article-reading > h2::before { display: none; }
+.reading-reference-sheet .article-reading > h2 a:not(.cta-button) { color: var(--primary); }
 .reading-reference-sheet .article-reading > h3 {
   font-size: 19px;
   line-height: 1.55;
@@ -1249,7 +1254,8 @@ body:has(.reading-cta-dock[data-expanded="true"]) .reading-cta-dock {
 .reading-cta-panel {
   position: relative;
   display: none;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(80px, 30%) 1fr;
+  align-items: center;
   width: min(332px, calc(100vw - 28px));
   overflow: auto;
   max-height: min(335px, 55dvh);
@@ -1264,7 +1270,7 @@ body:has(.reading-cta-dock[data-expanded="true"]) .reading-cta-dock {
 .reading-cta-panel img { width: 100%; height: auto; }
 .reading-cta-close {
   position: absolute;
-  inset: 4px 4px auto auto;
+  inset: 0 0 auto auto;
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -1273,7 +1279,7 @@ body:has(.reading-cta-dock[data-expanded="true"]) .reading-cta-dock {
   font-size: 25px;
   line-height: 1;
 }
-.reading-cta-copy { padding: 12px 16px 14px; }
+.reading-cta-copy { padding: 34px 16px 14px 12px; }
 .reading-cta-copy p { font-size: 16px; font-weight: 700; line-height: 1.5; margin: 0 0 8px; }
 .reading-cta-copy small { color: #515650; font-size: 11px; display: block; }
 .reading-cta-copy small a { text-decoration: underline; }
@@ -1303,7 +1309,7 @@ body:has(.reading-cta-dock[data-expanded="true"]) .reading-cta-dock {
   .reading-cta-dock .reading-cta-panel {
     display: grid;
     width: min(360px, 25vw);
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(96px, 34%) 1fr;
   }
   .reading-cta-copy { padding-inline-end: 20px; }
 }

@@ -68,16 +68,16 @@ export function ReadingConsultationPopup({ slug }: { slug: string }) {
         onKeyDown={(event) => {
           if (event.key !== "Escape") return;
           event.preventDefault();
-          if (expanded && trigger.current?.getClientRects().length) {
+          if (expanded && !matchMedia("(min-width: 1200px)").matches) {
             setExpanded(false);
             requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
           } else dismiss();
         }}
       >
         <button ref={close} type="button" aria-label="相談の案内を閉じる" className="reading-cta-close" onClick={dismiss}>×</button>
-        {/* Full, uncropped approved creative. */}
+        {/* Reuse the existing consultation illustration without fitting or cropping it. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/cta/careerquest-see-dates.jpg" alt="" width="1536" height="786" decoding="async" />
+        <img src="/images/cta/career-consultation-talk.webp" alt="" width="768" height="512" decoding="async" />
         <div className="reading-cta-copy">
           <p id={heading}>今の経験を活かせる仕事を探したい方へ</p>
           <a
