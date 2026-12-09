@@ -9,6 +9,7 @@ import { MobileCareerCTA } from "@/components/MobileCareerCTA";
 import { FAQSection } from "@/components/FAQSection";
 import { ShareButtons } from "@/components/ShareButtons";
 import { FloatingTableOfContents } from "@/components/FloatingTableOfContents";
+import { ReadingConsultationPopup } from "@/components/ReadingConsultationPopup";
 import { TableOfContents } from "@/components/TableOfContents";
 import {
   ArticleJsonLd,
@@ -72,6 +73,7 @@ export default async function ArticlePage(props: {
   if (!getArticleSlugs().includes(slug)) notFound();
 
   const article = await getArticle(slug);
+  const readingReference = slug === "career-advisor-want-to-quit";
   const consultationOffset = getCareerConsultationOffset(slug, article.headings, article.contentHtml);
   const allArticles = getAllArticleMetas();
   const relatedArticles = allArticles
@@ -119,7 +121,7 @@ export default async function ArticlePage(props: {
         </nav>
 
         <div className="editorial-layout article-detail-layout">
-          <article className="article-sheet">
+          <article className={readingReference ? "article-sheet reading-reference-sheet" : "article-sheet"}>
             <span
               className={`ui-nowrap inline-block text-xs font-mono font-medium px-2 py-0.5 rounded ${theme.tag}`}
             >
@@ -181,7 +183,7 @@ export default async function ArticlePage(props: {
               </LabeledBox>
             )}
 
-            {!article.compactIntro && <TableOfContents headings={article.headings} />}
+            {(!article.compactIntro || readingReference) && <TableOfContents headings={article.headings} />}
 
             <ArticleBody
               className="prose article-reading"
@@ -323,15 +325,16 @@ export default async function ArticlePage(props: {
       </div>
 
       <FloatingTableOfContents key={slug} headings={article.headings}>
-        <DiagnosisBanner
+        {!readingReference && <DiagnosisBanner
           href={
             article.category === "エージェント比較" || article.cta_agents.length > 0
               ? "/agent-diagnosis"
               : "/shindan"
           }
           ctaFocus={article.ctaFocus || undefined}
-        />
+        />}
       </FloatingTableOfContents>
+      {readingReference && <ReadingConsultationPopup key={slug} slug={slug} />}
     </>
   );
 }

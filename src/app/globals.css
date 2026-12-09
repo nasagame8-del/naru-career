@@ -1192,3 +1192,118 @@ time, .date-text {
 @media (max-width: 360px) {
   .prose .article-recruiting-routes :is(th, td) { padding-inline: 0.625rem; }
 }
+
+/* CONTENNA reference trial: one article, NARU colors and content. */
+.reading-reference-sheet { color: #242722; }
+.reading-reference-sheet .editorial-title {
+  max-inline-size: 26em;
+  line-height: 1.35;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+.reading-reference-sheet .prose.article-reading {
+  max-inline-size: 760px;
+  font-size: 16px;
+  line-height: 1.8125;
+  letter-spacing: .025em;
+}
+.reading-reference-sheet .article-reading > p {
+  margin-block: 0 30px;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+.reading-reference-sheet .article-reading > h2 {
+  margin-block: 54px 24px;
+  padding-block-end: 9px;
+  border-block-end: 1px solid var(--primary);
+  font-size: 23px;
+  line-height: 1.55;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+.reading-reference-sheet .article-reading > h3 {
+  font-size: 19px;
+  line-height: 1.55;
+}
+.reading-cta-dock {
+  position: fixed;
+  z-index: 35;
+  inset-inline-start: 14px;
+  inset-block-end: max(16px, env(safe-area-inset-bottom));
+}
+body:has([data-naru-toc-open="true"]) .reading-cta-dock { display: none; }
+body:has(.reading-cta-dock[data-expanded="true"]) .reading-cta-dock {
+  inset-block-end: max(80px, calc(74px + env(safe-area-inset-bottom)));
+}
+.reading-cta-trigger {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  color: #fff;
+  background: var(--primary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+.reading-cta-panel {
+  position: relative;
+  display: none;
+  grid-template-columns: 1fr;
+  width: min(332px, calc(100vw - 28px));
+  overflow: auto;
+  max-height: min(335px, 55dvh);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: #252923;
+  box-shadow: 0 8px 32px #18281f25;
+}
+.reading-cta-dock[data-expanded="true"] .reading-cta-panel { display: grid; }
+.reading-cta-dock[data-expanded="true"] .reading-cta-trigger { display: none; }
+.reading-cta-panel img { width: 100%; height: auto; }
+.reading-cta-close {
+  position: absolute;
+  inset: 4px 4px auto auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: #202624;
+  font-size: 25px;
+  line-height: 1;
+}
+.reading-cta-copy { padding: 12px 16px 14px; }
+.reading-cta-copy p { font-size: 16px; font-weight: 700; line-height: 1.5; margin: 0 0 8px; }
+.reading-cta-copy small { color: #515650; font-size: 11px; display: block; }
+.reading-cta-copy small a { text-decoration: underline; }
+.reading-cta-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 6px;
+  margin-block-end: 6px;
+  padding-inline: 12px;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+@media (max-width: 639px) {
+  .reading-reference-sheet .article-reading > p { margin-block-end: 24px; }
+  .reading-reference-sheet .article-reading > h2 { font-size: 20px; margin-block: 40px 18px; }
+}
+@media (min-width: 1200px) {
+  .reading-cta-dock, body:has(.reading-cta-dock[data-expanded="true"]) .reading-cta-dock {
+    inset-inline: auto 20px;
+    inset-block-end: 88px;
+  }
+  .reading-cta-dock .reading-cta-trigger { display: none; }
+  .reading-cta-dock .reading-cta-panel {
+    display: grid;
+    width: min(360px, 25vw);
+    grid-template-columns: 1fr;
+  }
+  .reading-cta-copy { padding-inline-end: 20px; }
+}

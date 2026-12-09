@@ -1,0 +1,98 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
+import { CAREER_CONSULTATION_URL } from "@/lib/career-consultation";
+import { CAREER_CONSULTATION_OPERATOR } from "@/lib/site-operator";
+
+export function ReadingConsultationPopup({ slug }: { slug: string }) {
+  const heading = useId();
+  const panel = useId();
+  const [eligible, setEligible] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
+  const storeKey = `naru-reading-cta-closed:${slug}`;
+
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(storeKey)) return;
+    } catch { /* Private browsing: retain dismissal in this mount. */ }
+    const body = document.querySelector(".reading-reference-sheet .article-reading");
+    const inline = document.getElementById("careerquest-consultation");
+    if (!body || !inline) return;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const bounds = body.getBoundingClientRect();
+      const readEnough = bounds.top + bounds.height * 0.55 <= innerHeight * 0.68;
+      setEligible(readEnough && inline.getBoundingClientRect().top > innerHeight + 32);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    addEventListener("scroll", schedule, { passive: true });
+    addEventListener("resize", schedule);
+    schedule();
+    return () => {
+      cancelAnimationFrame(frame);
+      removeEventListener("scroll", schedule);
+      removeEventListener("resize", schedule);
+    };
+  }, [storeKey]);
+
+  function dismiss() {
+    setDismissed(true);
+    setExpanded(false);
+    try { sessionStorage.setItem(storeKey, "1"); } catch { /* No persistence available. */ }
+  }
+
+  return eligible && !dismissed ? (
+    <div className="reading-cta-dock" data-expanded={expanded} data-nosnippet="">
+      <button
+        ref={trigger}
+        className="reading-cta-trigger"
+        type="button"
+        aria-expanded={expanded}
+        aria-controls={panel}
+        onClick={() => {
+          setExpanded(true);
+          requestAnimationFrame(() => close.current?.focus({ preventScroll: true }));
+        }}
+      >キャリア相談</button>
+      <section
+        id={panel}
+        className="reading-cta-panel"
+        aria-labelledby={heading}
+        onKeyDown={(event) => {
+          if (event.key !== "Escape") return;
+          event.preventDefault();
+          if (expanded && trigger.current?.getClientRects().length) {
+            setExpanded(false);
+            requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
+          } else dismiss();
+        }}
+      >
+        <button ref={close} type="button" aria-label="相談の案内を閉じる" className="reading-cta-close" onClick={dismiss}>×</button>
+        {/* Full, uncropped approved creative. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/cta/careerquest-see-dates.jpg" alt="" width="1536" height="786" decoding="async" />
+        <div className="reading-cta-copy">
+          <p id={heading}>今の経験を活かせる仕事を探したい方へ</p>
+          <a
+            className="reading-cta-action"
+            href={CAREER_CONSULTATION_URL}
+            rel="nofollow sponsored noreferrer"
+            data-track-event="cta_click"
+            data-track-cta_kind="career_consultation"
+            data-track-article_slug={slug}
+            data-track-placement="floating"
+            data-track-variant="reading_reference_popup"
+          >相談できる日を見る <span aria-hidden="true">→</span></a>
+          <small>相談・職業紹介：{CAREER_CONSULTATION_OPERATOR}<br /><Link href="/privacy#career-consultation">予約情報の取り扱い</Link></small>
+        </div>
+      </section>
+    </div>
+  ) : null;
+}
