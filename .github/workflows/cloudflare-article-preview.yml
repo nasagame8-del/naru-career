@@ -345,8 +345,41 @@ jobs:
             grep -qi '^x-robots-tag:.*noindex' /tmp/end-headers
             test "$(grep -o 'data-track-cta_kind="career_consultation"' /tmp/end-body | wc -l)" = 1
             grep -Fq "data-track-article_slug=\"$slug\"" /tmp/end-body
-            grep -Fq 'data-nosnippet' /tmp/end-body
-            grep -Fq 'https://timerex.net/s/aikawa20030403_ca5a/b518b54f' /tmp/end-body
+            python3 - "$slug" /tmp/end-body <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import sys
+
+          slug, path = sys.argv[1:]
+
+          class ConsultationHTML(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.cards = []
+                  self.links = []
+                  self.in_card = False
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if "career-consultation" in attrs.get("class", "").split():
+                      self.cards.append((tag, "data-nosnippet" in attrs))
+                      self.in_card = True
+                  if tag == "a" and attrs.get("data-track-cta_kind") == "career_consultation":
+                      self.links.append((self.in_card, attrs))
+
+              def handle_endtag(self, tag):
+                  if tag == "section" and self.in_card:
+                      self.in_card = False
+
+          html = ConsultationHTML()
+          html.feed(Path(path).read_text(encoding="utf-8"))
+          html.close()
+          assert html.cards == [("section", True)], f"{slug}: expected one supported snippet guard on the CTA card"
+          assert len(html.links) == 1 and html.links[0][0] and not html.in_card, f"{slug}: CTA must be inside a closed guarded card"
+          link = html.links[0][1]
+          assert link.get("data-track-article_slug") == slug and link.get("data-track-placement") == "inline", slug
+          assert link.get("href") == "https://timerex.net/s/aikawa20030403_ca5a/b518b54f", slug
+          PY
           done
 
       - name: Publish direct preview URL to PR

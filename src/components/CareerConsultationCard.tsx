@@ -59,7 +59,7 @@ export function CareerConsultationArticleEnd({ slug }: { slug: string }) {
   if (!copy) return null;
 
   return (
-    <aside className="career-consultation not-prose" aria-label="キャリア相談会" data-cta-placement="inline" data-nosnippet="">
+    <section className="career-consultation not-prose" role="complementary" aria-label="キャリア相談会" data-cta-placement="inline" data-nosnippet="">
       <p className="career-consultation__title">{copy.heading}</p>
       <p className="career-consultation__prompt">{copy.description}</p>
       <a
@@ -78,6 +78,6 @@ export function CareerConsultationArticleEnd({ slug }: { slug: string }) {
         予約受付・相談・職業紹介：{CAREER_CONSULTATION_OPERATOR}<br />
         <Link href="/privacy#career-consultation">予約情報の取り扱い</Link>
       </p>
-    </aside>
+    </section>
   );
 }
