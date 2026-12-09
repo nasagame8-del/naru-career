@@ -47,17 +47,19 @@ AIを使うなら、読みやすく整えるところに使い、自分が担当
 
 日本の中途採用には、**自分で応募する、現役社員に紹介してもらう、以前の勤務先に戻る、企業から誘われる**といった入口があります。
 
+<div class="article-recruiting-routes">
 <table>
 <thead>
 <tr><th scope="col">採用経路</th><th scope="col">会社とつながるきっかけ</th></tr>
 </thead>
 <tbody>
 <tr><th scope="row">一般応募</th><td><strong>自分から応募。</strong> 求人サイトや企業の採用ページで募集を見つけます。</td></tr>
-<tr><th scope="row"><a href="/articles/referral-hiring">リファラル<wbr>採用</a></th><td><strong>現役社員からの紹介。</strong> たとえば、転職先で働く元同僚が採用担当者につないでくれます。</td></tr>
-<tr><th scope="row"><a href="/articles/alumni-hiring">アルムナイ<wbr>採用</a></th><td><strong>元社員の再入社。</strong> 自分が以前働いていた会社に、再入社を希望して応募します。</td></tr>
-<tr><th scope="row"><a href="/articles/direct-recruiting">ダイレクト<wbr>リクルーティング</a></th><td><strong>企業からのスカウト。</strong> 企業の採用担当者が転職サービスなどを通じて候補者に直接声をかけます。</td></tr>
+<tr><th scope="row"><a href="/articles/referral-hiring"><span>リファラル</span><wbr><span>採用</span></a></th><td><strong>現役社員からの紹介。</strong> たとえば、応募先で働く元同僚が採用担当につないでくれます。</td></tr>
+<tr><th scope="row"><a href="/articles/alumni-hiring"><span>アルムナイ</span><wbr><span>採用</span></a></th><td><strong>元社員の再入社。</strong> 自分が以前働いていた会社に、再入社を希望して応募します。</td></tr>
+<tr><th scope="row"><a href="/articles/direct-recruiting"><span>企業からの</span><wbr><span>スカウト</span></a></th><td><strong>企業が候補者に直接声をかける。</strong> ダイレクトリクルーティングとも呼ばれます。</td></tr>
 </tbody>
 </table>
+</div>
 
 たとえば[りそなグループの採用サイト](https://www.resona-saiyo.com/recruit/info/referral-alumni/)では、社員に紹介された人と、再入社を希望する元社員で応募窓口が分かれています。どちらも採用の入口で、応募した時点で内定が決まるわけではありません。
 
