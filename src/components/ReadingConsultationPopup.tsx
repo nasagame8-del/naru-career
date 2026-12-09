@@ -13,9 +13,18 @@ export function ReadingConsultationPopup({ slug }: { slug: string }) {
   const [dismissed, setDismissed] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
-  const storeKey = `naru-reading-cta-closed:${slug}`;
+  const storeKey = `naru-reading-cta-closed-v2:${slug}`;
 
   useEffect(() => {
+    const demo = /^naru-pr-\d+-preview\.broad-fuchsia\.workers\.dev$/.test(location.hostname)
+      && new URLSearchParams(location.search).get("popup") === "1";
+    if (demo) {
+      const show = requestAnimationFrame(() => {
+        setEligible(true);
+        setExpanded(true);
+      });
+      return () => cancelAnimationFrame(show);
+    }
     try {
       if (sessionStorage.getItem(storeKey)) return;
     } catch { /* Private browsing: retain dismissal in this mount. */ }
@@ -25,20 +34,28 @@ export function ReadingConsultationPopup({ slug }: { slug: string }) {
     let frame = 0;
     const check = () => {
       frame = 0;
+      const visibleHeight = Math.min(innerHeight, visualViewport?.height ?? innerHeight);
       const bounds = body.getBoundingClientRect();
-      const readEnough = bounds.top + bounds.height * 0.55 <= innerHeight * 0.68;
-      setEligible(readEnough && inline.getBoundingClientRect().top > innerHeight + 32);
+      // Keep a broad display window from the lead to when the end banner is prominent.
+      const lead = bounds.top + Math.min(112, bounds.height * 0.18);
+      const readStarted = scrollY >= 48 && lead <= visibleHeight * 0.68;
+      setEligible(readStarted && inline.getBoundingClientRect().top > visibleHeight * 0.55);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(check);
     };
+    const size = new ResizeObserver(schedule);
+    size.observe(body);
     addEventListener("scroll", schedule, { passive: true });
     addEventListener("resize", schedule);
+    visualViewport?.addEventListener("resize", schedule);
     schedule();
     return () => {
       cancelAnimationFrame(frame);
+      size.disconnect();
       removeEventListener("scroll", schedule);
       removeEventListener("resize", schedule);
+      visualViewport?.removeEventListener("resize", schedule);
     };
   }, [storeKey]);
 
