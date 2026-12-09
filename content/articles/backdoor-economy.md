@@ -45,7 +45,21 @@ AIを使うなら、読みやすく整えるところに使い、自分が担当
 
 ## 日本ではどのような採用経路があるのか
 
-社員が知人を紹介するのがリファラル採用。元社員を再び採用するのは[アルムナイ採用](/articles/alumni-hiring)です。[ダイレクトリクルーティング](/articles/direct-recruiting)は企業から候補者へのスカウトで、知人の紹介とは別の経路です。
+日本の中途採用には、**自分で応募する、現役社員に紹介してもらう、以前の勤務先に戻る、企業から誘われる**といった入口があります。
+
+<table>
+<thead>
+<tr><th scope="col">採用経路</th><th scope="col">会社とつながるきっかけ</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">一般応募</th><td><strong>自分から応募。</strong> 求人サイトや企業の採用ページで募集を見つけます。</td></tr>
+<tr><th scope="row"><a href="/articles/referral-hiring">リファラル<wbr>採用</a></th><td><strong>現役社員からの紹介。</strong> たとえば、転職先で働く元同僚が採用担当者につないでくれます。</td></tr>
+<tr><th scope="row"><a href="/articles/alumni-hiring">アルムナイ<wbr>採用</a></th><td><strong>元社員の再入社。</strong> 自分が以前働いていた会社に、再入社を希望して応募します。</td></tr>
+<tr><th scope="row"><a href="/articles/direct-recruiting">ダイレクト<wbr>リクルーティング</a></th><td><strong>企業からのスカウト。</strong> 企業の採用担当者が転職サービスなどを通じて候補者に直接声をかけます。</td></tr>
+</tbody>
+</table>
+
+たとえば[りそなグループの採用サイト](https://www.resona-saiyo.com/recruit/info/referral-alumni/)では、社員に紹介された人と、再入社を希望する元社員で応募窓口が分かれています。どちらも採用の入口で、応募した時点で内定が決まるわけではありません。
 
 ## 第二新卒や若手社会人が今からできること
 
