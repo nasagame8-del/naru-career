@@ -6,6 +6,9 @@ export function CareerConsultationCard({ slug, placement = "inline" }: {
   slug: string;
   placement?: "inline" | "sidebar";
 }) {
+  if (slug === "career-advisor-want-to-quit") {
+    return placement === "inline" ? <CareerQuestDateBanner slug={slug} /> : null;
+  }
   const prompt = getCareerConsultationPrompt(slug);
   if (!prompt) return null;
 
@@ -50,6 +53,39 @@ export function CareerConsultationCard({ slug, placement = "inline" }: {
         <img src="/images/cta/career-consultation-talk.webp" alt="" width="768" height="512" loading="lazy" decoding="async" />
       </div>
     </aside>
+  );
+}
+
+function CareerQuestDateBanner({ slug }: { slug: string }) {
+  return (
+    <section
+      id="careerquest-consultation"
+      role="complementary"
+      aria-label="キャリア相談会"
+      className="not-prose my-7 scroll-mt-24"
+      data-nosnippet=""
+      data-cta-placement="inline"
+    >
+      <a
+        className="block overflow-hidden rounded-xl border border-[var(--line)] focus-visible:outline-2 focus-visible:outline-offset-4"
+        href={CAREER_CONSULTATION_URL}
+        rel="nofollow sponsored noreferrer"
+        data-track-event="cta_click"
+        data-track-cta_kind="career_consultation"
+        data-track-article_slug={slug}
+        data-track-placement="inline"
+        data-track-variant="careerquest_see_dates"
+      >
+        {/* Owner-supplied creative; retain the full aspect ratio and reserve its space. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/cta/careerquest-see-dates.jpg" alt="キャリアクエストで次のキャリアを見つける。キャリア相談できる日を見る" width="1536" height="786" className="block h-auto w-full" loading="lazy" decoding="async" />
+      </a>
+      <p className="mt-2 text-xs leading-relaxed text-[var(--ink-soft)]">
+        予約受付・相談・職業紹介：{CAREER_CONSULTATION_OPERATOR}
+        <br />
+        <Link href="/privacy#career-consultation" className="underline">予約情報の取り扱い</Link>
+      </p>
+    </section>
   );
 }
 

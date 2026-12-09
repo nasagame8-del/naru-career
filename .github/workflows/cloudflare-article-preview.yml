@@ -72,7 +72,11 @@ jobs:
           # UI-only branches preview an existing representative article.
           # Article PRs still require exactly one changed Markdown file.
           if [ "${#ARTICLES[@]}" -eq 0 ] && [[ "$HEAD_REF" == ui/* || "$HEAD_REF" == fix/* ]]; then
-            ARTICLES=("content/articles/employee-contractor-pay-comparison.md")
+            if [[ "$HEAD_REF" == ui/careerquest-date-banner-pilot ]]; then
+              ARTICLES=("content/articles/career-advisor-want-to-quit.md")
+            else
+              ARTICLES=("content/articles/employee-contractor-pay-comparison.md")
+            fi
             test -s "${ARTICLES[0]}"
           fi
 
