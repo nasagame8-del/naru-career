@@ -1,6 +1,12 @@
 export const CAREER_CONSULTATION_URL = "https://timerex.net/s/aikawa20030403_ca5a/b518b54f";
 
 const prompts: Readonly<Record<string, readonly string[]>> = {
+  "career-advisor-want-to-quit": [
+    "面談の仕事は続けたい。",
+    "でも、今の働き方は変えたい。",
+    "次にどんな求人を探すか、",
+    "迷ったらキャリア相談会へ。",
+  ],
   "after-resignation-first-week": [
     "応募先の職種が決まらない。",
     "どの求人から見ればいいか迷う。",

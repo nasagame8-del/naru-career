@@ -142,9 +142,11 @@ export default async function ArticlePage(props: {
               <ShareButtons slug={slug} title={article.title} />
             </div>
 
-            <p className="text-ink-soft leading-relaxed mb-8">
-              {article.excerpt}
-            </p>
+            {!article.compactIntro && (
+              <p className="text-ink-soft leading-relaxed mb-8">
+                {article.excerpt}
+              </p>
+            )}
 
             {(article.heroImagePath || article.cardImagePath) && (
               <div className="mb-8 rounded-sm overflow-hidden">
@@ -161,7 +163,7 @@ export default async function ArticlePage(props: {
               </div>
             )}
 
-            {article.summary.length > 0 && (
+            {!article.compactIntro && article.summary.length > 0 && (
               <LabeledBox label="この記事で分かること" className="mt-6 mb-5">
                 <ul>
                   {article.summary.map((point, i) => (
@@ -179,7 +181,7 @@ export default async function ArticlePage(props: {
               </LabeledBox>
             )}
 
-            <TableOfContents headings={article.headings} />
+            {!article.compactIntro && <TableOfContents headings={article.headings} />}
 
             <ArticleBody
               className="prose article-reading"
