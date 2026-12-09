@@ -100,6 +100,9 @@ jobs:
           if [[ "$SLUG" == backdoor-economy ]] && ! git diff --quiet "$BASE_SHA...$HEAD_SHA" -- src/lib/career-consultation.ts; then
             echo "consultation_slugs=ses-company-bankruptcy contractor-client-bankruptcy ses-explained" >> "$GITHUB_OUTPUT"
           fi
+          if [[ "$HEAD_REF" == ui/article-reading-reference-pilot && "$SLUG" == career-advisor-want-to-quit ]]; then
+            echo "reading_slugs=backdoor-economy after-resignation-first-week ses-company-bankruptcy" >> "$GITHUB_OUTPUT"
+          fi
           echo "Detected article: $SLUG"
 
       - name: Check four article images
@@ -144,6 +147,7 @@ jobs:
           EDITORIAL_SLUGS: ${{ steps.article.outputs.batch_slugs }}
           SECONDARY_SLUG: ${{ steps.article.outputs.qa_secondary }}
           CONSULTATION_SLUGS: ${{ steps.article.outputs.consultation_slugs }}
+          READING_SLUGS: ${{ steps.article.outputs.reading_slugs }}
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
@@ -169,6 +173,11 @@ jobs:
           const allowedConsultationSlugs = new Set(['ses-company-bankruptcy', 'contractor-client-bankruptcy', 'ses-explained']);
           for (const item of consultationSlugs) {
             if (slug !== 'backdoor-economy' || !allowedConsultationSlugs.has(item)) throw new Error('Invalid consultation preview slug');
+            articlePages['/articles/' + item] = fs.readFileSync('.next/server/app/articles/' + item + '.html', 'utf8');
+          }
+          const allowedReadingSlugs = new Set(['backdoor-economy', 'after-resignation-first-week', 'ses-company-bankruptcy']);
+          for (const item of (process.env.READING_SLUGS || '').split(' ').filter(Boolean)) {
+            if (slug !== 'career-advisor-want-to-quit' || !allowedReadingSlugs.has(item)) throw new Error('Invalid reading preview slug');
             articlePages['/articles/' + item] = fs.readFileSync('.next/server/app/articles/' + item + '.html', 'utf8');
           }
           const categoryDir = '.next/server/app/category';
@@ -342,6 +351,7 @@ jobs:
           URL: ${{ steps.deploy.outputs.url }}
           PRIMARY: ${{ steps.article.outputs.slug }}
           CONSULTATION_SLUGS: ${{ steps.article.outputs.consultation_slugs }}
+          READING_SLUGS: ${{ steps.article.outputs.reading_slugs }}
         run: |
           set -euo pipefail
           for slug in "$PRIMARY" $CONSULTATION_SLUGS; do
@@ -394,6 +404,7 @@ jobs:
           ARTICLE_SLUG: ${{ steps.article.outputs.slug }}
           SECONDARY_SLUG: ${{ steps.article.outputs.qa_secondary }}
           CONSULTATION_SLUGS: ${{ steps.article.outputs.consultation_slugs }}
+          READING_SLUGS: ${{ steps.article.outputs.reading_slugs }}
           PREVIEW_URL: ${{ steps.deploy.outputs.url }}
           EDITORIAL_SLUGS: ${{ steps.article.outputs.batch_slugs }}
         shell: bash
@@ -404,7 +415,7 @@ jobs:
           if [ -n "$SECONDARY_SLUG" ]; then
             BODY="$(printf '%s\n- Second consultation preview: %s/articles/%s' "$BODY" "$PREVIEW_URL" "$SECONDARY_SLUG")"
           fi
-          for item in $EDITORIAL_SLUGS $CONSULTATION_SLUGS; do
+          for item in $EDITORIAL_SLUGS $CONSULTATION_SLUGS $READING_SLUGS; do
             BODY="$(printf '%s\n- %s/articles/%s' "$BODY" "$PREVIEW_URL" "$item")"
           done
           COMMENT_ID="$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" --paginate --jq '.[] | select(.body | contains("<!-- naru-cloudflare-article-preview -->")) | .id' | head -n1)"

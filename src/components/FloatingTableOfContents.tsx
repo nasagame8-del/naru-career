@@ -54,7 +54,7 @@ export function FloatingTableOfContents({
   if (headings.length === 0 && !children) return null;
 
   return (
-    <div className={styles.dock}>
+    <div className={styles.dock} data-naru-toc-open={open ? "true" : undefined}>
       {headings.length > 0 && (
         <>
           {open && (
