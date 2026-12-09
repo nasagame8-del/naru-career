@@ -1193,13 +1193,19 @@ time, .date-text {
   .prose .article-recruiting-routes :is(th, td) { padding-inline: 0.625rem; }
 }
 
-/* CONTENNA reference trial: one article, NARU colors and content. */
+/* Article reading standard. Keep marketing surfaces and table layouts separate. */
 .reading-reference-sheet { color: #242722; }
 .reading-reference-sheet .editorial-title {
   max-inline-size: 26em;
   line-height: 1.35;
+  text-wrap: balance;
   word-break: auto-phrase;
   overflow-wrap: anywhere;
+}
+.article-title-clause { display: block; }
+.article-title-phrase { display: inline-block; max-inline-size: 100%; }
+@media (max-width: 360px) {
+  .reading-reference-sheet .editorial-title { font-size: 24px; }
 }
 .reading-reference-sheet .prose.article-reading {
   max-inline-size: 760px;

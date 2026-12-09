@@ -73,7 +73,9 @@ export default async function ArticlePage(props: {
   if (!getArticleSlugs().includes(slug)) notFound();
 
   const article = await getArticle(slug);
-  const readingReference = slug === "career-advisor-want-to-quit";
+  const readingConsultationPilot = slug === "career-advisor-want-to-quit";
+  const titleUsesCareerAdvisorBreak =
+    readingConsultationPilot && article.title === "キャリアアドバイザーを辞めたい。面談は好きなのに";
   const consultationOffset = getCareerConsultationOffset(slug, article.headings, article.contentHtml);
   const allArticles = getAllArticleMetas();
   const relatedArticles = allArticles
@@ -121,14 +123,16 @@ export default async function ArticlePage(props: {
         </nav>
 
         <div className="editorial-layout article-detail-layout">
-          <article className={readingReference ? "article-sheet reading-reference-sheet" : "article-sheet"}>
+          <article className="article-sheet reading-reference-sheet">
             <span
               className={`ui-nowrap inline-block text-xs font-mono font-medium px-2 py-0.5 rounded ${theme.tag}`}
             >
               {article.category}
             </span>
             <h1 className="editorial-title mt-3 mb-5">
-              {article.title}
+              {titleUsesCareerAdvisorBreak ? (
+                <><span className="article-title-clause"><span className="article-title-phrase">キャリアアドバイザーを</span><wbr /><span className="article-title-phrase">辞めたい。</span></span><span className="article-title-clause article-title-phrase">面談は好きなのに</span></>
+              ) : article.title}
             </h1>
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-6">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-soft font-mono">
@@ -183,7 +187,7 @@ export default async function ArticlePage(props: {
               </LabeledBox>
             )}
 
-            {(!article.compactIntro || readingReference) && <TableOfContents headings={article.headings} />}
+            <TableOfContents headings={article.headings} />
 
             <ArticleBody
               className="prose article-reading"
@@ -325,7 +329,7 @@ export default async function ArticlePage(props: {
       </div>
 
       <FloatingTableOfContents key={slug} headings={article.headings}>
-        {!readingReference && <DiagnosisBanner
+        {!readingConsultationPilot && <DiagnosisBanner
           href={
             article.category === "エージェント比較" || article.cta_agents.length > 0
               ? "/agent-diagnosis"
@@ -334,7 +338,7 @@ export default async function ArticlePage(props: {
           ctaFocus={article.ctaFocus || undefined}
         />}
       </FloatingTableOfContents>
-      {readingReference && <ReadingConsultationPopup key={slug} slug={slug} />}
+      {readingConsultationPilot && <ReadingConsultationPopup key={slug} slug={slug} />}
     </>
   );
 }
