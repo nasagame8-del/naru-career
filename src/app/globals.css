@@ -1171,3 +1171,24 @@ time, .date-text {
   .career-talk-card p.career-talk-card__wordmark { font-size: 36px; }
   .career-talk-card p.career-talk-card__note { font-size: 10px; }
 }
+
+/* A short, vertically scanned glossary table, scoped to the hiring-routes section. */
+.prose .article-recruiting-routes table {
+  table-layout: fixed;
+  line-height: 1.65;
+}
+.prose .article-recruiting-routes th:first-child { width: 35%; }
+.prose .article-recruiting-routes :is(th, td) {
+  min-width: 0;
+  padding: 0.625rem 0.75rem;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+.prose .article-recruiting-routes tbody th {
+  background: var(--bg-soft);
+}
+.prose .article-recruiting-routes tbody th a span { display: inline-block; }
+@media (max-width: 360px) {
+  .prose .article-recruiting-routes :is(th, td) { padding-inline: 0.625rem; }
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CAREER_CONSULTATION_URL, getCareerConsultationPrompt } from "./career-consultation";
+import { CAREER_CONSULTATION_URL, getCareerConsultationEndCopy, getCareerConsultationPrompt } from "./career-consultation";
 
 describe("転職相談会のパイロット", () => {
   it("承認済みのTimeRexページには読者情報を付けない", () => {
@@ -15,4 +15,15 @@ describe("転職相談会のパイロット", () => {
     expect(getCareerConsultationPrompt("contractor-how-to-quit")).toBeNull();
     expect(getCareerConsultationPrompt("__proto__")).toBeNull();
   });
+});
+
+
+it("the informational articles get a single article-end variant and no sidebar prompt", () => {
+  for (const slug of ["backdoor-economy", "ses-company-bankruptcy", "contractor-client-bankruptcy", "ses-explained"]) {
+    expect(getCareerConsultationEndCopy(slug)?.description).toBeTruthy();
+    expect(getCareerConsultationPrompt(slug)).toBeNull();
+  }
+  expect(getCareerConsultationEndCopy("after-resignation-first-week")).toBeNull();
+  expect(getCareerConsultationEndCopy("contractor-how-to-quit")).toBeNull();
+  expect(getCareerConsultationEndCopy("__proto__")).toBeNull();
 });

@@ -26,6 +26,29 @@ export function getCareerConsultationPrompt(slug: string): readonly string[] | n
   return Object.hasOwn(prompts, slug) ? prompts[slug] : null;
 }
 
+const articleEndCopy = {
+  "backdoor-economy": {
+    heading: "応募先を一人で絞りきれない方へ",
+    description: "今の経験をどんな職種で活かせるか、次に探す求人の条件をキャリア相談会で話せます。",
+  },
+  "ses-company-bankruptcy": {
+    heading: "手続きとは別に、次の職場を考えたい方へ",
+    description: "給与や離職票の確認は本文の窓口へ。転職先を探し始めたいときは、これまでの経験や次に希望する働き方をキャリア相談会で話せます。",
+  },
+  "contractor-client-bankruptcy": {
+    heading: "次は会社員として働くことも考えている方へ",
+    description: "未払い報酬の相談先は本文の窓口へ。業務委託から正社員などへの転職を考えているなら、今の経験を活かせる職種をキャリア相談会で話せます。",
+  },
+  "ses-explained": {
+    heading: "SESの求人に応募するか迷っている方へ",
+    description: "SESに進むか、別の働き方を探すか。何を優先して求人を選ぶか、キャリア相談会で話せます。",
+  },
+} as const;
+
+export function getCareerConsultationEndCopy(slug: string): { heading: string; description: string } | null {
+  return Object.hasOwn(articleEndCopy, slug) ? articleEndCopy[slug as keyof typeof articleEndCopy] : null;
+}
+
 const placementHeadings = {
   "after-resignation-first-week": "1週間で決めるのは、次に取る行動まで",
   "like-work-but-want-to-leave-company": "面接では、最初の1〜3か月の仕事を聞く",
