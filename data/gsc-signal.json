@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-08T07:51:53.312Z",
+  "generatedAt": "2026-12-09T07:03:47.179Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-11-21",
-    "endDate": "2026-12-04"
+    "startDate": "2026-11-22",
+    "endDate": "2026-12-05"
   },
   "previousRange": {
-    "startDate": "2026-11-07",
-    "endDate": "2026-11-20"
+    "startDate": "2026-11-08",
+    "endDate": "2026-11-21"
   },
   "visibleQueryCounts": {
     "current": 180,
-    "previous": 144,
+    "previous": 146,
     "new": 87
   },
   "positionBuckets": {
     "current": {
-      "top3": 12,
-      "top10": 67,
-      "top20": 106
+      "top3": 11,
+      "top10": 69,
+      "top20": 108
     },
     "previous": {
-      "top3": 8,
+      "top3": 7,
       "top10": 46,
-      "top20": 83
+      "top20": 84
     }
   },
   "querySignals": [
@@ -41,7 +41,7 @@
     },
     {
       "query": "ses 倒産",
-      "positionBand": "4-10",
+      "positionBand": "11-20",
       "signal": "quick_win"
     },
     {
@@ -50,8 +50,18 @@
       "signal": "quick_win"
     },
     {
+      "query": "労働条件通知書 内定承諾前 メール",
+      "positionBand": "11-20",
+      "signal": "quick_win"
+    },
+    {
       "query": "労働条件通知書 内定承諾前 貰えない",
       "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
+      "query": "第二新卒 4月入社",
+      "positionBand": "11-20",
       "signal": "quick_win"
     },
     {
@@ -60,22 +70,7 @@
       "signal": "quick_win"
     },
     {
-      "query": "第二新卒 4月入社",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
-      "query": "業務委託 急に辞める",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
       "query": "業務委託 辞め方",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
-      "query": "業務委託 辞める 言い方",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -85,7 +80,12 @@
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 切られる",
+      "query": "業務委託 辞める 言い方",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
+      "query": "業務委託 急に辞める",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -167,6 +167,11 @@
       "signal": "new"
     },
     {
+      "page": "/articles/contractor-client-bankruptcy",
+      "positionBand": "4-10",
+      "signal": "new"
+    },
+    {
       "page": "/agent-diagnosis",
       "positionBand": "4-10",
       "signal": "rising"
@@ -199,7 +204,7 @@
     {
       "page": "/articles/agent-referral-vs-self-apply",
       "positionBand": "4-10",
-      "signal": "new"
+      "signal": "rising"
     },
     {
       "page": "/articles/alumni-hiring",
@@ -225,11 +230,6 @@
       "page": "/articles/business-outsourcing-conversion-risk",
       "positionBand": "4-10",
       "signal": "rising"
-    },
-    {
-      "page": "/articles/certification-exam-on-hold",
-      "positionBand": "4-10",
-      "signal": "new"
     }
   ]
 }
