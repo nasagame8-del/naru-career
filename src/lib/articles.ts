@@ -177,6 +177,7 @@ export type ArticleMeta = {
   note_published: boolean;
   summary: string[];
   naruPoint: string;
+  compactIntro?: boolean;
   inlineFaq: InlineFAQ[];
   updateHistory: { date: string; description: string }[];
   resume_template: boolean;
@@ -270,6 +271,7 @@ export function getArticleMeta(slug: string): ArticleMeta {
     note_published: data.note_published ?? false,
     summary: data.summary ?? [],
     naruPoint: data.naruPoint ?? "",
+    compactIntro: data.compactIntro === true,
     inlineFaq: data.inlineFaq ?? [],
     updateHistory: data.updateHistory ?? [],
     resume_template: data.resume_template ?? false,
@@ -384,6 +386,7 @@ export async function getArticle(slug: string): Promise<Article> {
     note_published: data.note_published ?? false,
     summary: data.summary ?? [],
     naruPoint: data.naruPoint ?? "",
+    compactIntro: data.compactIntro === true,
     inlineFaq: placedInlineFaqs,
     updateHistory: data.updateHistory ?? [],
     resume_template: data.resume_template ?? false,
