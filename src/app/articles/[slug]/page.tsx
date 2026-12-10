@@ -81,6 +81,12 @@ export default async function ArticlePage(props: {
   const titleUsesCallCenterBreak = slug === "call-center-career-change"
     && article.title === "コールセンターから転職｜電話が少ない求人の見方";
   const consultationOffset = getCareerConsultationOffset(slug, article.headings, article.contentHtml);
+  const transferConsultationHeading = slug === "hr-industry-career-change"
+    ? article.headings.find(({ text }) => text === "職務経歴書には、何を聞いて何を変えたかを書く")
+    : undefined;
+  const transferConsultationOffset = transferConsultationHeading
+    ? article.contentHtml.indexOf(`<h2 id="${transferConsultationHeading.id}">`)
+    : -1;
   const allArticles = getAllArticleMetas();
   const relatedArticles = allArticles
     .filter(
@@ -202,7 +208,10 @@ export default async function ArticlePage(props: {
               style={{ "--category-color": theme.cssColor } as React.CSSProperties}
               contentHtml={article.contentHtml}
               widgets={ARTICLE_WIDGETS[slug] ?? []}
-              inlineCallout={consultationOffset > 0 ? {
+              inlineCallout={transferConsultationOffset > 0 ? {
+                index: transferConsultationOffset,
+                content: <CareerConsultationArticleEnd slug={slug} placement="body_inline" />,
+              } : consultationOffset > 0 ? {
                 index: consultationOffset, content: <CareerConsultationCard slug={slug} />,
               } : undefined}
             />
@@ -215,7 +224,7 @@ export default async function ArticlePage(props: {
 
             <FAQSection faqs={article.faq} borderClass={theme.border} />
 
-            <CareerConsultationArticleEnd slug={slug} />
+            {transferConsultationOffset <= 0 && <CareerConsultationArticleEnd slug={slug} />}
 
             {noteLink && (
               <div className="mt-10 p-5 bg-bg-soft border border-line rounded-lg">
