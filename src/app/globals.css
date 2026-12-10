@@ -1204,6 +1204,9 @@ time, .date-text {
 }
 .article-title-clause { display: block; }
 .article-title-phrase { display: inline-block; max-inline-size: 100%; }
+@media (361px <= width < 640px) {
+  .reading-reference-sheet .article-title-career-transfer { font-size: 26px; }
+}
 @media (max-width: 360px) {
   .reading-reference-sheet .editorial-title { font-size: 24px; }
 }
