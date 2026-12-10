@@ -27,6 +27,10 @@ export function getCareerConsultationPrompt(slug: string): readonly string[] | n
 }
 
 const articleEndCopy = {
+  "hr-industry-career-change": {
+    heading: "人材営業の経験を、次にどこで活かすか迷ったら",
+    description: "IT・人材業界の営業を候補にしている方は、いまの仕事で続けたいことを、キャリア相談会で整理できます。",
+  },
   "backdoor-economy": {
     heading: "応募先を一人で絞りきれない方へ",
     description: "今の経験をどんな職種で活かせるか、次に探す求人の条件をキャリア相談会で話せます。",
