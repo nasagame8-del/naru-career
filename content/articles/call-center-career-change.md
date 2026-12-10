@@ -1,6 +1,6 @@
 ---
 title: "コールセンターから転職｜電話対応を減らしたい人の求人の見方"
-category: "転職ノウハウ"
+category: "業界解説"
 keyword: "コールセンターから転職"
 datePublished: "2026-12-10"
 dateModified: "2026-12-10"
