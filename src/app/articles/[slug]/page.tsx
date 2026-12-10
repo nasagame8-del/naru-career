@@ -23,7 +23,7 @@ import { SurveyLink } from "@/components/SurveyLink";
 import { getNoteLinkMap } from "@/lib/note-feed";
 import { ArticleBody } from "@/components/ArticleBody";
 import { getCareerConsultationOffset } from "@/lib/career-consultation";
-import { CareerConsultationArticleEnd, CareerConsultationCard } from "@/components/CareerConsultationCard";
+import { CareerConsultationArticleEnd, CareerConsultationCard, CareerQuestDateBanner } from "@/components/CareerConsultationCard";
 import { LabeledBox } from "@/components/LabeledBox";
 import { ARTICLE_WIDGETS } from "@/lib/article-widgets";
 
@@ -210,7 +210,7 @@ export default async function ArticlePage(props: {
               widgets={ARTICLE_WIDGETS[slug] ?? []}
               inlineCallout={transferConsultationOffset > 0 ? {
                 index: transferConsultationOffset,
-                content: <CareerConsultationArticleEnd slug={slug} placement="body_inline" />,
+                content: <CareerQuestDateBanner slug={slug} placement="body_inline" />,
               } : consultationOffset > 0 ? {
                 index: consultationOffset, content: <CareerConsultationCard slug={slug} />,
               } : undefined}
