@@ -1,36 +1,41 @@
 {
-  "generatedAt": "2026-12-09T07:03:47.179Z",
+  "generatedAt": "2026-12-10T10:43:50.085Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-11-22",
-    "endDate": "2026-12-05"
+    "startDate": "2026-11-24",
+    "endDate": "2026-12-07"
   },
   "previousRange": {
-    "startDate": "2026-11-08",
-    "endDate": "2026-11-21"
+    "startDate": "2026-11-10",
+    "endDate": "2026-11-23"
   },
   "visibleQueryCounts": {
-    "current": 180,
-    "previous": 146,
-    "new": 87
+    "current": 190,
+    "previous": 140,
+    "new": 99
   },
   "positionBuckets": {
     "current": {
-      "top3": 11,
-      "top10": 69,
-      "top20": 108
+      "top3": 15,
+      "top10": 70,
+      "top20": 115
     },
     "previous": {
-      "top3": 7,
-      "top10": 46,
-      "top20": 84
+      "top3": 3,
+      "top10": 43,
+      "top20": 82
     }
   },
   "querySignals": [
     {
       "query": "バックドアエコノミー",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
+      "query": "バックドアエコノミーとは",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -75,27 +80,22 @@
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 契約更新しない 伝え方",
-      "positionBand": "11-20",
-      "signal": "quick_win"
-    },
-    {
-      "query": "業務委託 辞める 言い方",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
       "query": "業務委託 急に辞める",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 辞める時 言い方",
+      "query": "業務委託 契約更新しない 伝え方",
+      "positionBand": "11-20",
+      "signal": "quick_win"
+    },
+    {
+      "query": "失業手当 業務委託",
       "positionBand": "4-10",
       "signal": "rising"
     },
     {
-      "query": "doda dodax 違い",
+      "query": "業務委託 辞める時 言い方",
       "positionBand": "4-10",
       "signal": "rising"
     },
@@ -110,11 +110,6 @@
       "signal": "rising"
     },
     {
-      "query": "アルムナイ 例",
-      "positionBand": "41+",
-      "signal": "rising"
-    },
-    {
       "query": "フリーランス 契約解除",
       "positionBand": "41+",
       "signal": "rising"
@@ -122,11 +117,6 @@
     {
       "query": "フリーランス 未払い 契約書なし",
       "positionBand": "41+",
-      "signal": "rising"
-    },
-    {
-      "query": "個人事業主 業務委託 辞めたい",
-      "positionBand": "21-40",
       "signal": "rising"
     },
     {
@@ -140,13 +130,23 @@
       "signal": "rising"
     },
     {
-      "query": "失業手当 業務委託",
+      "query": "業務 委託 から 正社員",
+      "positionBand": "21-40",
+      "signal": "rising"
+    },
+    {
+      "query": "業務委託 出社",
       "positionBand": "11-20",
       "signal": "rising"
     },
     {
-      "query": "業務 委託 から 正社員",
-      "positionBand": "41+",
+      "query": "業務委託 失業保険",
+      "positionBand": "21-40",
+      "signal": "rising"
+    },
+    {
+      "query": "業務委託 失業手当",
+      "positionBand": "4-10",
       "signal": "rising"
     },
     {
@@ -172,7 +172,12 @@
       "signal": "new"
     },
     {
-      "page": "/agent-diagnosis",
+      "page": "/articles/contractor-client-cancellation-costs",
+      "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
+      "page": "/articles/second-new-grad-april-entry-schedule",
       "positionBand": "4-10",
       "signal": "rising"
     },
@@ -180,6 +185,11 @@
       "page": "/articles/ai-interview-screening",
       "positionBand": "1-3",
       "signal": "new"
+    },
+    {
+      "page": "/articles/employee-to-contractor-social-insurance",
+      "positionBand": "4-10",
+      "signal": "rising"
     },
     {
       "page": "/glossary",
@@ -192,9 +202,9 @@
       "signal": "rising"
     },
     {
-      "page": "/articles/agent-comparison-2026",
+      "page": "/articles/after-resignation-first-week",
       "positionBand": "4-10",
-      "signal": "rising"
+      "signal": "new"
     },
     {
       "page": "/articles/agent-free-and-cancel",
@@ -209,16 +219,6 @@
     {
       "page": "/articles/alumni-hiring",
       "positionBand": "21-40",
-      "signal": "rising"
-    },
-    {
-      "page": "/articles/bizreach-second-new-grad",
-      "positionBand": "4-10",
-      "signal": "rising"
-    },
-    {
-      "page": "/articles/business-outsourcing-conversion-risk",
-      "positionBand": "4-10",
       "signal": "rising"
     },
     {
