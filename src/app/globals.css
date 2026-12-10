@@ -1327,3 +1327,115 @@ html:has(.reading-consultation-modal[open]) { overflow: hidden; }
   .reading-consultation-modal__content { padding: 20px 22px 22px; }
   .reading-consultation-modal__content h2 { font-size: 20px; }
 }
+
+/* Article diagrams: live text and explicit relationships, not flat image labels. */
+.prose .naru-body-fig {
+  margin: 1.75rem 0 2rem;
+  padding: clamp(.75rem, 2.7vw, 1.375rem);
+  border: 1px solid #cddfd8;
+  border-radius: .875rem;
+  background: #f1f7f3;
+  color: #173a33;
+  scroll-margin-top: 6rem;
+}
+.prose .naru-body-fig figcaption {
+  margin: 0 0 .875rem;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  font-weight: 750;
+  color: #17473f;
+}
+.naru-body-fig .naru-fig-list,
+.naru-body-fig .naru-fig-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.naru-body-fig .naru-fig-list > li {
+  margin: 0;
+  padding: .75rem 0;
+  border-top: 1px solid #cddfd8;
+}
+.naru-body-fig .naru-fig-list > li:last-child { padding-bottom: 0; }
+.naru-body-fig .naru-fig-label {
+  display: block;
+  margin: 0 0 .625rem;
+  font-size: .875rem;
+  line-height: 1.5;
+  color: #274a41;
+  overflow-wrap: anywhere;
+}
+.naru-body-fig .naru-fig-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(3.1rem, auto) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(.3rem, 1.7vw, .85rem);
+}
+.naru-body-fig .naru-fig-node {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .4rem .5rem;
+  border: 1px solid #93b6a7;
+  border-radius: 1.15rem;
+  background: #fff;
+  color: #183b33;
+  font-size: .9375rem;
+  line-height: 1.45;
+  font-weight: 650;
+  text-align: center;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.naru-body-fig .naru-fig-line > .naru-fig-node:last-child {
+  background: #dcebe3;
+}
+.naru-body-fig .naru-fig-arrow {
+  display: grid;
+  justify-items: center;
+  gap: .15rem;
+  color: #315e50;
+  font-size: .75rem;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+}
+.naru-body-fig .naru-fig-arrow svg {
+  display: block;
+  width: clamp(1.5rem, 8vw, 2.5rem);
+  height: .75rem;
+}
+.naru-body-fig small {
+  display: block;
+  margin-top: .45rem;
+  color: #34574c;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+.naru-body-fig .naru-fig-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.45rem;
+}
+.naru-body-fig .naru-fig-steps > li { margin: 0; position: relative; }
+.naru-body-fig .naru-fig-steps > li + li::before {
+  content: "→";
+  position: absolute;
+  left: -1.35rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #315e50;
+  line-height: 1;
+}
+@media (max-width: 480px) {
+  .naru-body-fig .naru-fig-steps { grid-template-columns: 1fr; gap: 1.4rem; }
+  .naru-body-fig .naru-fig-steps > li + li::before {
+    content: "↓";
+    left: 50%;
+    top: -.15rem;
+    transform: translate(-50%, -100%);
+  }
+}
