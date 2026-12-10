@@ -56,7 +56,10 @@ export function CareerConsultationCard({ slug, placement = "inline" }: {
   );
 }
 
-function CareerQuestDateBanner({ slug }: { slug: string }) {
+export function CareerQuestDateBanner({ slug, placement = "inline" }: {
+  slug: string;
+  placement?: "inline" | "body_inline";
+}) {
   return (
     <section
       id="careerquest-consultation"
@@ -64,7 +67,7 @@ function CareerQuestDateBanner({ slug }: { slug: string }) {
       aria-label="キャリア相談会"
       className="not-prose my-7 scroll-mt-24"
       data-nosnippet=""
-      data-cta-placement="inline"
+      data-cta-placement={placement}
     >
       <a
         className="block overflow-hidden rounded-xl border border-[var(--line)] focus-visible:outline-2 focus-visible:outline-offset-4"
@@ -73,7 +76,7 @@ function CareerQuestDateBanner({ slug }: { slug: string }) {
         data-track-event="cta_click"
         data-track-cta_kind="career_consultation"
         data-track-article_slug={slug}
-        data-track-placement="inline"
+        data-track-placement={placement}
         data-track-variant="careerquest_see_dates"
       >
         {/* Owner-supplied creative; retain the full aspect ratio and reserve its space. */}
@@ -89,16 +92,13 @@ function CareerQuestDateBanner({ slug }: { slug: string }) {
   );
 }
 
-// 既定では本文やFAQの後に案内する。対象記事の配置テストでは同じ表示を本文中に移す。
-export function CareerConsultationArticleEnd({ slug, placement = "inline" }: {
-  slug: string;
-  placement?: "inline" | "body_inline";
-}) {
+// 情報目的の記事では、本文やFAQを読んだあとにだけ案内する。
+export function CareerConsultationArticleEnd({ slug }: { slug: string }) {
   const copy = getCareerConsultationEndCopy(slug);
   if (!copy) return null;
 
   return (
-    <section className="career-consultation not-prose" role="complementary" aria-label="キャリア相談会" data-cta-placement={placement} data-nosnippet="">
+    <section className="career-consultation not-prose" role="complementary" aria-label="キャリア相談会" data-cta-placement="inline" data-nosnippet="">
       <p className="career-consultation__title">{copy.heading}</p>
       <p className="career-consultation__prompt">{copy.description}</p>
       <a
@@ -108,7 +108,7 @@ export function CareerConsultationArticleEnd({ slug, placement = "inline" }: {
         data-track-event="cta_click"
         data-track-cta_kind="career_consultation"
         data-track-article_slug={slug}
-        data-track-placement={placement}
+        data-track-placement="inline"
       >
         相談会の日程を見る
       </a>
