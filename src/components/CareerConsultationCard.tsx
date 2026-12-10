@@ -56,7 +56,10 @@ export function CareerConsultationCard({ slug, placement = "inline" }: {
   );
 }
 
-function CareerQuestDateBanner({ slug }: { slug: string }) {
+export function CareerQuestDateBanner({ slug, placement = "inline" }: {
+  slug: string;
+  placement?: "inline" | "body_inline";
+}) {
   return (
     <section
       id="careerquest-consultation"
@@ -64,7 +67,7 @@ function CareerQuestDateBanner({ slug }: { slug: string }) {
       aria-label="キャリア相談会"
       className="not-prose my-7 scroll-mt-24"
       data-nosnippet=""
-      data-cta-placement="inline"
+      data-cta-placement={placement}
     >
       <a
         className="block overflow-hidden rounded-xl border border-[var(--line)] focus-visible:outline-2 focus-visible:outline-offset-4"
@@ -73,7 +76,7 @@ function CareerQuestDateBanner({ slug }: { slug: string }) {
         data-track-event="cta_click"
         data-track-cta_kind="career_consultation"
         data-track-article_slug={slug}
-        data-track-placement="inline"
+        data-track-placement={placement}
         data-track-variant="careerquest_see_dates"
       >
         {/* Owner-supplied creative; retain the full aspect ratio and reserve its space. */}
