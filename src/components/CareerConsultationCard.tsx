@@ -89,13 +89,16 @@ function CareerQuestDateBanner({ slug }: { slug: string }) {
   );
 }
 
-// 情報目的の記事では、本文やFAQを読んだあとにだけ案内する。
-export function CareerConsultationArticleEnd({ slug }: { slug: string }) {
+// 既定では本文やFAQの後に案内する。対象記事の配置テストでは同じ表示を本文中に移す。
+export function CareerConsultationArticleEnd({ slug, placement = "inline" }: {
+  slug: string;
+  placement?: "inline" | "body_inline";
+}) {
   const copy = getCareerConsultationEndCopy(slug);
   if (!copy) return null;
 
   return (
-    <section className="career-consultation not-prose" role="complementary" aria-label="キャリア相談会" data-cta-placement="inline" data-nosnippet="">
+    <section className="career-consultation not-prose" role="complementary" aria-label="キャリア相談会" data-cta-placement={placement} data-nosnippet="">
       <p className="career-consultation__title">{copy.heading}</p>
       <p className="career-consultation__prompt">{copy.description}</p>
       <a
@@ -105,7 +108,7 @@ export function CareerConsultationArticleEnd({ slug }: { slug: string }) {
         data-track-event="cta_click"
         data-track-cta_kind="career_consultation"
         data-track-article_slug={slug}
-        data-track-placement="inline"
+        data-track-placement={placement}
       >
         相談会の日程を見る
       </a>
