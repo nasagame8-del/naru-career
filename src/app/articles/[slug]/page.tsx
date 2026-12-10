@@ -78,6 +78,8 @@ export default async function ArticlePage(props: {
     readingConsultationPilot && article.title === "キャリアアドバイザーを辞めたい。面談は好きなのに";
   const titleUsesCareerTransferBreak = slug === "hr-industry-career-change"
     && article.title === "人材業界から転職するなら？営業経験を活かせる求人の選び方";
+  const titleUsesCallCenterBreak = slug === "call-center-career-change"
+    && article.title === "コールセンターから転職｜電話が少ない求人の見方";
   const consultationOffset = getCareerConsultationOffset(slug, article.headings, article.contentHtml);
   const allArticles = getAllArticleMetas();
   const relatedArticles = allArticles
@@ -131,11 +133,13 @@ export default async function ArticlePage(props: {
             >
               {article.category}
             </span>
-            <h1 className={`editorial-title mt-3 mb-5${titleUsesCareerTransferBreak ? " article-title-career-transfer" : ""}`}>
+            <h1 className={`editorial-title mt-3 mb-5${(titleUsesCareerTransferBreak || titleUsesCallCenterBreak) ? " article-title-career-transfer" : ""}`}>
               {titleUsesCareerAdvisorBreak ? (
                 <><span className="article-title-clause"><span className="article-title-phrase">キャリアアドバイザーを</span><wbr /><span className="article-title-phrase">辞めたい。</span></span><span className="article-title-clause article-title-phrase">面談は好きなのに</span></>
               ) : titleUsesCareerTransferBreak ? (
                 <><span className="article-title-clause"><span className="article-title-phrase">人材業界から</span><wbr /><span className="article-title-phrase">転職するなら？</span></span><span className="article-title-clause"><span className="article-title-phrase">営業経験を活かせる</span><wbr /><span className="article-title-phrase">求人の選び方</span></span></>
+              ) : titleUsesCallCenterBreak ? (
+                <><span className="article-title-clause"><span className="article-title-phrase">コールセンターから転職</span></span><span className="sr-only">｜</span><span className="article-title-clause"><span className="article-title-phrase">電話が少ない求人の見方</span></span></>
               ) : article.title}
             </h1>
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 mb-6">
