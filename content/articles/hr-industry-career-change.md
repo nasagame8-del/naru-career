@@ -75,3 +75,5 @@ note_published: false
 [//]: # (アイキャッチ見出し 人材業界から 転職するなら？)
 
 [//]: # (CTA placement pilot preview scope)
+
+[//]: # (Select this article for the CareerQuest pixel-banner preview.)
