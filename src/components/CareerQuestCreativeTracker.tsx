@@ -11,6 +11,7 @@ function queueGoogleEvent(event: string, params: Record<string, string>) {
   window.dataLayer = window.dataLayer || [];
   function gtag(..._args: [string, string, Record<string, string>]) {
     void _args;
+    // eslint-disable-next-line prefer-rest-params -- Google tag consumes the arguments object.
     window.dataLayer!.push(arguments as unknown as Record<string, unknown>);
   }
   gtag("event", event, { ...params, send_to: SITE_GA4 });
