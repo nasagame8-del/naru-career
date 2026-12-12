@@ -26,7 +26,10 @@ note_published: false
 
 研修中や忙しい日だけ電話に出るのか。そこが書いてなければ、面接で聞いてください。
 
-![求人票で見る記載例。チャット中心なら折り返しの有無を確認する。電話応対なしと明記される募集もある](/images/articles/call-center-career-change-01.webp)
+<figure class="naru-body-fig not-prose" id="figure-job-listing">
+<figcaption>求人票の表記と、面接で聞くこと</figcaption>
+<ul class="naru-fig-list"><li><div class="naru-fig-line"><span class="naru-fig-node">電話応対なし</span><span class="naru-fig-arrow"><span>面接で確認</span><svg viewBox="0 0 40 12" width="40" height="12" fill="none" aria-hidden="true"><path d="M1 6h37m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="naru-fig-node">研修中も電話に出ませんか？</span></div></li><li><div class="naru-fig-line"><span class="naru-fig-node">チャット中心</span><span class="naru-fig-arrow"><span>面接で確認</span><svg viewBox="0 0 40 12" width="40" height="12" fill="none" aria-hidden="true"><path d="M1 6h37m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="naru-fig-node">誰が電話を取り、誰が折り返しますか？</span></div></li></ul>
+</figure>
 
 ## 電話対応が違う3つの求人
 
@@ -38,7 +41,10 @@ note_published: false
 
 急に鳴る電話がつらかった人は、この求人なら電話の時間を先に決めておけるのか聞いてみてください。
 
-![電話応対なし、最初の電話は外部、導入の案内は電話中心という3つの例](/images/articles/call-center-career-change-02.webp)
+<figure class="naru-body-fig not-prose" id="figure-who-takes-the-call">
+<figcaption>電話があるのは、どの場面？</figcaption>
+<ul class="naru-fig-list"><li><strong class="naru-fig-label">NTTデータ・ウィズ（金沢）</strong><div class="naru-fig-line"><span class="naru-fig-node">利用者</span><span class="naru-fig-arrow"><span>チャット</span><svg viewBox="0 0 40 12" width="40" height="12" fill="none" aria-hidden="true"><path d="M1 6h37m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="naru-fig-node">チャット担当</span></div><small>この募集では電話応対なし。</small></li><li><strong class="naru-fig-label">Terra Charge</strong><div class="naru-fig-line"><span class="naru-fig-node">利用者</span><span class="naru-fig-arrow"><span>最初の電話</span><svg viewBox="0 0 40 12" width="40" height="12" fill="none" aria-hidden="true"><path d="M1 6h37m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="naru-fig-node">外部窓口</span></div><small>配属先が折り返すかは求人票に記載なし。</small></li><li><strong class="naru-fig-label">GMO TECHホールディングス</strong><div class="naru-fig-line"><span class="naru-fig-node">導入担当</span><span class="naru-fig-arrow"><span>案内の電話</span><svg viewBox="0 0 40 12" width="40" height="12" fill="none" aria-hidden="true"><path d="M1 6h37m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="naru-fig-node">契約店舗</span></div></li></ul>
+</figure>
 
 ## 面接で電話の件数を聞く
 
@@ -58,7 +64,10 @@ note_published: false
 
 電話の件数に加えて、**聞いた内容をどう調べ、誰に渡したか**を書きます。Terra Chargeの求人でも、難しい問い合わせを上長に引き継いだ経験や、ビジネスメールの経験を応募条件に挙げています。
 
-![職務経歴書に残す内容。聞いたこと、調べたこと、上長に共有したこと](/images/articles/call-center-career-change-03.webp)
+<figure class="naru-body-fig not-prose" id="figure-resume-steps">
+<figcaption>職務経歴書に書く順番</figcaption>
+<ol class="naru-fig-steps"><li><span class="naru-fig-node">何を聞いたか</span></li><li><span class="naru-fig-node">何を調べたか</span></li><li><span class="naru-fig-node">誰に伝えたか</span></li></ol>
+</figure>
 
 請求の問い合わせを担当していた人なら、たとえばこんな書き方です。
 
