@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-12T11:57:54.868Z",
+  "generatedAt": "2026-12-13T09:46:22.263Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-11-26",
-    "endDate": "2026-12-09"
+    "startDate": "2026-11-27",
+    "endDate": "2026-12-10"
   },
   "previousRange": {
-    "startDate": "2026-11-12",
-    "endDate": "2026-11-25"
+    "startDate": "2026-11-13",
+    "endDate": "2026-11-26"
   },
   "visibleQueryCounts": {
-    "current": 202,
-    "previous": 135,
-    "new": 117
+    "current": 212,
+    "previous": 139,
+    "new": 129
   },
   "positionBuckets": {
     "current": {
       "top3": 15,
-      "top10": 77,
-      "top20": 122
+      "top10": 72,
+      "top20": 119
     },
     "previous": {
-      "top3": 3,
-      "top10": 37,
-      "top20": 78
+      "top3": 4,
+      "top10": 41,
+      "top20": 79
     }
   },
   "querySignals": [
@@ -55,12 +55,12 @@
       "signal": "quick_win"
     },
     {
-      "query": "労働条件通知書 内定承諾前 メール",
+      "query": "第二新卒 4月入社",
       "positionBand": "11-20",
       "signal": "quick_win"
     },
     {
-      "query": "第二新卒 4月入社",
+      "query": "労働条件通知書 内定承諾前 メール",
       "positionBand": "11-20",
       "signal": "quick_win"
     },
@@ -70,13 +70,13 @@
       "signal": "quick_win"
     },
     {
-      "query": "労働条件通知書 内定承諾前",
-      "positionBand": "11-20",
+      "query": "業務委託 辞め方",
+      "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 辞め方",
-      "positionBand": "4-10",
+      "query": "業務委託 契約更新しない 伝え方",
+      "positionBand": "11-20",
       "signal": "quick_win"
     },
     {
@@ -85,7 +85,7 @@
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 契約更新しない 伝え方",
+      "query": "dodax doda違い",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -120,8 +120,13 @@
       "signal": "rising"
     },
     {
-      "query": "失業保険 業務委託",
-      "positionBand": "11-20",
+      "query": "明確な理由とは",
+      "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
+      "query": "業務 委託 から 正社員",
+      "positionBand": "21-40",
       "signal": "rising"
     },
     {
@@ -136,16 +141,11 @@
     },
     {
       "query": "業務委託 契約更新しない 伝え方",
-      "positionBand": "4-10",
+      "positionBand": "11-20",
       "signal": "rising"
     },
     {
       "query": "業務委託 契約書なし",
-      "positionBand": "21-40",
-      "signal": "rising"
-    },
-    {
-      "query": "業務委託 契約解除",
       "positionBand": "21-40",
       "signal": "rising"
     },
@@ -162,19 +162,14 @@
       "signal": "new"
     },
     {
-      "page": "/articles/backdoor-economy",
-      "positionBand": "4-10",
-      "signal": "new"
-    },
-    {
       "page": "/articles/ses-company-bankruptcy",
       "positionBand": "11-20",
       "signal": "new"
     },
     {
-      "page": "/articles/contractor-client-cancellation-costs",
+      "page": "/articles/backdoor-economy",
       "positionBand": "4-10",
-      "signal": "rising"
+      "signal": "new"
     },
     {
       "page": "/articles/contractor-contract-end-interview-reason",
@@ -187,23 +182,33 @@
       "signal": "rising"
     },
     {
-      "page": "/articles/contractor-unpaid-fee-consultation",
-      "positionBand": "11-20",
+      "page": "/",
+      "positionBand": "21-40",
       "signal": "rising"
     },
     {
-      "page": "/articles/ai-interview-screening",
-      "positionBand": "1-3",
-      "signal": "new"
+      "page": "/articles/agent-referral-vs-self-apply",
+      "positionBand": "4-10",
+      "signal": "rising"
     },
     {
       "page": "/articles/career-advisor-want-to-quit",
-      "positionBand": "11-20",
+      "positionBand": "4-10",
       "signal": "new"
+    },
+    {
+      "page": "/articles/disguised-contracting-freelance-difference",
+      "positionBand": "21-40",
+      "signal": "rising"
     },
     {
       "page": "/articles/employee-to-contractor-social-insurance",
       "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
+      "page": "/articles/fake-freelancer-worker-status-guide",
+      "positionBand": "11-20",
       "signal": "rising"
     },
     {
@@ -214,7 +219,7 @@
     {
       "page": "/about",
       "positionBand": "4-10",
-      "signal": "new"
+      "signal": "rising"
     },
     {
       "page": "/articles",
@@ -225,11 +230,6 @@
       "page": "/articles/after-resignation-first-week",
       "positionBand": "4-10",
       "signal": "new"
-    },
-    {
-      "page": "/articles/agent-referral-vs-self-apply",
-      "positionBand": "4-10",
-      "signal": "rising"
     }
   ]
 }
