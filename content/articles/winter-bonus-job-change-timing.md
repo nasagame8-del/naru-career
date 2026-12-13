@@ -92,6 +92,8 @@ note_published: false
 
 まずは賞与規程の確認と、転職先へ希望する入社日の書き出しから。どちらも曖昧なまま退職日だけを決めるより、相談に必要な材料がそろいます。
 
+4月入社を希望するなら、[第二新卒の4月入社に向けた月別スケジュール](/articles/second-new-grad-april-entry-schedule)で、選考や引き継ぎに必要な時間も確認してください。
+
 ## 出典・確認した資料
 
 - [厚生労働省「賞与不払い」](https://www.check-roudou.mhlw.go.jp/hanrei/chingin/syouyo.html)：請求権と支給日在籍要件の基本的な方向性。
