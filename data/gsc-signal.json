@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-13T09:46:22.263Z",
+  "generatedAt": "2026-12-14T10:10:45.361Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-11-27",
-    "endDate": "2026-12-10"
+    "startDate": "2026-11-28",
+    "endDate": "2026-12-11"
   },
   "previousRange": {
-    "startDate": "2026-11-13",
-    "endDate": "2026-11-26"
+    "startDate": "2026-11-14",
+    "endDate": "2026-11-27"
   },
   "visibleQueryCounts": {
-    "current": 212,
-    "previous": 139,
-    "new": 129
+    "current": 221,
+    "previous": 137,
+    "new": 139
   },
   "positionBuckets": {
     "current": {
       "top3": 15,
-      "top10": 72,
-      "top20": 119
+      "top10": 74,
+      "top20": 118
     },
     "previous": {
       "top3": 4,
-      "top10": 41,
-      "top20": 79
+      "top10": 43,
+      "top20": 78
     }
   },
   "querySignals": [
@@ -45,22 +45,12 @@
       "signal": "quick_win"
     },
     {
-      "query": "ses 倒産",
-      "positionBand": "11-20",
-      "signal": "quick_win"
-    },
-    {
       "query": "業務委託 辞める時",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
       "query": "第二新卒 4月入社",
-      "positionBand": "11-20",
-      "signal": "quick_win"
-    },
-    {
-      "query": "労働条件通知書 内定承諾前 メール",
       "positionBand": "11-20",
       "signal": "quick_win"
     },
@@ -90,6 +80,16 @@
       "signal": "quick_win"
     },
     {
+      "query": "業務委託 退職 何 日前",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
+      "query": "業務委託 急に辞める",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
       "query": "失業手当 業務委託",
       "positionBand": "4-10",
       "signal": "rising"
@@ -97,11 +97,6 @@
     {
       "query": "dodax doda違い",
       "positionBand": "4-10",
-      "signal": "rising"
-    },
-    {
-      "query": "sns調査 (裏アカ調査) 採用",
-      "positionBand": "21-40",
       "signal": "rising"
     },
     {
@@ -140,13 +135,18 @@
       "signal": "rising"
     },
     {
-      "query": "業務委託 契約更新しない 伝え方",
-      "positionBand": "11-20",
+      "query": "業務委託 契約書なし",
+      "positionBand": "41+",
       "signal": "rising"
     },
     {
-      "query": "業務委託 契約書なし",
+      "query": "業務委託 契約解除",
       "positionBand": "21-40",
+      "signal": "rising"
+    },
+    {
+      "query": "業務委託 時間外",
+      "positionBand": "11-20",
       "signal": "rising"
     },
     {
@@ -182,23 +182,28 @@
       "signal": "rising"
     },
     {
-      "page": "/",
-      "positionBand": "21-40",
-      "signal": "rising"
-    },
-    {
       "page": "/articles/agent-referral-vs-self-apply",
       "positionBand": "4-10",
       "signal": "rising"
     },
     {
+      "page": "/",
+      "positionBand": "21-40",
+      "signal": "rising"
+    },
+    {
+      "page": "/agent-diagnosis",
+      "positionBand": "11-20",
+      "signal": "rising"
+    },
+    {
       "page": "/articles/career-advisor-want-to-quit",
-      "positionBand": "4-10",
+      "positionBand": "11-20",
       "signal": "new"
     },
     {
       "page": "/articles/disguised-contracting-freelance-difference",
-      "positionBand": "21-40",
+      "positionBand": "41+",
       "signal": "rising"
     },
     {
@@ -223,12 +228,7 @@
     },
     {
       "page": "/articles",
-      "positionBand": "4-10",
-      "signal": "new"
-    },
-    {
-      "page": "/articles/after-resignation-first-week",
-      "positionBand": "4-10",
+      "positionBand": "41+",
       "signal": "new"
     }
   ]
