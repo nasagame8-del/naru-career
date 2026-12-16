@@ -32,6 +32,23 @@ const IMAGES_DIR = path.join(ROOT, "public", "images", "articles");
 /** 記事本文に埋め込む3枚（cardはOG用で本文には出さない） */
 const BODY_SLOTS = ["01", "02", "03"];
 
+/** Responsive diagrams used by this explicitly scoped article pilot. */
+const BODY_DIAGRAM_PILOT = {
+  slug: "call-center-career-change",
+  ids: ["figure-job-listing", "figure-who-takes-the-call", "figure-resume-steps"],
+};
+
+function completeBodyDiagrams(source) {
+  return BODY_DIAGRAM_PILOT.ids.every((id) => {
+    const pattern = new RegExp('<figure\\b[^>]*\\bid="' + id + '"[^>]*>([\\s\\S]*?)</figure>', "g");
+    const blocks = [...source.matchAll(pattern)];
+    return blocks.length === 1 &&
+      /<figcaption>\s*[^<\s][^<]*<\/figcaption>/.test(blocks[0][1]) &&
+      (blocks[0][1].match(/class="naru-fig-node">[^<\s][^<]*<\/span>/g)?.length ?? 0) >= 2;
+  });
+}
+
+
 /** frontmatter の必須キー（既存記事37本すべてが持つもの） */
 const REQUIRED_FRONTMATTER = [
   "title",
@@ -291,14 +308,16 @@ export async function runLocalQa({ slug, skipHeavy = false, report = new Report(
   const notEmbedded = BODY_SLOTS.filter(
     (slot) => !referenced.has(`/images/articles/${articleImageName(slug, slot)}`)
   );
-  if (notEmbedded.length > 0) {
+  const useBodyDiagrams = slug === BODY_DIAGRAM_PILOT.slug &&
+    notEmbedded.length === BODY_SLOTS.length && completeBodyDiagrams(parsed?.content ?? "");
+  if (notEmbedded.length > 0 && !useBodyDiagrams) {
     refProblems.push(`本文へ未埋め込み: ${notEmbedded.join(", ")}`);
   }
   report.add(
     6,
-    "画像参照と実ファイルの一致",
+    "本文図版の埋め込みと実ファイルの確認",
     refProblems.length === 0 && mdExists,
-    refProblems.length === 0 ? `参照 ${refs.length} 件すべて一致` : refProblems.join(" / ")
+    refProblems.length === 0 ? (useBodyDiagrams ? "キャプションとラベルのある図解3点" : `参照 ${refs.length} 件すべて一致`) : refProblems.join(" / ")
   );
 
   // 7. alt 欠落確認
@@ -381,7 +400,13 @@ export async function runLocalQa({ slug, skipHeavy = false, report = new Report(
     report.add(11, "npx tsc --noEmit", tc.ok, tc.detail);
 
     const b = await runCommand("build", npm, ["run", "build"]);
-    report.add(12, "npm run build", b.ok, b.detail);
+    let renderedDiagrams = true;
+    if (b.ok && useBodyDiagrams) {
+      const renderPath = path.join(ROOT, ".next", "server", "app", "articles", slug + ".html");
+      renderedDiagrams = await fs.readFile(renderPath, "utf8").then(completeBodyDiagrams, () => false);
+    }
+    report.add(12, "npm run build", b.ok && renderedDiagrams,
+      renderedDiagrams ? b.detail : "ビルド済み記事に図解3点が揃っていません");
   }
 
   return report;
