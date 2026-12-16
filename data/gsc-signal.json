@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-15T16:12:32.466Z",
+  "generatedAt": "2026-12-16T09:57:49.921Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-11-29",
-    "endDate": "2026-12-12"
+    "startDate": "2026-11-30",
+    "endDate": "2026-12-13"
   },
   "previousRange": {
-    "startDate": "2026-11-15",
-    "endDate": "2026-11-28"
+    "startDate": "2026-11-16",
+    "endDate": "2026-11-29"
   },
   "visibleQueryCounts": {
-    "current": 225,
+    "current": 227,
     "previous": 137,
-    "new": 141
+    "new": 146
   },
   "positionBuckets": {
     "current": {
-      "top3": 17,
-      "top10": 77,
-      "top20": 123
+      "top3": 16,
+      "top10": 76,
+      "top20": 122
     },
     "previous": {
-      "top3": 6,
-      "top10": 46,
-      "top20": 79
+      "top3": 5,
+      "top10": 45,
+      "top20": 74
     }
   },
   "querySignals": [
@@ -75,17 +75,17 @@
       "signal": "quick_win"
     },
     {
-      "query": "dodax doda違い",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
       "query": "業務委託 退職 何 日前",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 急に辞める",
+      "query": "dodax doda違い",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
+      "query": "業務委託 急に切られる",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -111,7 +111,7 @@
     },
     {
       "query": "個人事業主 業務委託 辞めたい",
-      "positionBand": "21-40",
+      "positionBand": "11-20",
       "signal": "rising"
     },
     {
@@ -130,23 +130,23 @@
       "signal": "rising"
     },
     {
-      "query": "業務委託 出社",
-      "positionBand": "11-20",
-      "signal": "rising"
-    },
-    {
       "query": "業務委託 失業手当",
       "positionBand": "4-10",
       "signal": "rising"
     },
     {
-      "query": "業務委託 契約書なし",
-      "positionBand": "41+",
+      "query": "業務委託 契約解除",
+      "positionBand": "21-40",
       "signal": "rising"
     },
     {
-      "query": "業務委託 契約解除",
-      "positionBand": "21-40",
+      "query": "業務委託 時間外",
+      "positionBand": "11-20",
+      "signal": "rising"
+    },
+    {
+      "query": "業務委託 社員扱い",
+      "positionBand": "4-10",
       "signal": "rising"
     },
     {
@@ -157,13 +157,13 @@
   ],
   "pageSignals": [
     {
-      "page": "/articles/contractor-client-bankruptcy",
-      "positionBand": "4-10",
+      "page": "/articles/ses-company-bankruptcy",
+      "positionBand": "11-20",
       "signal": "new"
     },
     {
-      "page": "/articles/ses-company-bankruptcy",
-      "positionBand": "11-20",
+      "page": "/articles/contractor-client-bankruptcy",
+      "positionBand": "4-10",
       "signal": "new"
     },
     {
@@ -188,7 +188,7 @@
     },
     {
       "page": "/",
-      "positionBand": "21-40",
+      "positionBand": "11-20",
       "signal": "rising"
     },
     {
@@ -203,12 +203,17 @@
     },
     {
       "page": "/articles/employee-to-contractor-social-insurance",
-      "positionBand": "4-10",
+      "positionBand": "11-20",
       "signal": "rising"
     },
     {
       "page": "/articles/fake-freelancer-worker-status-guide",
       "positionBand": "11-20",
+      "signal": "rising"
+    },
+    {
+      "page": "/articles/second-new-grad-it-portfolio-guide",
+      "positionBand": "21-40",
       "signal": "rising"
     },
     {
@@ -224,11 +229,6 @@
     {
       "page": "/articles",
       "positionBand": "41+",
-      "signal": "new"
-    },
-    {
-      "page": "/articles/after-resignation-first-week",
-      "positionBand": "11-20",
       "signal": "new"
     }
   ]
