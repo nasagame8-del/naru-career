@@ -27,6 +27,10 @@ export function getCareerConsultationPrompt(slug: string): readonly string[] | n
 }
 
 const articleEndCopy = {
+  "naitei-kaijo-job-search": {
+    heading: "就業経験があり、次の仕事を探したい方へ",
+    description: "応募先や今後の働き方を転職相談で整理できます。内定の合意解除や補償の法律相談ではありません。学生・初めて就職する方は、本文の学校のキャリアセンターや新卒応援ハローワークをご覧ください。",
+  },
   "hr-industry-career-change": {
     heading: "人材営業の経験を、次にどこで活かすか迷ったら",
     description: "IT・人材業界の営業を候補にしている方は、いまの仕事で続けたいことを、キャリア相談会で整理できます。",

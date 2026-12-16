@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CareerQuestCreativeTracker } from "@/components/CareerQuestCreativeTracker";
-import { getCareerQuestCreative } from "@/lib/careerquest-creative";
+import { getCareerQuestCreative, type CareerQuestCreative } from "@/lib/careerquest-creative";
 import { CAREER_CONSULTATION_URL, getCareerConsultationEndCopy, getCareerConsultationPrompt } from "@/lib/career-consultation";
 import { CAREER_CONSULTATION_OPERATOR, SITE_OPERATOR } from "@/lib/site-operator";
 
@@ -9,12 +9,13 @@ export function CareerConsultationCard({ slug }: { slug: string }) {
   return <CareerQuestDateBanner slug={slug} />;
 }
 
-export function CareerQuestDateBanner({ slug, placement = "inline", copy }: {
+export function CareerQuestDateBanner({ slug, placement = "inline", copy, outsideExperimentCreative }: {
   slug: string;
   placement?: "inline" | "body_inline";
   copy?: ReturnType<typeof getCareerConsultationEndCopy>;
+  outsideExperimentCreative?: CareerQuestCreative;
 }) {
-  const creative = getCareerQuestCreative(slug);
+  const creative = outsideExperimentCreative ?? getCareerQuestCreative(slug);
   if (!creative) return null;
   const imageHeight = creative === "front" || creative === "pixel" ? 786 : 864;
   return (
@@ -41,7 +42,7 @@ export function CareerQuestDateBanner({ slug, placement = "inline", copy }: {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`/images/cta/careerquest-alt-${creative}.webp`} alt="キャリアクエストで次のキャリアを見つける。キャリア相談できる日を見る" width="1536" height={imageHeight} className="block h-auto w-full" style={{ margin: 0, borderRadius: 0 }} loading="lazy" decoding="async" />
       </a>
-      <CareerQuestCreativeTracker key={slug} slug={slug} creative={creative} placement={placement} />
+      {!outsideExperimentCreative && <CareerQuestCreativeTracker key={slug} slug={slug} creative={creative} placement={placement} />}
       <p className="mt-2 text-xs leading-relaxed text-[var(--ink-soft)]">
         {copy && <>NARU運営：{SITE_OPERATOR}<br /></>}
         予約受付・相談・職業紹介：{CAREER_CONSULTATION_OPERATOR}
@@ -76,5 +77,5 @@ const careerQuestAdditionalArticles = new Set([
 export function CareerConsultationArticleEnd({ slug }: { slug: string }) {
   const copy = getCareerConsultationEndCopy(slug);
   if (!copy && !careerQuestAdditionalArticles.has(slug)) return null;
-  return <CareerQuestDateBanner slug={slug} copy={copy} />;
+  return <CareerQuestDateBanner slug={slug} copy={copy} outsideExperimentCreative={slug === "naitei-kaijo-job-search" ? "speech" : undefined} />;
 }
