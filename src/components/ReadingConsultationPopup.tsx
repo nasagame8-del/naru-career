@@ -71,13 +71,36 @@ export function ReadingConsultationPopup({ slug, afterHeadingId, copy }: {
   return (
     <dialog
       ref={dialog}
-      className="reading-consultation-modal"
+      className={copy ? "reading-consultation-modal reading-consultation-modal--approved-banner" : "reading-consultation-modal"}
       aria-labelledby={heading}
       aria-describedby={description}
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
     >
+      {copy ? (
+        <div className="reading-consultation-modal__banner" data-nosnippet="">
+          <button autoFocus type="button" aria-label="相談の案内を閉じる" className="reading-consultation-modal__close" onClick={() => dialog.current?.close()}>×</button>
+          <h2 id={heading} className="sr-only">{titleLines.join(" ")}</h2>
+          <a
+            className="reading-consultation-modal__banner-link"
+            href={CAREER_CONSULTATION_URL}
+            rel="nofollow sponsored noreferrer"
+            data-track-event="cta_click"
+            data-track-cta_kind="career_consultation"
+            data-track-article_slug={slug}
+            data-track-placement="modal"
+            data-track-variant="reading_front_modal"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/cta/careerquest-alt-front.webp" alt="キャリアクエストで次のキャリアを見つける。キャリア相談できる日を見る" width="1536" height="786" loading="lazy" decoding="async" />
+          </a>
+          <div className="reading-consultation-modal__content">
+            <p id={description}>{copy.description}</p>
+            <small>相談・職業紹介：{CAREER_CONSULTATION_OPERATOR}<br /><Link href="/privacy#career-consultation">予約情報の取り扱い</Link></small>
+          </div>
+        </div>
+      ) : (
       <div className="reading-consultation-modal__grid" data-nosnippet="">
         <button autoFocus type="button" aria-label="相談の案内を閉じる" className="reading-consultation-modal__close" onClick={() => dialog.current?.close()}>×</button>
         <div className="reading-consultation-modal__visual">
@@ -86,7 +109,7 @@ export function ReadingConsultationPopup({ slug, afterHeadingId, copy }: {
         </div>
         <div className="reading-consultation-modal__content">
           <h2 id={heading}><span>{titleLines[0]}</span><span>{titleLines[1]}</span></h2>
-          <p id={description}>{copy?.description ?? "今の仕事で続けたいことや、次の職場で変えたいことを、キャリア相談で一緒に整理できます。"}</p>
+          <p id={description}>今の仕事で続けたいことや、次の職場で変えたいことを、キャリア相談で一緒に整理できます。</p>
           <a
             className="reading-consultation-modal__action"
             href={CAREER_CONSULTATION_URL}
@@ -100,6 +123,7 @@ export function ReadingConsultationPopup({ slug, afterHeadingId, copy }: {
           <small>相談・職業紹介：{CAREER_CONSULTATION_OPERATOR}<br /><Link href="/privacy#career-consultation">予約情報の取り扱い</Link></small>
         </div>
       </div>
+      )}
     </dialog>
   );
 }
