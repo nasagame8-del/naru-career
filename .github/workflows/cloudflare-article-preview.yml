@@ -307,7 +307,12 @@ jobs:
           NODE
           )"
           if [ -n "$CATEGORY_PATH" ]; then
-            CATEGORY_STATUS="$(curl -sS -o /tmp/preview-category.html -w '%{http_code}' "$URL$CATEGORY_PATH")"
+            CATEGORY_STATUS=""
+            for ATTEMPT in {1..6}; do
+              CATEGORY_STATUS="$(curl -sS -o /tmp/preview-category.html -w '%{http_code}' "$URL$CATEGORY_PATH" || true)"
+              if [ "$CATEGORY_STATUS" = "200" ]; then break; fi
+              sleep 5
+            done
             echo "category path=$CATEGORY_PATH status=$CATEGORY_STATUS"
             test "$CATEGORY_STATUS" = "200"
             grep -q "$ARTICLE_SLUG" /tmp/preview-category.html || { echo "::error::category preview is missing article slug $ARTICLE_SLUG"; exit 1; }
@@ -418,6 +423,8 @@ jobs:
             curl -fsS --retry 2 --retry-delay 1 -D /tmp/popup-headers -o /tmp/popup-body "$URL/articles/$slug"
             grep -qi '^x-robots-tag:.*noindex' /tmp/popup-headers
             test "$(grep -o 'data-track-placement="modal"' /tmp/popup-body | wc -l)" = 1
+            grep -Fq 'src="/images/cta/careerquest-alt-front.webp"' /tmp/popup-body
+            grep -Fq 'data-track-variant="reading_front_modal"' /tmp/popup-body
             grep -Fq "data-track-article_slug=\"$slug\"" /tmp/popup-body
             grep -Fq 'https://timerex.net/s/aikawa20030403_ca5a/b518b54f' /tmp/popup-body
           done
