@@ -74,6 +74,8 @@ jobs:
           if [ "${#ARTICLES[@]}" -eq 0 ] && [[ "$HEAD_REF" == ui/* || "$HEAD_REF" == fix/* ]]; then
             if [[ "$HEAD_REF" == ui/careerquest-date-banner-pilot || "$HEAD_REF" == fix/career-advisor-popup-visibility ]]; then
               ARTICLES=("content/articles/career-advisor-want-to-quit.md")
+            elif [[ "$HEAD_REF" == ui/expand-reading-consultation-popup ]]; then
+              ARTICLES=("content/articles/contractor-how-to-quit.md")
             else
               ARTICLES=("content/articles/employee-contractor-pay-comparison.md")
             fi
@@ -102,6 +104,9 @@ jobs:
           fi
           if [[ "$HEAD_REF" == ui/article-reading-reference-pilot && "$SLUG" == career-advisor-want-to-quit ]]; then
             echo "reading_slugs=backdoor-economy after-resignation-first-week ses-company-bankruptcy" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ "$HEAD_REF" == ui/expand-reading-consultation-popup && "$SLUG" == contractor-how-to-quit ]]; then
+            echo "reading_slugs=offer-letter-before-acceptance-not-provided business-outsourcing-conversion-risk contractor-contract-end-interview-reason" >> "$GITHUB_OUTPUT"
           fi
           echo "Detected article: $SLUG"
 
@@ -177,7 +182,10 @@ jobs:
           }
           const allowedReadingSlugs = new Set(['backdoor-economy', 'after-resignation-first-week', 'ses-company-bankruptcy']);
           for (const item of (process.env.READING_SLUGS || '').split(' ').filter(Boolean)) {
-            if (slug !== 'career-advisor-want-to-quit' || !allowedReadingSlugs.has(item)) throw new Error('Invalid reading preview slug');
+            const expandedReadingSlugs = new Set(['offer-letter-before-acceptance-not-provided', 'business-outsourcing-conversion-risk', 'contractor-contract-end-interview-reason']);
+            const allowed = slug === 'career-advisor-want-to-quit' && allowedReadingSlugs.has(item)
+              || slug === 'contractor-how-to-quit' && process.env.HEAD_REF === 'ui/expand-reading-consultation-popup' && expandedReadingSlugs.has(item);
+            if (!allowed) throw new Error('Invalid reading preview slug');
             articlePages['/articles/' + item] = fs.readFileSync('.next/server/app/articles/' + item + '.html', 'utf8');
           }
           const categoryDir = '.next/server/app/category';
@@ -299,7 +307,12 @@ jobs:
           NODE
           )"
           if [ -n "$CATEGORY_PATH" ]; then
-            CATEGORY_STATUS="$(curl -sS -o /tmp/preview-category.html -w '%{http_code}' "$URL$CATEGORY_PATH")"
+            CATEGORY_STATUS=""
+            for ATTEMPT in {1..6}; do
+              CATEGORY_STATUS="$(curl -sS -o /tmp/preview-category.html -w '%{http_code}' "$URL$CATEGORY_PATH" || true)"
+              if [ "$CATEGORY_STATUS" = "200" ]; then break; fi
+              sleep 5
+            done
             echo "category path=$CATEGORY_PATH status=$CATEGORY_STATUS"
             test "$CATEGORY_STATUS" = "200"
             grep -q "$ARTICLE_SLUG" /tmp/preview-category.html || { echo "::error::category preview is missing article slug $ARTICLE_SLUG"; exit 1; }
@@ -394,6 +407,26 @@ jobs:
           assert link.get("data-track-article_slug") == slug and link.get("data-track-placement") == "inline", slug
           assert link.get("href") == "https://timerex.net/s/aikawa20030403_ca5a/b518b54f", slug
           PY
+          done
+
+      - name: Verify expanded reading popups
+        if: env.HEAD_REF == 'ui/expand-reading-consultation-popup' && steps.images.outputs.ready == 'true'
+        shell: bash
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+          PRIMARY: ${{ steps.article.outputs.slug }}
+          READING_SLUGS: ${{ steps.article.outputs.reading_slugs }}
+        run: |
+          set -euo pipefail
+          test "$(wc -w <<< "$READING_SLUGS")" = 3
+          for slug in "$PRIMARY" $READING_SLUGS; do
+            curl -fsS --retry 2 --retry-delay 1 -D /tmp/popup-headers -o /tmp/popup-body "$URL/articles/$slug"
+            grep -qi '^x-robots-tag:.*noindex' /tmp/popup-headers
+            test "$(grep -o 'data-track-placement="modal"' /tmp/popup-body | wc -l)" = 1
+            grep -Fq 'src="/images/cta/careerquest-alt-front.webp"' /tmp/popup-body
+            grep -Fq 'data-track-variant="reading_front_modal"' /tmp/popup-body
+            grep -Fq "data-track-article_slug=\"$slug\"" /tmp/popup-body
+            grep -Fq 'https://timerex.net/s/aikawa20030403_ca5a/b518b54f' /tmp/popup-body
           done
 
       - name: Publish direct preview URL to PR

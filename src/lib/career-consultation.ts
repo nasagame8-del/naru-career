@@ -72,3 +72,35 @@ export function getCareerConsultationOffset(
   const heading = headings.find((item) => item.text === text);
   return heading ? contentHtml.indexOf(`<h2 id="${heading.id}">`) : -1;
 }
+
+// Standalone reading popups; do not enroll these pages in the inline creative test.
+const additionalReadingPopups: Readonly<Record<string, {
+  afterHeading: string;
+  titleLines: readonly [string, string];
+  description: string;
+}>> = {
+  "contractor-how-to-quit": {
+    afterHeading: "伝えるときは「辞めます」だけで終わらせない",
+    titleLines: ["業務委託の次に","正社員の仕事を探したい方へ"],
+    description: "契約の終わらせ方ではなく、次に探す職種や求人の条件をキャリア相談で整理できます。",
+  },
+  "offer-letter-before-acceptance-not-provided": {
+    afterHeading: "書面がないことだけでブラック企業と決めず、説明への対応を見る",
+    titleLines: ["今の内定先以外も","候補に入れたい方へ"],
+    description: "いまの仕事の経験を活かして、ほかにどんな求人を探せるか相談できます。通知書や契約の法律相談ではありません。",
+  },
+  "business-outsourcing-conversion-risk": {
+    afterHeading: "切り替えを打診されたら、契約前にこの5項目を確認する",
+    titleLines: ["正社員で働き続けられる","次の職場を探したい方へ"],
+    description: "次の求人で譲れない働き方や条件をキャリア相談で整理できます。今の契約変更についての法律相談ではありません。",
+  },
+  "contractor-contract-end-interview-reason": {
+    afterHeading: "書類から面接まで、同じ案件をどう説明する？",
+    titleLines: ["業務委託の経験を活かして","正社員に転職したい方へ"],
+    description: "経験をどう伝えるか、どんな求人を探すかをキャリア相談で話せます。",
+  },
+};
+
+export function getAdditionalReadingPopup(slug: string) {
+  return Object.hasOwn(additionalReadingPopups, slug) ? additionalReadingPopups[slug] : null;
+}

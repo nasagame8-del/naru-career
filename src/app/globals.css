@@ -1327,3 +1327,33 @@ html:has(.reading-consultation-modal[open]) { overflow: hidden; }
   .reading-consultation-modal__content { padding: 20px 22px 22px; }
   .reading-consultation-modal__content h2 { font-size: 20px; }
 }
+
+/* Keep the owner-approved CTA artwork intact in the supplemental popups. */
+.reading-consultation-modal--approved-banner {
+  width: min(660px, calc(100vw - 36px));
+}
+.reading-consultation-modal__banner {
+  position: relative;
+  padding: 58px 12px 0;
+}
+.reading-consultation-modal__banner-link {
+  display: block;
+  border-radius: 8px;
+}
+.reading-consultation-modal__banner-link:focus-visible {
+  outline: 2px solid var(--accent, #15264b);
+  outline-offset: 2px;
+}
+.reading-consultation-modal__banner-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+.reading-consultation-modal__banner .reading-consultation-modal__content {
+  padding: 12px 8px 16px;
+}
+.reading-consultation-modal__banner .reading-consultation-modal__content p {
+  margin-bottom: 0;
+  font-size: 14px;
+}
