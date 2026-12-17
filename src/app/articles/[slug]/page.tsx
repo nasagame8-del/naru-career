@@ -22,7 +22,7 @@ import { MiniAlto } from "@/components/MiniAlto";
 import { SurveyLink } from "@/components/SurveyLink";
 import { getNoteLinkMap } from "@/lib/note-feed";
 import { ArticleBody } from "@/components/ArticleBody";
-import { getCareerConsultationOffset } from "@/lib/career-consultation";
+import { getAdditionalReadingPopup, getCareerConsultationOffset } from "@/lib/career-consultation";
 import { CareerConsultationArticleEnd, CareerConsultationCard, CareerQuestDateBanner } from "@/components/CareerConsultationCard";
 import { LabeledBox } from "@/components/LabeledBox";
 import { ARTICLE_WIDGETS } from "@/lib/article-widgets";
@@ -74,6 +74,10 @@ export default async function ArticlePage(props: {
 
   const article = await getArticle(slug);
   const readingConsultationPilot = slug === "career-advisor-want-to-quit";
+  const additionalReadingPopup = getAdditionalReadingPopup(slug);
+  const popupAfterHeadingId = additionalReadingPopup
+    ? article.headings.find(({ text }) => text === additionalReadingPopup.afterHeading)?.id
+    : undefined;
   const titleUsesCareerAdvisorBreak =
     readingConsultationPilot && article.title === "キャリアアドバイザーを辞めたい。面談は好きなのに";
   const titleUsesCareerTransferBreak = slug === "hr-industry-career-change"
@@ -355,7 +359,15 @@ export default async function ArticlePage(props: {
           ctaFocus={article.ctaFocus || undefined}
         />}
       </FloatingTableOfContents>
-      {readingConsultationPilot && <ReadingConsultationPopup key={slug} slug={slug} />}
+      {readingConsultationPilot ? <ReadingConsultationPopup key={slug} slug={slug} /> :
+        additionalReadingPopup && popupAfterHeadingId && (
+          <ReadingConsultationPopup
+            key={slug}
+            slug={slug}
+            afterHeadingId={popupAfterHeadingId}
+            copy={additionalReadingPopup}
+          />
+        )}
     </>
   );
 }
