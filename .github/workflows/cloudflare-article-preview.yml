@@ -404,6 +404,24 @@ jobs:
           PY
           done
 
+      - name: Verify expanded reading popups
+        if: env.HEAD_REF == 'ui/expand-reading-consultation-popup' && steps.images.outputs.ready == 'true'
+        shell: bash
+        env:
+          URL: ${{ steps.deploy.outputs.url }}
+          PRIMARY: ${{ steps.article.outputs.slug }}
+          READING_SLUGS: ${{ steps.article.outputs.reading_slugs }}
+        run: |
+          set -euo pipefail
+          test "$(wc -w <<< "$READING_SLUGS")" = 3
+          for slug in "$PRIMARY" $READING_SLUGS; do
+            curl -fsS --retry 2 --retry-delay 1 -D /tmp/popup-headers -o /tmp/popup-body "$URL/articles/$slug"
+            grep -qi '^x-robots-tag:.*noindex' /tmp/popup-headers
+            test "$(grep -o 'data-track-placement="modal"' /tmp/popup-body | wc -l)" = 1
+            grep -Fq "data-track-article_slug=\"$slug\"" /tmp/popup-body
+            grep -Fq 'https://timerex.net/s/aikawa20030403_ca5a/b518b54f' /tmp/popup-body
+          done
+
       - name: Publish direct preview URL to PR
         if: steps.images.outputs.ready == 'true'
         env:
