@@ -74,6 +74,8 @@ jobs:
           if [ "${#ARTICLES[@]}" -eq 0 ] && [[ "$HEAD_REF" == ui/* || "$HEAD_REF" == fix/* ]]; then
             if [[ "$HEAD_REF" == ui/careerquest-date-banner-pilot || "$HEAD_REF" == fix/career-advisor-popup-visibility ]]; then
               ARTICLES=("content/articles/career-advisor-want-to-quit.md")
+            elif [[ "$HEAD_REF" == ui/expand-reading-consultation-popup ]]; then
+              ARTICLES=("content/articles/contractor-how-to-quit.md")
             else
               ARTICLES=("content/articles/employee-contractor-pay-comparison.md")
             fi
@@ -102,6 +104,9 @@ jobs:
           fi
           if [[ "$HEAD_REF" == ui/article-reading-reference-pilot && "$SLUG" == career-advisor-want-to-quit ]]; then
             echo "reading_slugs=backdoor-economy after-resignation-first-week ses-company-bankruptcy" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ "$HEAD_REF" == ui/expand-reading-consultation-popup && "$SLUG" == contractor-how-to-quit ]]; then
+            echo "reading_slugs=offer-letter-before-acceptance-not-provided business-outsourcing-conversion-risk contractor-contract-end-interview-reason" >> "$GITHUB_OUTPUT"
           fi
           echo "Detected article: $SLUG"
 
@@ -177,7 +182,10 @@ jobs:
           }
           const allowedReadingSlugs = new Set(['backdoor-economy', 'after-resignation-first-week', 'ses-company-bankruptcy']);
           for (const item of (process.env.READING_SLUGS || '').split(' ').filter(Boolean)) {
-            if (slug !== 'career-advisor-want-to-quit' || !allowedReadingSlugs.has(item)) throw new Error('Invalid reading preview slug');
+            const expandedReadingSlugs = new Set(['offer-letter-before-acceptance-not-provided', 'business-outsourcing-conversion-risk', 'contractor-contract-end-interview-reason']);
+            const allowed = slug === 'career-advisor-want-to-quit' && allowedReadingSlugs.has(item)
+              || slug === 'contractor-how-to-quit' && process.env.HEAD_REF === 'ui/expand-reading-consultation-popup' && expandedReadingSlugs.has(item);
+            if (!allowed) throw new Error('Invalid reading preview slug');
             articlePages['/articles/' + item] = fs.readFileSync('.next/server/app/articles/' + item + '.html', 'utf8');
           }
           const categoryDir = '.next/server/app/category';
