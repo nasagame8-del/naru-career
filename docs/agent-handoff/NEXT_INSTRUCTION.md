@@ -140,3 +140,8 @@ User requested implementation using the Xserver readability article as reference
 ## USER-NARU-STOP-STACKED-TABLE-20261207
 
 ユーザーの訂正「それはなし。もっと見づらい」に基づき、#317の表変更だけを切り戻す。経営ハッカーを参考にした本文の文字組み、既存2記事のCTA、URL・記事内容・著者は維持。新しい表は提案のみ。専用UI PRで同headのCloudflareプレビューを確認してから本番へ反映し、公開URLで確認する。
+
+
+## USER-READING-POPUP-EXPANSION-20261217
+
+ユーザーの依頼に基づき、閲覧と次の転職相談の関連性を確認した4記事に既存中央ポップを追加。専用ブランチ・Draft PR・対象4本の隔離Cloudflareプレビューを許可。本番マージ・配信は最新プレビュー確認後。記事本文・画像・既存の予約先とクリエイティブ比較（26本）を維持。Claudeタスクは起動しない。
