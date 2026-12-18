@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-17T02:45:09.248Z",
+  "generatedAt": "2026-12-18T01:42:08.359Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-11-30",
-    "endDate": "2026-12-13"
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-14"
   },
   "previousRange": {
-    "startDate": "2026-11-16",
-    "endDate": "2026-11-29"
+    "startDate": "2026-11-17",
+    "endDate": "2026-11-30"
   },
   "visibleQueryCounts": {
-    "current": 227,
-    "previous": 137,
-    "new": 146
+    "current": 234,
+    "previous": 143,
+    "new": 150
   },
   "positionBuckets": {
     "current": {
-      "top3": 16,
+      "top3": 18,
       "top10": 76,
-      "top20": 122
+      "top20": 124
     },
     "previous": {
-      "top3": 5,
-      "top10": 45,
-      "top20": 74
+      "top3": 6,
+      "top10": 49,
+      "top20": 77
     }
   },
   "querySignals": [
@@ -45,22 +45,17 @@
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 辞める時",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
       "query": "第二新卒 4月入社",
       "positionBand": "11-20",
       "signal": "quick_win"
     },
     {
-      "query": "労働条件通知書 内定承諾前 貰えない",
+      "query": "業務委託 辞める時",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 辞め方",
+      "query": "労働条件通知書 内定承諾前 貰えない",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -70,7 +65,7 @@
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 切られる",
+      "query": "業務委託 辞め方",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -85,12 +80,22 @@
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 急に切られる",
+      "query": "業務委託 切られる",
+      "positionBand": "11-20",
+      "signal": "quick_win"
+    },
+    {
+      "query": "業務委託 失業手当",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
       "query": "失業手当 業務委託",
+      "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
+      "query": "dodax doda 違い",
       "positionBand": "4-10",
       "signal": "rising"
     },
@@ -111,7 +116,7 @@
     },
     {
       "query": "個人事業主 業務委託 辞めたい",
-      "positionBand": "11-20",
+      "positionBand": "21-40",
       "signal": "rising"
     },
     {
@@ -136,12 +141,7 @@
     },
     {
       "query": "業務委託 契約解除",
-      "positionBand": "21-40",
-      "signal": "rising"
-    },
-    {
-      "query": "業務委託 時間外",
-      "positionBand": "11-20",
+      "positionBand": "41+",
       "signal": "rising"
     },
     {
@@ -177,8 +177,13 @@
       "signal": "new"
     },
     {
+      "page": "/articles/fake-freelancer-worker-status-guide",
+      "positionBand": "11-20",
+      "signal": "rising"
+    },
+    {
       "page": "/articles/second-new-grad-april-entry-schedule",
-      "positionBand": "4-10",
+      "positionBand": "11-20",
       "signal": "rising"
     },
     {
@@ -187,8 +192,18 @@
       "signal": "rising"
     },
     {
+      "page": "/articles/agent-site-vs-agent-usage",
+      "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
       "page": "/",
       "positionBand": "11-20",
+      "signal": "rising"
+    },
+    {
+      "page": "/about",
+      "positionBand": "4-10",
       "signal": "rising"
     },
     {
@@ -207,27 +222,12 @@
       "signal": "rising"
     },
     {
-      "page": "/articles/fake-freelancer-worker-status-guide",
-      "positionBand": "11-20",
-      "signal": "rising"
-    },
-    {
       "page": "/articles/second-new-grad-it-portfolio-guide",
       "positionBand": "21-40",
       "signal": "rising"
     },
     {
       "page": "/glossary",
-      "positionBand": "21-40",
-      "signal": "new"
-    },
-    {
-      "page": "/about",
-      "positionBand": "4-10",
-      "signal": "rising"
-    },
-    {
-      "page": "/articles",
       "positionBand": "41+",
       "signal": "new"
     }
