@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T01:42:08.800Z",
+  "generatedAt": "2026-12-19T01:35:23.836Z",
   "window": "過去28日",
   "privacy": "metrics_omitted",
   "aggregation": "canonical_slug_query; additive_clicks_impressions; impression_weighted_position",
@@ -87,26 +87,26 @@
     },
     {
       "rank": 13,
+      "slug": "employee-to-contractor-unemployment-benefit",
+      "query": "業務委託失業保険",
+      "reason": "position_11_30"
+    },
+    {
+      "rank": 14,
       "slug": "ses-company-bankruptcy",
       "query": "エンジニアのミカタ倒産",
       "reason": "position_11_30"
     },
     {
-      "rank": 14,
+      "rank": 15,
       "slug": "job-change-timing-3months",
       "query": "第二新卒 3ヶ月",
       "reason": "position_11_30"
     },
     {
-      "rank": 15,
-      "slug": "employee-to-contractor-unemployment-benefit",
-      "query": "業務委託 失業保険",
-      "reason": "position_11_30"
-    },
-    {
       "rank": 16,
       "slug": "employee-to-contractor-unemployment-benefit",
-      "query": "業務委託失業保険",
+      "query": "業務委託 失業保険",
       "reason": "position_11_30"
     },
     {
@@ -204,121 +204,121 @@
     {
       "rank": 6,
       "slug": "contractor-how-to-quit",
-      "query": "業務委託 辞め方",
+      "query": "業務委託 退職 言い方",
       "reason": "low_ctr_top10"
     },
     {
       "rank": 7,
       "slug": "contractor-how-to-quit",
-      "query": "業務委託 退職 言い方",
+      "query": "業務委託 辞め方",
       "reason": "low_ctr_top10"
     },
     {
       "rank": 8,
-      "slug": "outsourcing-contract-termination-worker-status",
-      "query": "業務委託 切られる",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 9,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託 退職 何 日前",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 10,
-      "slug": "outsourcing-contract-termination-worker-status",
-      "query": "業務委託 急に辞める",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 11,
-      "slug": "agent-comparison-2026",
-      "query": "doda dodax 違い",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 12,
-      "slug": "business-outsourcing-conversion-risk",
-      "query": "正社員 から業務委託 クビ",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 13,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託 辞める 何日前",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 14,
-      "slug": "agent-comparison-2026",
-      "query": "dodax doda違い",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 15,
-      "slug": "outsourcing-contract-termination-worker-status",
-      "query": "業務委託 急に切られる",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 16,
-      "slug": "fake-freelancer-worker-status-guide",
-      "query": "業務委託 社員扱い",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 17,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託 辞める メール",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 18,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託 退職届",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 19,
       "slug": "contractor-how-to-quit",
       "query": "業務委託 辞めさせてくれない",
       "reason": "low_ctr_top10"
     },
     {
-      "rank": 20,
-      "slug": "employee-to-contractor-unemployment-benefit",
-      "query": "業務委託 失業手当",
+      "rank": 9,
+      "slug": "outsourcing-contract-termination-worker-status",
+      "query": "業務委託 切られる",
       "reason": "low_ctr_top10"
     },
     {
-      "rank": 21,
+      "rank": 10,
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託 退職 何 日前",
+      "reason": "low_ctr_top10"
+    },
+    {
+      "rank": 11,
+      "slug": "outsourcing-contract-termination-worker-status",
+      "query": "業務委託 急に辞める",
+      "reason": "low_ctr_top10"
+    },
+    {
+      "rank": 12,
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託 辞める 何日前",
+      "reason": "low_ctr_top10"
+    },
+    {
+      "rank": 13,
+      "slug": "agent-comparison-2026",
+      "query": "doda dodax 違い",
+      "reason": "low_ctr_top10"
+    },
+    {
+      "rank": 14,
+      "slug": "business-outsourcing-conversion-risk",
+      "query": "正社員 から業務委託 クビ",
+      "reason": "low_ctr_top10"
+    },
+    {
+      "rank": 15,
+      "slug": "agent-comparison-2026",
+      "query": "dodax doda違い",
+      "reason": "low_ctr_top10"
+    },
+    {
+      "rank": 16,
+      "slug": "outsourcing-contract-termination-worker-status",
+      "query": "業務委託 急に切られる",
+      "reason": "low_ctr_top10"
+    },
+    {
+      "rank": 17,
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託 退職届",
+      "reason": "low_ctr_top10"
+    },
+    {
+      "rank": 18,
       "slug": "fake-freelancer-worker-status-guide",
-      "query": "業務委託なのに社員扱い",
+      "query": "業務委託 社員扱い",
       "reason": "low_ctr_top10"
     },
     {
-      "rank": 22,
+      "rank": 19,
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託 辞める メール",
+      "reason": "low_ctr_top10"
+    },
+    {
+      "rank": 20,
       "slug": "vaguely-want-to-quit",
       "query": "明確な理由とは",
       "reason": "low_ctr_top10"
     },
     {
+      "rank": 21,
+      "slug": "employee-to-contractor-unemployment-benefit",
+      "query": "業務委託 失業手当",
+      "reason": "low_ctr_top10"
+    },
+    {
+      "rank": 22,
+      "slug": "fake-freelancer-worker-status-guide",
+      "query": "業務委託なのに社員扱い",
+      "reason": "low_ctr_top10"
+    },
+    {
       "rank": 23,
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託契約 辞める時",
+      "reason": "low_ctr_top10"
+    },
+    {
+      "rank": 24,
       "slug": "business-outsourcing-conversion-risk",
       "query": "正社員から業務委託",
       "reason": "low_ctr_top10"
     },
     {
-      "rank": 24,
+      "rank": 25,
       "slug": "agent-comparison-2026",
       "query": "dodax doda 違い",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 25,
-      "slug": "employee-to-contractor-unemployment-benefit",
-      "query": "退職後 業務委託 失業保険",
       "reason": "low_ctr_top10"
     },
     {
@@ -329,8 +329,8 @@
     },
     {
       "rank": 27,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託契約 辞める時",
+      "slug": "employee-to-contractor-unemployment-benefit",
+      "query": "退職後 業務委託 失業保険",
       "reason": "low_ctr_top10"
     },
     {
@@ -347,18 +347,12 @@
     },
     {
       "rank": 30,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託 急に辞める",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 31,
       "slug": "call-center-resume",
       "query": "コールセンター 職務経歴書",
       "reason": "low_ctr_top10"
     },
     {
-      "rank": 32,
+      "rank": 31,
       "slug": "offer-letter-before-acceptance-not-provided",
       "query": "転職 労働条件通知書 来ない",
       "reason": "low_ctr_top10"
@@ -376,10 +370,10 @@
     },
     {
       "rank": 2,
-      "query": "業務委託 急に辞める",
+      "query": "偽装フリーランス",
       "slugs": [
-        "contractor-how-to-quit",
-        "outsourcing-contract-termination-worker-status"
+        "disguised-contracting-freelance-difference",
+        "fake-freelancer-worker-status-guide"
       ],
       "reason": "multiple_articles_same_query"
     },
@@ -419,8 +413,8 @@
     "contractor-how-to-quit",
     "second-new-grad-sns-background-check",
     "contractor-attendance-control-worker-status",
-    "job-change-timing-3months",
     "employee-to-contractor-unemployment-benefit",
+    "job-change-timing-3months",
     "outsourcing-contract-termination-worker-status",
     "employee-to-contractor-social-insurance",
     "second-new-grad-job-change-traps",
