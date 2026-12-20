@@ -278,10 +278,29 @@ async function buildSnapshot(accessToken: string, siteUrl: string) {
   const previousStart = pacificDateDaysAgo(30);
   const current28Start = pacificDateDaysAgo(30);
 
-  const [current14, previous14, current28] = await Promise.all([
+  // Keep this breakdown in the authenticated snapshot, never the public signal.
+  // Retain enough history for two seven-day windows around a rollout.
+  const dailyStart = pacificDateDaysAgo(60);
+  const dailyRequest = { startDate: dailyStart, endDate: currentEnd, type: "web", dataState: "final" };
+  const [current14, previous14, current28, daily] = await Promise.all([
     fetchPeriod(accessToken, siteUrl, currentStart, currentEnd),
     fetchPeriod(accessToken, siteUrl, previousStart, previousEnd),
     fetchPeriod(accessToken, siteUrl, current28Start, currentEnd),
+    Promise.all([
+      querySearchAnalytics(accessToken, siteUrl, { ...dailyRequest, dimensions: ["date"], rowLimit: 100 }),
+      querySearchAnalytics(accessToken, siteUrl, { ...dailyRequest, dimensions: ["date", "page"], rowLimit: 25000 }),
+    ]).then(([site, pages]) => ({
+      startDate: dailyStart,
+      endDate: currentEnd,
+      status: "available" as const,
+      site: normalizeRows(site.rows),
+      pages: normalizeRows(pages.rows),
+      pageRowLimitReached: (pages.rows?.length ?? 0) >= 25000,
+    })).catch(() => ({
+      startDate: dailyStart,
+      endDate: currentEnd,
+      status: "unavailable" as const,
+    })),
   ]);
 
   return {
@@ -292,6 +311,7 @@ async function buildSnapshot(accessToken: string, siteUrl: string) {
     current14,
     previous14,
     current28,
+    daily,
   };
 }
 
