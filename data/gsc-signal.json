@@ -1,39 +1,34 @@
 {
-  "generatedAt": "2026-12-20T01:23:00.298Z",
+  "generatedAt": "2026-12-21T01:31:28.567Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-12-03",
-    "endDate": "2026-12-16"
+    "startDate": "2026-12-04",
+    "endDate": "2026-12-17"
   },
   "previousRange": {
-    "startDate": "2026-11-19",
-    "endDate": "2026-12-02"
+    "startDate": "2026-11-20",
+    "endDate": "2026-12-03"
   },
   "visibleQueryCounts": {
-    "current": 240,
-    "previous": 159,
-    "new": 145
+    "current": 234,
+    "previous": 175,
+    "new": 130
   },
   "positionBuckets": {
     "current": {
-      "top3": 20,
-      "top10": 80,
-      "top20": 129
+      "top3": 19,
+      "top10": 75,
+      "top20": 124
     },
     "previous": {
-      "top3": 8,
-      "top10": 55,
-      "top20": 85
+      "top3": 10,
+      "top10": 66,
+      "top20": 102
     }
   },
   "querySignals": [
-    {
-      "query": "エンジニアのミカタ 倒産",
-      "positionBand": "11-20",
-      "signal": "quick_win"
-    },
     {
       "query": "バックドアエコノミー",
       "positionBand": "4-10",
@@ -70,8 +65,18 @@
       "signal": "quick_win"
     },
     {
+      "query": "明確な理由とは",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
       "query": "業務委託 退職届",
       "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
+      "query": "コールセンター 職務経歴書",
+      "positionBand": "11-20",
       "signal": "quick_win"
     },
     {
@@ -82,11 +87,6 @@
     {
       "query": "業務委託 辞める 何日前",
       "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
-      "query": "コールセンター 職務経歴書",
-      "positionBand": "11-20",
       "signal": "quick_win"
     },
     {
@@ -105,12 +105,17 @@
       "signal": "rising"
     },
     {
-      "query": "dodax doda 違い",
-      "positionBand": "4-10",
+      "query": "nec 第二新卒",
+      "positionBand": "11-20",
       "signal": "rising"
     },
     {
-      "query": "nec 第二新卒",
+      "query": "アルムナイ 例",
+      "positionBand": "21-40",
+      "signal": "rising"
+    },
+    {
+      "query": "エンジニアのミカタ倒産",
       "positionBand": "11-20",
       "signal": "rising"
     },
@@ -145,13 +150,8 @@
       "signal": "rising"
     },
     {
-      "query": "業務委託 失業手当",
-      "positionBand": "4-10",
-      "signal": "rising"
-    },
-    {
-      "query": "エンジニアのミカタ 倒産",
-      "positionBand": "11-20",
+      "query": "人材 営業 から 転職",
+      "positionBand": "41+",
       "signal": "new"
     }
   ],
@@ -159,21 +159,11 @@
     {
       "page": "/articles/contractor-client-bankruptcy",
       "positionBand": "4-10",
-      "signal": "new"
-    },
-    {
-      "page": "/articles/ses-company-bankruptcy",
-      "positionBand": "11-20",
-      "signal": "new"
+      "signal": "rising"
     },
     {
       "page": "/articles/contractor-contract-end-interview-reason",
       "positionBand": "4-10",
-      "signal": "new"
-    },
-    {
-      "page": "/articles/second-new-grad-april-entry-schedule",
-      "positionBand": "11-20",
       "signal": "rising"
     },
     {
@@ -192,8 +182,13 @@
       "signal": "rising"
     },
     {
+      "page": "/articles/bizreach-second-new-grad",
+      "positionBand": "11-20",
+      "signal": "rising"
+    },
+    {
       "page": "/articles/career-advisor-want-to-quit",
-      "positionBand": "4-10",
+      "positionBand": "11-20",
       "signal": "new"
     },
     {
@@ -207,19 +202,9 @@
       "signal": "rising"
     },
     {
-      "page": "/articles/second-new-grad-sns-background-check",
-      "positionBand": "11-20",
-      "signal": "rising"
-    },
-    {
       "page": "/",
       "positionBand": "21-40",
       "signal": "rising"
-    },
-    {
-      "page": "/articles",
-      "positionBand": "41+",
-      "signal": "new"
     },
     {
       "page": "/articles/after-resignation-first-week",
@@ -227,9 +212,24 @@
       "signal": "new"
     },
     {
-      "page": "/articles/ai-interview-screening",
-      "positionBand": "4-10",
+      "page": "/articles/alumni-hiring",
+      "positionBand": "21-40",
       "signal": "rising"
+    },
+    {
+      "page": "/articles/call-center-career-change",
+      "positionBand": "41+",
+      "signal": "new"
+    },
+    {
+      "page": "/articles/call-center-resume",
+      "positionBand": "21-40",
+      "signal": "new"
+    },
+    {
+      "page": "/articles/company-data-hygiene-security-breaches",
+      "positionBand": "41+",
+      "signal": "new"
     }
   ]
 }
