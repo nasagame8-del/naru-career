@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-21T01:31:28.567Z",
+  "generatedAt": "2026-12-22T03:29:39.741Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-12-04",
-    "endDate": "2026-12-17"
+    "startDate": "2026-12-05",
+    "endDate": "2026-12-18"
   },
   "previousRange": {
-    "startDate": "2026-11-20",
-    "endDate": "2026-12-03"
+    "startDate": "2026-11-21",
+    "endDate": "2026-12-04"
   },
   "visibleQueryCounts": {
-    "current": 234,
-    "previous": 175,
+    "current": 230,
+    "previous": 180,
     "new": 130
   },
   "positionBuckets": {
     "current": {
       "top3": 19,
-      "top10": 75,
-      "top20": 124
+      "top10": 76,
+      "top20": 120
     },
     "previous": {
-      "top3": 10,
-      "top10": 66,
-      "top20": 102
+      "top3": 12,
+      "top10": 67,
+      "top20": 106
     }
   },
   "querySignals": [
@@ -50,18 +50,13 @@
       "signal": "quick_win"
     },
     {
-      "query": "正社員から業務委託に変更",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
-      "query": "労働条件通知書 内定承諾前 貰えない",
-      "positionBand": "11-20",
-      "signal": "quick_win"
-    },
-    {
       "query": "業務委託 退職 何 日前",
       "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
+      "query": "コールセンター 職務経歴書",
+      "positionBand": "11-20",
       "signal": "quick_win"
     },
     {
@@ -75,17 +70,22 @@
       "signal": "quick_win"
     },
     {
-      "query": "コールセンター 職務経歴書",
-      "positionBand": "11-20",
-      "signal": "quick_win"
-    },
-    {
-      "query": "業務委託 辞め方",
+      "query": "正社員から業務委託に変更",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
+      "query": "nec 第二新卒",
+      "positionBand": "11-20",
+      "signal": "quick_win"
+    },
+    {
       "query": "業務委託 辞める 何日前",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
+      "query": "業務委託 辞め方",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -100,23 +100,18 @@
       "signal": "rising"
     },
     {
-      "query": "backdoor economy",
-      "positionBand": "4-10",
+      "query": "nec 第二新卒",
+      "positionBand": "11-20",
       "signal": "rising"
     },
     {
-      "query": "nec 第二新卒",
+      "query": "ses 破産",
       "positionBand": "11-20",
       "signal": "rising"
     },
     {
       "query": "アルムナイ 例",
       "positionBand": "21-40",
-      "signal": "rising"
-    },
-    {
-      "query": "エンジニアのミカタ倒産",
-      "positionBand": "11-20",
       "signal": "rising"
     },
     {
@@ -150,6 +145,11 @@
       "signal": "rising"
     },
     {
+      "query": "業務委託 勤怠管理",
+      "positionBand": "41+",
+      "signal": "rising"
+    },
+    {
       "query": "人材 営業 から 転職",
       "positionBand": "41+",
       "signal": "new"
@@ -179,6 +179,11 @@
     {
       "page": "/articles/agent-site-vs-agent-usage",
       "positionBand": "4-10",
+      "signal": "new"
+    },
+    {
+      "page": "/articles/alumni-hiring",
+      "positionBand": "21-40",
       "signal": "rising"
     },
     {
@@ -210,11 +215,6 @@
       "page": "/articles/after-resignation-first-week",
       "positionBand": "11-20",
       "signal": "new"
-    },
-    {
-      "page": "/articles/alumni-hiring",
-      "positionBand": "21-40",
-      "signal": "rising"
     },
     {
       "page": "/articles/call-center-career-change",
