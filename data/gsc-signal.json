@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-22T03:29:39.741Z",
+  "generatedAt": "2026-12-23T02:51:14.419Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-12-05",
-    "endDate": "2026-12-18"
+    "startDate": "2026-12-06",
+    "endDate": "2026-12-19"
   },
   "previousRange": {
-    "startDate": "2026-11-21",
-    "endDate": "2026-12-04"
+    "startDate": "2026-11-22",
+    "endDate": "2026-12-05"
   },
   "visibleQueryCounts": {
     "current": 230,
     "previous": 180,
-    "new": 130
+    "new": 131
   },
   "positionBuckets": {
     "current": {
-      "top3": 19,
-      "top10": 76,
-      "top20": 120
+      "top3": 18,
+      "top10": 77,
+      "top20": 121
     },
     "previous": {
-      "top3": 12,
-      "top10": 67,
-      "top20": 106
+      "top3": 11,
+      "top10": 69,
+      "top20": 108
     }
   },
   "querySignals": [
@@ -45,6 +45,11 @@
       "signal": "quick_win"
     },
     {
+      "query": "コールセンター 職務経歴書",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
       "query": "業務委託 辞める時",
       "positionBand": "4-10",
       "signal": "quick_win"
@@ -55,7 +60,7 @@
       "signal": "quick_win"
     },
     {
-      "query": "コールセンター 職務経歴書",
+      "query": "nec 第二新卒",
       "positionBand": "11-20",
       "signal": "quick_win"
     },
@@ -65,18 +70,8 @@
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 退職届",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
       "query": "正社員から業務委託に変更",
       "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
-      "query": "nec 第二新卒",
-      "positionBand": "11-20",
       "signal": "quick_win"
     },
     {
@@ -90,12 +85,12 @@
       "signal": "quick_win"
     },
     {
-      "query": "バッグドアエコノミー",
-      "positionBand": "4-10",
-      "signal": "rising"
+      "query": "労働条件通知書 内定承諾前 貰えない",
+      "positionBand": "11-20",
+      "signal": "quick_win"
     },
     {
-      "query": "失業手当 業務委託",
+      "query": "業務委託なのに社員扱い",
       "positionBand": "4-10",
       "signal": "rising"
     },
@@ -147,6 +142,11 @@
     {
       "query": "業務委託 勤怠管理",
       "positionBand": "41+",
+      "signal": "rising"
+    },
+    {
+      "query": "業務委託 社会保険",
+      "positionBand": "21-40",
       "signal": "rising"
     },
     {
