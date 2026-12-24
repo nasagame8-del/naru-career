@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T02:51:14.960Z",
+  "generatedAt": "2026-12-24T02:54:33.518Z",
   "window": "過去28日",
   "privacy": "metrics_omitted",
   "aggregation": "canonical_slug_query; additive_clicks_impressions; impression_weighted_position",
@@ -69,14 +69,14 @@
     },
     {
       "rank": 10,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託辞める時",
+      "slug": "offer-letter-before-acceptance-not-provided",
+      "query": "内定 労働条件通知書 ない",
       "reason": "position_11_30"
     },
     {
       "rank": 11,
-      "slug": "offer-letter-before-acceptance-not-provided",
-      "query": "内定 労働条件通知書 ない",
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託辞める時",
       "reason": "position_11_30"
     },
     {
@@ -87,14 +87,14 @@
     },
     {
       "rank": 13,
-      "slug": "hr-industry-career-change",
-      "query": "人材業界から転職",
+      "slug": "employee-to-contractor-unemployment-benefit",
+      "query": "業務委託失業保険",
       "reason": "position_11_30"
     },
     {
       "rank": 14,
-      "slug": "ses-company-bankruptcy",
-      "query": "エンジニアのミカタ倒産",
+      "slug": "hr-industry-career-change",
+      "query": "人材業界から転職",
       "reason": "position_11_30"
     },
     {
@@ -105,74 +105,86 @@
     },
     {
       "rank": 16,
-      "slug": "employee-to-contractor-unemployment-benefit",
-      "query": "業務委託失業保険",
+      "slug": "job-change-timing-3months",
+      "query": "第二新卒 転職 スケジュール",
       "reason": "position_11_30"
     },
     {
       "rank": 17,
       "slug": "ses-company-bankruptcy",
-      "query": "エンジニア の ミカタ 倒産",
+      "query": "エンジニアのミカタ倒産",
       "reason": "position_11_30"
     },
     {
       "rank": 18,
-      "slug": "contractor-paid-leave-overtime",
-      "query": "外注 有給",
-      "reason": "position_11_30"
-    },
-    {
-      "rank": 19,
-      "slug": "ses-company-bankruptcy",
-      "query": "ses企業 倒産",
-      "reason": "position_11_30"
-    },
-    {
-      "rank": 20,
-      "slug": "job-change-timing-3months",
-      "query": "第二新卒 3ヶ月",
-      "reason": "position_11_30"
-    },
-    {
-      "rank": 21,
-      "slug": "employee-to-contractor-social-insurance",
-      "query": "業務委託 社会保険",
-      "reason": "position_11_30"
-    },
-    {
-      "rank": 22,
-      "slug": "alumni-hiring",
-      "query": "アルムナイ採用 事例",
-      "reason": "position_11_30"
-    },
-    {
-      "rank": 23,
-      "slug": "contractor-how-to-quit",
-      "query": "個人事業主 業務委託 辞めたい",
-      "reason": "position_11_30"
-    },
-    {
-      "rank": 24,
-      "slug": "second-new-grad-job-change-traps",
-      "query": "第二新卒 転職理由 ランキング",
-      "reason": "position_11_30"
-    },
-    {
-      "rank": 25,
-      "slug": "outsourcing-contract-termination-worker-status",
-      "query": "業務委託 クビ",
-      "reason": "position_11_30"
-    },
-    {
-      "rank": 26,
       "slug": "alumni-hiring",
       "query": "ジョブリターン制度",
       "reason": "position_11_30"
     },
     {
-      "rank": 27,
+      "rank": 19,
+      "slug": "alumni-hiring",
+      "query": "アルムナイ採用 事例",
+      "reason": "position_11_30"
+    },
+    {
+      "rank": 20,
+      "slug": "ses-company-bankruptcy",
+      "query": "エンジニア の ミカタ 倒産",
+      "reason": "position_11_30"
+    },
+    {
+      "rank": 21,
+      "slug": "outsourcing-contract-termination-worker-status",
+      "query": "業務委託 クビ",
+      "reason": "position_11_30"
+    },
+    {
+      "rank": 22,
       "slug": "contractor-paid-leave-overtime",
-      "query": "委託 有給",
+      "query": "外注 有給",
+      "reason": "position_11_30"
+    },
+    {
+      "rank": 23,
+      "slug": "ses-company-bankruptcy",
+      "query": "ses企業 倒産",
+      "reason": "position_11_30"
+    },
+    {
+      "rank": 24,
+      "slug": "job-change-timing-3months",
+      "query": "第二新卒 3ヶ月",
+      "reason": "position_11_30"
+    },
+    {
+      "rank": 25,
+      "slug": "employee-to-contractor-social-insurance",
+      "query": "業務委託 社会保険",
+      "reason": "position_11_30"
+    },
+    {
+      "rank": 26,
+      "slug": "contractor-how-to-quit",
+      "query": "個人事業主 業務委託 辞めたい",
+      "reason": "position_11_30"
+    },
+    {
+      "rank": 27,
+      "slug": "second-new-grad-job-change-traps",
+      "query": "第二新卒 転職理由 ランキング",
+      "reason": "position_11_30"
+    },
+    {
+      "rank": 28,
+      "slug": "alumni-hiring",
+      "query": "アルムナイ 事例",
+      "reason": "position_11_30"
+    },
+    {
+      "rank": 29,
+      "slug": "second-new-grad-web-marketing-career",
+      "query": "webマーケティング 第二新卒",
       "reason": "position_11_30"
     }
   ],
@@ -227,8 +239,8 @@
     },
     {
       "rank": 9,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託 辞め方",
+      "slug": "call-center-resume",
+      "query": "コールセンター 職務経歴書",
       "reason": "low_ctr_top10"
     },
     {
@@ -240,55 +252,55 @@
     {
       "rank": 11,
       "slug": "contractor-how-to-quit",
-      "query": "業務委託 退職 何 日前",
+      "query": "業務委託 辞め方",
       "reason": "low_ctr_top10"
     },
     {
       "rank": 12,
-      "slug": "outsourcing-contract-termination-worker-status",
-      "query": "業務委託 切られる",
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託 退職 何 日前",
       "reason": "low_ctr_top10"
     },
     {
       "rank": 13,
-      "slug": "call-center-resume",
-      "query": "コールセンター 職務経歴書",
+      "slug": "fake-freelancer-worker-status-guide",
+      "query": "業務委託 社員扱い",
       "reason": "low_ctr_top10"
     },
     {
       "rank": 14,
       "slug": "outsourcing-contract-termination-worker-status",
-      "query": "業務委託 急に辞める",
+      "query": "業務委託 切られる",
       "reason": "low_ctr_top10"
     },
     {
       "rank": 15,
+      "slug": "outsourcing-contract-termination-worker-status",
+      "query": "業務委託 急に辞める",
+      "reason": "low_ctr_top10"
+    },
+    {
+      "rank": 16,
       "slug": "contractor-how-to-quit",
       "query": "業務委託 辞める 何日前",
       "reason": "low_ctr_top10"
     },
     {
-      "rank": 16,
+      "rank": 17,
       "slug": "outsourcing-contract-termination-worker-status",
       "query": "業務委託 急に切られる",
       "reason": "low_ctr_top10"
     },
     {
-      "rank": 17,
+      "rank": 18,
       "slug": "contractor-how-to-quit",
       "query": "業務委託 退職届",
       "reason": "low_ctr_top10"
     },
     {
-      "rank": 18,
+      "rank": 19,
       "slug": "contractor-how-to-quit",
       "query": "業務委託 辞める メール",
-      "reason": "low_ctr_top10"
-    },
-    {
-      "rank": 19,
-      "slug": "fake-freelancer-worker-status-guide",
-      "query": "業務委託 社員扱い",
       "reason": "low_ctr_top10"
     },
     {
@@ -410,13 +422,14 @@
     "contractor-paid-leave-overtime",
     "second-new-grad-sns-background-check",
     "contractor-attendance-control-worker-status",
-    "hr-industry-career-change",
     "employee-to-contractor-unemployment-benefit",
+    "hr-industry-career-change",
     "job-change-timing-3months",
-    "employee-to-contractor-social-insurance",
     "alumni-hiring",
-    "second-new-grad-job-change-traps",
     "outsourcing-contract-termination-worker-status",
+    "employee-to-contractor-social-insurance",
+    "second-new-grad-job-change-traps",
+    "second-new-grad-web-marketing-career",
     "backdoor-economy",
     "business-outsourcing-conversion-risk",
     "call-center-resume",

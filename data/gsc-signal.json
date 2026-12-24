@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-23T02:51:14.419Z",
+  "generatedAt": "2026-12-24T02:54:32.973Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-12-06",
-    "endDate": "2026-12-19"
+    "startDate": "2026-12-07",
+    "endDate": "2026-12-20"
   },
   "previousRange": {
-    "startDate": "2026-11-22",
-    "endDate": "2026-12-05"
+    "startDate": "2026-11-23",
+    "endDate": "2026-12-06"
   },
   "visibleQueryCounts": {
-    "current": 230,
-    "previous": 180,
+    "current": 232,
+    "previous": 186,
     "new": 131
   },
   "positionBuckets": {
     "current": {
-      "top3": 18,
+      "top3": 16,
       "top10": 77,
-      "top20": 121
+      "top20": 123
     },
     "previous": {
-      "top3": 11,
-      "top10": 69,
-      "top20": 108
+      "top3": 13,
+      "top10": 68,
+      "top20": 112
     }
   },
   "querySignals": [
@@ -40,12 +40,22 @@
       "signal": "quick_win"
     },
     {
+      "query": "コールセンター 職務経歴書",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
+      "query": "業務委託 辞める 言い方",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
       "query": "第二新卒 4月入社",
       "positionBand": "11-20",
       "signal": "quick_win"
     },
     {
-      "query": "コールセンター 職務経歴書",
+      "query": "失業手当 業務委託",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -70,23 +80,13 @@
       "signal": "quick_win"
     },
     {
-      "query": "正社員から業務委託に変更",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
       "query": "業務委託 辞める 何日前",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 辞め方",
+      "query": "業務委託 退職 言い方",
       "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
-      "query": "労働条件通知書 内定承諾前 貰えない",
-      "positionBand": "11-20",
       "signal": "quick_win"
     },
     {
@@ -100,17 +100,7 @@
       "signal": "rising"
     },
     {
-      "query": "ses 破産",
-      "positionBand": "11-20",
-      "signal": "rising"
-    },
-    {
       "query": "アルムナイ 例",
-      "positionBand": "21-40",
-      "signal": "rising"
-    },
-    {
-      "query": "フリーランス 未払い 契約書なし",
       "positionBand": "21-40",
       "signal": "rising"
     },
@@ -140,8 +130,18 @@
       "signal": "rising"
     },
     {
+      "query": "業務委託 クビ",
+      "positionBand": "11-20",
+      "signal": "rising"
+    },
+    {
       "query": "業務委託 勤怠管理",
       "positionBand": "41+",
+      "signal": "rising"
+    },
+    {
+      "query": "業務委託 失業保険",
+      "positionBand": "11-20",
       "signal": "rising"
     },
     {
@@ -197,13 +197,13 @@
       "signal": "new"
     },
     {
-      "page": "/articles/disguised-contracting-freelance-difference",
-      "positionBand": "41+",
-      "signal": "rising"
+      "page": "/articles/naitei-goui-kaijo",
+      "positionBand": "4-10",
+      "signal": "new"
     },
     {
       "page": "/articles/second-new-grad-it-portfolio-guide",
-      "positionBand": "21-40",
+      "positionBand": "11-20",
       "signal": "rising"
     },
     {
@@ -212,22 +212,22 @@
       "signal": "rising"
     },
     {
+      "page": "/articles",
+      "positionBand": "41+",
+      "signal": "rising"
+    },
+    {
       "page": "/articles/after-resignation-first-week",
       "positionBand": "11-20",
-      "signal": "new"
+      "signal": "rising"
+    },
+    {
+      "page": "/articles/agent-job-mismatch",
+      "positionBand": "4-10",
+      "signal": "rising"
     },
     {
       "page": "/articles/call-center-career-change",
-      "positionBand": "41+",
-      "signal": "new"
-    },
-    {
-      "page": "/articles/call-center-resume",
-      "positionBand": "21-40",
-      "signal": "new"
-    },
-    {
-      "page": "/articles/company-data-hygiene-security-breaches",
       "positionBand": "41+",
       "signal": "new"
     }
