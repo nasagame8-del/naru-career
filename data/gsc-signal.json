@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-24T02:54:32.973Z",
+  "generatedAt": "2026-12-25T02:45:39.144Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-12-07",
-    "endDate": "2026-12-20"
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-21"
   },
   "previousRange": {
-    "startDate": "2026-11-23",
-    "endDate": "2026-12-06"
+    "startDate": "2026-11-24",
+    "endDate": "2026-12-07"
   },
   "visibleQueryCounts": {
-    "current": 232,
-    "previous": 186,
-    "new": 131
+    "current": 233,
+    "previous": 190,
+    "new": 126
   },
   "positionBuckets": {
     "current": {
-      "top3": 16,
-      "top10": 77,
-      "top20": 123
+      "top3": 14,
+      "top10": 74,
+      "top20": 120
     },
     "previous": {
-      "top3": 13,
-      "top10": 68,
-      "top20": 112
+      "top3": 15,
+      "top10": 70,
+      "top20": 115
     }
   },
   "querySignals": [
@@ -60,6 +60,16 @@
       "signal": "quick_win"
     },
     {
+      "query": "nec 第二新卒",
+      "positionBand": "11-20",
+      "signal": "quick_win"
+    },
+    {
+      "query": "労働条件通知書 内定承諾前 貰えない",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
       "query": "業務委託 辞める時",
       "positionBand": "4-10",
       "signal": "quick_win"
@@ -70,17 +80,7 @@
       "signal": "quick_win"
     },
     {
-      "query": "nec 第二新卒",
-      "positionBand": "11-20",
-      "signal": "quick_win"
-    },
-    {
       "query": "明確な理由とは",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
-      "query": "業務委託 辞める 何日前",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -102,6 +102,16 @@
     {
       "query": "アルムナイ 例",
       "positionBand": "21-40",
+      "signal": "rising"
+    },
+    {
+      "query": "バックドア エコノミー",
+      "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
+      "query": "今の職場が好き だけど 転職",
+      "positionBand": "4-10",
       "signal": "rising"
     },
     {
@@ -140,18 +150,8 @@
       "signal": "rising"
     },
     {
-      "query": "業務委託 失業保険",
-      "positionBand": "11-20",
-      "signal": "rising"
-    },
-    {
-      "query": "業務委託 社会保険",
+      "query": "職務 経歴 書 コールセンター アウトバウンド",
       "positionBand": "21-40",
-      "signal": "rising"
-    },
-    {
-      "query": "人材 営業 から 転職",
-      "positionBand": "41+",
       "signal": "new"
     }
   ],
@@ -179,7 +179,7 @@
     {
       "page": "/articles/agent-site-vs-agent-usage",
       "positionBand": "4-10",
-      "signal": "new"
+      "signal": "rising"
     },
     {
       "page": "/articles/alumni-hiring",
@@ -202,11 +202,6 @@
       "signal": "new"
     },
     {
-      "page": "/articles/second-new-grad-it-portfolio-guide",
-      "positionBand": "11-20",
-      "signal": "rising"
-    },
-    {
       "page": "/",
       "positionBand": "21-40",
       "signal": "rising"
@@ -223,6 +218,11 @@
     },
     {
       "page": "/articles/agent-job-mismatch",
+      "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
+      "page": "/articles/ai-interview-screening",
       "positionBand": "4-10",
       "signal": "rising"
     },
