@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-26T02:35:00.425Z",
+  "generatedAt": "2026-12-26T12:58:40.924Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-12-09",
-    "endDate": "2026-12-22"
+    "startDate": "2026-12-10",
+    "endDate": "2026-12-23"
   },
   "previousRange": {
-    "startDate": "2026-11-25",
-    "endDate": "2026-12-08"
+    "startDate": "2026-11-26",
+    "endDate": "2026-12-09"
   },
   "visibleQueryCounts": {
-    "current": 228,
-    "previous": 195,
-    "new": 122
+    "current": 223,
+    "previous": 202,
+    "new": 121
   },
   "positionBuckets": {
     "current": {
-      "top3": 16,
-      "top10": 70,
-      "top20": 119
+      "top3": 15,
+      "top10": 71,
+      "top20": 116
     },
     "previous": {
-      "top3": 13,
-      "top10": 71,
-      "top20": 119
+      "top3": 15,
+      "top10": 77,
+      "top20": 122
     }
   },
   "querySignals": [
@@ -45,12 +45,12 @@
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 辞める 言い方",
+      "query": "労働条件通知書 内定承諾前 貰えない",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "労働条件通知書 内定承諾前 貰えない",
+      "query": "業務委託 辞める 言い方",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -70,24 +70,29 @@
       "signal": "quick_win"
     },
     {
-      "query": "明確な理由とは",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
       "query": "業務委託 退職 何 日前",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "失業手当 業務委託",
+      "query": "業務委託 社員扱い",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 退職 言い方",
+      "query": "業務委託 辞める 何日前",
       "positionBand": "4-10",
       "signal": "quick_win"
+    },
+    {
+      "query": "職務経歴書 コールセンター",
+      "positionBand": "11-20",
+      "signal": "quick_win"
+    },
+    {
+      "query": "業務委託 倒産 未払い",
+      "positionBand": "4-10",
+      "signal": "rising"
     },
     {
       "query": "業務委託なのに社員扱い",
@@ -107,6 +112,11 @@
     {
       "query": "バックドア エコノミー",
       "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
+      "query": "ポートフォリオ と は it",
+      "positionBand": "11-20",
       "signal": "rising"
     },
     {
@@ -130,23 +140,13 @@
       "signal": "rising"
     },
     {
-      "query": "明確な理由とは",
-      "positionBand": "4-10",
+      "query": "内定 労働条件通知書 ない",
+      "positionBand": "11-20",
       "signal": "rising"
     },
     {
       "query": "業務 委託 から 正社員",
       "positionBand": "21-40",
-      "signal": "rising"
-    },
-    {
-      "query": "業務委託 クビ",
-      "positionBand": "11-20",
-      "signal": "rising"
-    },
-    {
-      "query": "業務委託 勤怠管理",
-      "positionBand": "41+",
       "signal": "rising"
     },
     {
@@ -157,22 +157,12 @@
   ],
   "pageSignals": [
     {
-      "page": "/about",
-      "positionBand": "4-10",
-      "signal": "rising"
-    },
-    {
       "page": "/articles/agent-referral-vs-self-apply",
       "positionBand": "4-10",
       "signal": "rising"
     },
     {
-      "page": "/articles/contractor-contract-end-interview-reason",
-      "positionBand": "4-10",
-      "signal": "rising"
-    },
-    {
-      "page": "/articles/agent-site-vs-agent-usage",
+      "page": "/about",
       "positionBand": "4-10",
       "signal": "rising"
     },
@@ -182,18 +172,23 @@
       "signal": "rising"
     },
     {
+      "page": "/articles/agent-site-vs-agent-usage",
+      "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
       "page": "/articles/bizreach-second-new-grad",
       "positionBand": "11-20",
       "signal": "rising"
     },
     {
-      "page": "/articles/career-advisor-want-to-quit",
-      "positionBand": "11-20",
+      "page": "/articles/naitei-goui-kaijo",
+      "positionBand": "4-10",
       "signal": "new"
     },
     {
-      "page": "/articles/naitei-goui-kaijo",
-      "positionBand": "4-10",
+      "page": "/articles/second-new-grad-it-offer-acceptance-checks",
+      "positionBand": "21-40",
       "signal": "new"
     },
     {
@@ -217,6 +212,16 @@
       "signal": "rising"
     },
     {
+      "page": "/articles/business-outsourcing-conversion-risk",
+      "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
+      "page": "/articles/business-outsourcing-conversion-risk",
+      "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
       "page": "/articles/call-center-career-change",
       "positionBand": "41+",
       "signal": "new"
@@ -224,11 +229,6 @@
     {
       "page": "/articles/call-center-resume",
       "positionBand": "21-40",
-      "signal": "new"
-    },
-    {
-      "page": "/articles/company-data-hygiene-security-breaches",
-      "positionBand": "41+",
       "signal": "new"
     }
   ]
