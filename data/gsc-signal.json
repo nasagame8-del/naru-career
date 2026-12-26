@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-25T02:45:39.144Z",
+  "generatedAt": "2026-12-26T02:35:00.425Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-12-08",
-    "endDate": "2026-12-21"
+    "startDate": "2026-12-09",
+    "endDate": "2026-12-22"
   },
   "previousRange": {
-    "startDate": "2026-11-24",
-    "endDate": "2026-12-07"
+    "startDate": "2026-11-25",
+    "endDate": "2026-12-08"
   },
   "visibleQueryCounts": {
-    "current": 233,
-    "previous": 190,
-    "new": 126
+    "current": 228,
+    "previous": 195,
+    "new": 122
   },
   "positionBuckets": {
     "current": {
-      "top3": 14,
-      "top10": 74,
-      "top20": 120
+      "top3": 16,
+      "top10": 70,
+      "top20": 119
     },
     "previous": {
-      "top3": 15,
-      "top10": 70,
-      "top20": 115
+      "top3": 13,
+      "top10": 71,
+      "top20": 119
     }
   },
   "querySignals": [
@@ -50,12 +50,12 @@
       "signal": "quick_win"
     },
     {
-      "query": "第二新卒 4月入社",
-      "positionBand": "11-20",
+      "query": "労働条件通知書 内定承諾前 貰えない",
+      "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "失業手当 業務委託",
+      "query": "第二新卒 4月入社",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -65,12 +65,12 @@
       "signal": "quick_win"
     },
     {
-      "query": "労働条件通知書 内定承諾前 貰えない",
+      "query": "業務委託 辞める時",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 辞める時",
+      "query": "明確な理由とは",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -80,7 +80,7 @@
       "signal": "quick_win"
     },
     {
-      "query": "明確な理由とは",
+      "query": "失業手当 業務委託",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -120,12 +120,12 @@
       "signal": "rising"
     },
     {
-      "query": "偽装フリーランスとは",
-      "positionBand": "21-40",
+      "query": "偽装フリーランス",
+      "positionBand": "41+",
       "signal": "rising"
     },
     {
-      "query": "内定 労働条件通知書 ない",
+      "query": "偽装フリーランスとは",
       "positionBand": "11-20",
       "signal": "rising"
     },
@@ -157,22 +157,17 @@
   ],
   "pageSignals": [
     {
-      "page": "/articles/contractor-client-bankruptcy",
-      "positionBand": "4-10",
-      "signal": "rising"
-    },
-    {
-      "page": "/articles/contractor-contract-end-interview-reason",
-      "positionBand": "4-10",
-      "signal": "rising"
-    },
-    {
       "page": "/about",
       "positionBand": "4-10",
       "signal": "rising"
     },
     {
       "page": "/articles/agent-referral-vs-self-apply",
+      "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
+      "page": "/articles/contractor-contract-end-interview-reason",
       "positionBand": "4-10",
       "signal": "rising"
     },
@@ -217,17 +212,22 @@
       "signal": "rising"
     },
     {
-      "page": "/articles/agent-job-mismatch",
-      "positionBand": "4-10",
-      "signal": "rising"
-    },
-    {
       "page": "/articles/ai-interview-screening",
       "positionBand": "4-10",
       "signal": "rising"
     },
     {
       "page": "/articles/call-center-career-change",
+      "positionBand": "41+",
+      "signal": "new"
+    },
+    {
+      "page": "/articles/call-center-resume",
+      "positionBand": "21-40",
+      "signal": "new"
+    },
+    {
+      "page": "/articles/company-data-hygiene-security-breaches",
       "positionBand": "41+",
       "signal": "new"
     }
