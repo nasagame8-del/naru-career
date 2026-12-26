@@ -3,9 +3,9 @@
 /**
  * Generate NARU's private daily GSC snapshot and a public privacy-safe signal file.
  *
- * Private outputs (GitHub Actions artifact only):
- *   tmp/gsc-daily-snapshot.json
- *   tmp/gsc-daily-slack.txt
+ * Working files (runner-local; do not publish raw traffic metrics):
+ *   tmp/gsc-daily-snapshot.json (ordinary Web only)
+ *   tmp/gsc-daily-slack.txt (private Slack digest only)
  *
  * Public output (committed):
  *   data/gsc-signal.json
@@ -21,6 +21,7 @@ import {
   querySearchAnalytics,
   resolveSearchConsoleAuth,
 } from "./lib/gsc-auth.mjs";
+import { fetchGenerativeAiComparison, generativeAiDigest } from "../src/lib/gsc-generative-ai.mjs";
 
 const TMP_DIR = path.join(process.cwd(), "tmp");
 const RAW_PATH = path.join(TMP_DIR, "gsc-daily-snapshot.json");
@@ -249,6 +250,8 @@ function buildSlackText(snapshot, signals) {
     );
   }
 
+  lines.push(...generativeAiDigest(snapshot.generativeAi));
+
   lines.push(
     "",
     "注: クエリ行はSearch Consoleのプライバシー処理で全表示を網羅しないため、Top3/10/20と可視クエリ数は可視行ベース。サイト総表示回数はtotal行を使用。"
@@ -288,6 +291,12 @@ export async function generateDailyGscSnapshot() {
       fetchPeriod(auth, siteUrl, current28Start, currentEnd),
     ]);
 
+    const generativeAi = await fetchGenerativeAiComparison(
+      (body) => querySearchAnalytics(auth, siteUrl, body),
+      current14,
+      previous14
+    );
+
     snapshot = {
       generatedAt: new Date().toISOString(),
       siteUrl,
@@ -296,6 +305,7 @@ export async function generateDailyGscSnapshot() {
       current14,
       previous14,
       current28,
+      generativeAi,
     };
   }
 
@@ -323,7 +333,13 @@ export async function generateDailyGscSnapshot() {
 
   await fs.mkdir(TMP_DIR, { recursive: true });
   await fs.mkdir(path.dirname(PUBLIC_PATH), { recursive: true });
-  await fs.writeFile(RAW_PATH, JSON.stringify(snapshot, null, 2) + "\n", "utf8");
+  // The repository is public; even a previously named "private artifact"
+  // is not an appropriate place to store AI traffic. Keep AI metrics in this
+  // process and in the configured private Slack digest only; the standard
+  // Web snapshot stays runner-local for the remaining data jobs.
+  const webOnlySnapshot = { ...snapshot };
+  delete webOnlySnapshot.generativeAi;
+  await fs.writeFile(RAW_PATH, JSON.stringify(webOnlySnapshot, null, 2) + "\n", "utf8");
   await fs.writeFile(SLACK_PATH, slackText + "\n", "utf8");
   await fs.writeFile(PUBLIC_PATH, JSON.stringify(publicSnapshot, null, 2) + "\n", "utf8");
 
