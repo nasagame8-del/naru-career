@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { fetchGenerativeAiComparison } from "@/lib/gsc-generative-ai.mjs";
+import { normalizeQueryRequest } from "@/lib/gsc-snapshot-query";
 
 export const dynamic = "force-dynamic";
 
@@ -284,6 +286,14 @@ async function buildSnapshot(accessToken: string, siteUrl: string) {
     fetchPeriod(accessToken, siteUrl, current28Start, currentEnd),
   ]);
 
+  // The regular Web reports must succeed independently. Optional AI reporting
+  // is collected separately and errors do not fail the entire daily snapshot.
+  const generativeAi = await fetchGenerativeAiComparison(
+    (body) => querySearchAnalytics(accessToken, siteUrl, body),
+    current14,
+    previous14
+  );
+
   return {
     generatedAt: new Date().toISOString(),
     siteUrl,
@@ -292,6 +302,7 @@ async function buildSnapshot(accessToken: string, siteUrl: string) {
     current14,
     previous14,
     current28,
+    generativeAi,
   };
 }
 
@@ -302,57 +313,6 @@ function responseHeaders() {
   };
 }
 
-function normalizeQueryRequest(input: unknown): Record<string, unknown> | null {
-  if (!input || typeof input !== "object") return null;
-  const payload = input as { mode?: unknown; requestBody?: unknown };
-  if (payload.mode !== "query" || !payload.requestBody || typeof payload.requestBody !== "object") {
-    return null;
-  }
-
-  const body = payload.requestBody as Record<string, unknown>;
-  const startDate = typeof body.startDate === "string" ? body.startDate : "";
-  const endDate = typeof body.endDate === "string" ? body.endDate : "";
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !/^\d{4}-\d{2}-\d{2}$/.test(endDate)) {
-    throw new Error("invalid_query_date");
-  }
-
-  const dimensions = Array.isArray(body.dimensions)
-    ? body.dimensions.filter((value): value is string => typeof value === "string")
-    : [];
-  if (!dimensions.every((value) => ["query", "page", "date"].includes(value))) {
-    throw new Error("invalid_query_dimension");
-  }
-
-  const rowLimitRaw = Number(body.rowLimit ?? 1000);
-  const rowLimit = Math.max(1, Math.min(25000, Number.isFinite(rowLimitRaw) ? Math.trunc(rowLimitRaw) : 1000));
-
-  let dimensionFilterGroups: unknown = undefined;
-  if (body.dimensionFilterGroups !== undefined) {
-    if (!Array.isArray(body.dimensionFilterGroups) || body.dimensionFilterGroups.length > 4) {
-      throw new Error("invalid_query_filters");
-    }
-    for (const group of body.dimensionFilterGroups as Array<{ filters?: unknown }>) {
-      if (!Array.isArray(group?.filters) || group.filters.length > 4) throw new Error("invalid_query_filters");
-      for (const filter of group.filters as Array<Record<string, unknown>>) {
-        if (filter.dimension !== "query" || filter.operator !== "equals" || typeof filter.expression !== "string") {
-          throw new Error("invalid_query_filter");
-        }
-        if (filter.expression.length > 300) throw new Error("invalid_query_filter");
-      }
-    }
-    dimensionFilterGroups = body.dimensionFilterGroups;
-  }
-
-  return {
-    startDate,
-    endDate,
-    dimensions,
-    rowLimit,
-    type: "web",
-    dataState: "final",
-    ...(dimensionFilterGroups ? { dimensionFilterGroups } : {}),
-  };
-}
 
 export async function POST(request: NextRequest) {
   const authHeader = request.headers.get("authorization") || "";
