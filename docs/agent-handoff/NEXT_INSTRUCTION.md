@@ -149,3 +149,7 @@ User requested implementation using the Xserver readability article as reference
 ## USER-SEO-GROWTH-20261226
 
 ユーザーの海外SEO施策導入の明示承認（2026-12-26）と非デザイン変更の自己QA後の公開委任（2026-12-25）に基づき、成長目的の技術変更を独立した専用ブランチ・Draft PRで進める。対象は、(1) GSCの順位帯・端末別の自サイト実測に基づくクリック獲得余地、時系列カニバリ候補・検索需要の監査候補、(2) AI検索の公式GSC計測と非AI検索を含む既存日次集計の互換性、(3) 公開GitHub ActionsでのGSC生指標の保存防止、既存の認可済み非公開Slack報告の維持。生データ・推定クリック数を公開Git、公開artifact、ログに出さない。専用PR、差分確認、対象headのCI/必要なCloudflareプレビュー成功・mergeable確認、expected-head固定のPR経由マージ、Cloudflare本番デプロイと日次処理・表示の検証を許可。既存デザイン・画像・CTA・記事本文・URL・計測先をこの技術PRでは変更しない。検索順位/流入増加は保証しない。master直接push・Claude起動なし。デザイン変更の別途確認や既存のQA安全策を免除しない。過去artifactの削除は今回含めない。
+
+## USER-SEO-GROWTH-CUSTOMER-SERVICE-20261226
+
+新規成長を優先するユーザー指示に基づき、接客業から異業種へ転職する20代向け記事の専用ブランチ、Draft PR、検証、隔離Cloudflareプレビューを実施する。既存公開記事で承認済みの画像パターンを参考に新規記事専用画像を4枚用意する。既存記事・画像・CTA・共通デザインは変更しない。GSC・外部KW調査の非公開数値をGitへ保存しない。デザイン確認とHuman Fact Checkが現headに対して成立するまでmerge・本番公開を行わない。Claudeタスク起動なし。

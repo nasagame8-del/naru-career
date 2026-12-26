@@ -1042,3 +1042,15 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - branch: `ui/restore-comparison-table-grid-20261207`
 - #317の本文14px・23.8px行高・20px段落間隔と承認済み2記事のCTA位置は保持。表レンダリングと専用スタイルだけを従来の横並びへ戻す。
 - 今回は第二案の実装を行わない。テストとCloudflare公開確認をPRで追跡。
+
+## USER-SEO-GROWTH-CUSTOMER-SERVICE-20261226
+
+- reportId / completedInstructionId: USER-SEO-GROWTH-CUSTOMER-SERVICE-20261226
+- status: DRAFT_REVIEW / PREVIEW_UNVERIFIED
+- branch: editorial/customer-service-career-change-20261226
+- 実施内容：接客経験を活かせる職種4つ、公開求人4件の条件比較、応募条件を「裏付けられる／未確認（質問）／満たさない」で記入する表と架空例。新規画像4枚。既存記事と共通UI・CTAへの変更なし。
+- 一次情報の確認：厚生労働省 job tag（本文の4職種）、各社公式採用ページ（HRBrain、シェアフル、Fanplus、いつも、確認日2026-12-26）、山梨労働局の固定残業代資料。求人の継続を保証しない。著者経験は本人が過去に明示した食サービス業からIT/Web法人営業への転職と求人選びに限定し、勤務先名・数値・未経験の仕事の主張は追加しない。架空例は明示。
+- QA：画像4枚の文字と内容を目視し、既存承認済み本文画像と同じデザインに整えた。WebP変換・指定寸法・メタデータ削除。GitHub CI、現headのCloudflare Preview、外部リンク／モバイル表示の確認はPRで追跡。著者・人間による最終確認は未実施。
+- 変更ファイル：新規記事Markdown、同slug専用card/01/02/03 WebP、両handoff記録のみ。
+- 既知の問題／判断事項：実公開日がプレビュー作成日と異なる場合日付を更新し再確認する。現headの画像・文章のユーザー目視承認待ち。公開前にHuman Fact Checkとゲートを満たす。
+- 次の作業：CIとCloudflareプレビューを確認し、リンク・表示を検証してからユーザーへレビュー依頼。master直接push、merge、本番公開なし。
