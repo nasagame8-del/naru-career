@@ -16,6 +16,7 @@ jobs:
     timeout-minutes: 15
     env:
       GSC_BRIDGE_URL: https://naru-career.com/api/gsc-snapshot
+      SLACK_CHATGPT_WEBHOOK_URL: ${{ secrets.SLACK_CHATGPT_WEBHOOK_URL }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -27,10 +28,41 @@ jobs:
       - run: npm ci
       - name: Measure 7/14/28-day SEO checkpoints
         run: npm run data:seo-experiments
-      - name: Upload private measurement artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: naru-seo-experiments-${{ github.run_id }}
-          path: data/seo-experiments/*.json
-          if-no-files-found: warn
-          retention-days: 30
+      # Public GitHub artifacts are not private. Keep raw experiment data
+      # job-local and send only the intended private Slack digest.
+      - name: Post private SEO experiment digest
+        if: success()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$SLACK_CHATGPT_WEBHOOK_URL" ]; then
+            echo "::warning::Private SEO experiment digest unavailable; raw metrics will not be retained."
+            exit 0
+          fi
+          node --input-type=module <<'NODE' > /tmp/seo-experiment-slack.json
+          import fs from "node:fs/promises";
+          const dir = "data/seo-experiments";
+          const files = (await fs.readdir(dir).catch(() => [])).filter((file) => file.endsWith(".json"));
+          const lines = ["*NARU SEO検証（7/14/28日の観測、因果効果は未確定）*"];
+          for (const file of files.sort().slice(-20)) {
+            const run = JSON.parse(await fs.readFile(dir + "/" + file, "utf8"));
+            const cps = (run.checkpoints || []).filter((cp) => cp.status === "measured");
+            const cp = cps[cps.length - 1];
+            if (!cp) continue;
+            const summarize = (rows) => Object.values(rows || {}).reduce((a, b) => ({
+              clicks: a.clicks + Number(b.clicks || 0),
+              impressions: a.impressions + Number(b.impressions || 0),
+            }), { clicks: 0, impressions: 0 });
+            const baseline = summarize(run.baseline?.byQuery);
+            const current = summarize(cp.byQuery);
+            const id = String(run.runId || "").replace(/[<>&\r\n]/g, "_").slice(0, 130);
+            lines.push(`• ${id} ${cp.day}日: 選定query×page集計 ${baseline.impressions}→${current.impressions}表示 / ${baseline.clicks}→${current.clicks}クリック（対照群なし）`);
+          }
+          if (lines.length === 1) lines.push("確定済み検証結果なし。");
+          console.log(JSON.stringify({ text: lines.join("\n") }));
+          NODE
+          curl --fail --silent --show-error -o /dev/null \
+            -H 'Content-Type: application/json' \
+            --data @/tmp/seo-experiment-slack.json \
+            "$SLACK_CHATGPT_WEBHOOK_URL"
