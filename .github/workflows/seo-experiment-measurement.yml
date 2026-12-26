@@ -42,6 +42,7 @@ jobs:
           fi
           node --input-type=module <<'NODE' > /tmp/seo-experiment-slack.json
           import fs from "node:fs/promises";
+          import { formatComparisonForSlack } from "./scripts/measure-seo-experiments.mjs";
           const dir = "data/seo-experiments";
           const files = (await fs.readdir(dir).catch(() => [])).filter((file) => file.endsWith(".json"));
           const lines = ["*NARU SEO検証（7/14/28日の観測、因果効果は未確定）*"];
@@ -57,7 +58,7 @@ jobs:
             const baseline = summarize(run.baseline?.byQuery);
             const current = summarize(cp.byQuery);
             const id = String(run.runId || "").replace(/[<>&\r\n]/g, "_").slice(0, 130);
-            lines.push(`• ${id} ${cp.day}日: 選定query×page集計 ${baseline.impressions}→${current.impressions}表示 / ${baseline.clicks}→${current.clicks}クリック（対照群なし）`);
+            lines.push(`• ${id} ${cp.day}日: 選定query×page集計 ${baseline.impressions}→${current.impressions}表示 / ${baseline.clicks}→${current.clicks}クリック（${formatComparisonForSlack(cp.comparison)}）`);
           }
           if (lines.length === 1) lines.push("確定済み検証結果なし。");
           console.log(JSON.stringify({ text: lines.join("\n") }));
