@@ -47,3 +47,8 @@ src/app/shindan/.next/
 # Cloudflare / OpenNext
 /.open-next/
 /.wrangler/
+
+# Search Console private job-local output (never commit)
+/tmp/gsc-daily-snapshot.json
+/tmp/gsc-daily-slack.txt
+/data/seo-experiments/*.json
