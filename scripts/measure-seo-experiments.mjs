@@ -247,7 +247,7 @@ const isDirectRun =
 
 if (isDirectRun) {
   main().catch((error) => {
-    console.error(String(error?.message || error).slice(0, 500));
+    console.error("SEO experiment measurement failed:", error?.name ?? "Error");
     process.exit(1);
   });
 }
