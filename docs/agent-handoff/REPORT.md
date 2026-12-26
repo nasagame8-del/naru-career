@@ -1,3 +1,32 @@
+# NARU 成長SEO運用への転換 — 2026-12-26
+
+- reportId / completedInstructionId: USER-SEO-GROWTH-20261226
+- status: GROWTH_PIPELINE_DEPLOYED / COMPARISON_MERGED / ARTICLE_DESIGN_REVIEW
+- branches: `seo/growth-priority-20261226`, `data/gsc-ai-measurement-20261226`, `seo/preregistered-comparisons-20261226`
+- 対象: 生成AI検索の公式計測、検索機会の実測CTRベースの優先順位、検索意図重複の監査、事前登録した比較対象による観測。既存のUI・記事・CTAには技術PRで変更なし。
+
+## 実装と検証
+
+- PR #373: head `782459d968b2a6303643a0f8928a31fb86b7100a`、CI 51950543674 成功、merge `e10ac4705bce604235a1333cbcfa3978d9280b81`、Cloudflare deploy成功。観測された自サイト順位帯・端末CTRから増分クリック余地の方向性を試算し、週単位の競合URLと未カバー候補を抽出。公開JSONは従来どおり生指標なし。
+- PR #372: head `48dac99acd407e6374a0fe8e18f600e9b91c4957`、CI 51950412359 成功、merge `f2780c2ed04f71eafa2c7d701d0ccbe3dc166f89`、Cloudflare deploy 51950879282 成功。公開後の認証済み日次取得 51950833056（取消jobをデプロイ後に再実行）成功。AI検索総計・ページ・端末・日付の計測、通常Web／AIの二重計上防止、順位帯・端末・時系列・coverageデータの取得を確認。
+- PR #375: head `56dcd2db7a017599a1387cb09ee81db1fcf80eff`、CI 51951486695 成功、merge `cfe7e20f36597222212f96554ac90963e2d8ac47`。事前登録された変更なしの比較対象のみを使用し、確定7/14/28日で記述的な増減率・CTR差を計測できる。今後の実際の施策の対照群と観測窓が必要。次の既存定期実行で確認する。
+- GitHubの公開Actions artifactにGSCの生指標をアップロードする処理を停止。日次実行で新規artifactが空、公開スナップショットに数値・AI指標がないことを確認。既存のアクセス制御されたSlack報告を継続。過去資料の削除はしていない。
+
+## 変更ファイル・差分概要
+
+詳細は次の独立レポート（変更ファイル、設計、検証、既知の制約）を参照。
+
+- `HISTORY/USER-SEO-GROWTH-20261226-OPPORTUNITIES.md`
+- `HISTORY/USER-SEO-AI-MEASUREMENT-20261226.md`
+- `HISTORY/USER-SEO-GROWTH-20261226-PREREGISTERED-CONTROLS.md`
+
+## 成長施策の次の実行
+
+- 新規需要「接客業から転職」を対象とするPR #374は同headのCI・隔離Cloudflare preview成功、サムネ・本文画像3枚・本文・リンクを確認。デザイン承認待ち、未公開。別検索意図として接客業の適性、インサイドセールス適性、法人・個人営業の違いも調査候補。既存記事を無計画に改稿せず、各施策を事前登録した比較条件で観測する。新規記事を公開する場合は公開日を実際の日付に合わせる。
+- プライバシーのため検索実数は公開文書に記録しない。流入増は観測後に判断し、成果・因果を保証しない。デザイン変更のみユーザー確認の継続、既存のCTA実験コホートを維持。Claude起動・master直接書込なし。
+
+---
+
 # NARU 全サイト Typography QA — 2026-10-04
 
 - reportId: USER-TYPOGRAPHY-QA-20261004
