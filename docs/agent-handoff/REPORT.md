@@ -1,3 +1,13 @@
+# USER-SEO-GROWTH-CUSTOMER-SERVICE-LINKS-20261227
+
+- status: IMPLEMENTED_PENDING_CI_AND_PREVIEW
+- branch: `editorial/growth-customer-service-discovery-links-20261227`
+- #374はデザイン承認後に2026-12-26公開・デプロイ済み。新記事への検索クローラと読者の導線を既刊2記事から各1本追加する。
+- 差分: `content/articles/second-new-grad-it-interview-questions.md` の未経験職種節、`content/articles/second-career-change-job-selection-axis.md` の初回転職節。新たな事実や画像・CTA、タイトル・日付の変更なし。
+- CI・プレビュー・本番はこの記録時点未確認。公開後にGSCの7/14/28日を観測する。新規記事に公開前の比較窓はないため、因果・順位上昇を保証しない。公開指標のGit保存なし。
+
+---
+
 # NARU 成長SEO運用への転換 — 2026-12-26
 
 - reportId / completedInstructionId: USER-SEO-GROWTH-20261226
