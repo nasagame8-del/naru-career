@@ -158,3 +158,7 @@ User requested implementation using the Xserver readability article as reference
 ## USER-SEO-GROWTH-CUSTOMER-SERVICE-LINKS-20261227
 
 ユーザーの成長SEO運用・非デザイン変更公開委任に基づき、既に本番公開された接客業から転職記事への文脈内リンクを second-new-grad-it-interview-questions から1本追加する。2本目は別PRで実施する。新事実・画像・CTA・タイトル・日付変更なし。専用ブランチ、PR、差分・最新head CI・Cloudflare preview実表示確認後にhead固定squash merge、本番確認を許可。公開実数のGit保存・master直接push・Claude起動なし。
+
+## USER-SEO-GROWTH-INSIDE-SALES-20261227
+
+ユーザーの12/27「キーワード選定しながら新規記事ないしはリライトしておいて」と成長SEO方針に基づき、独立検索意図のインサイドセールス適性記事を制作する。記事専用ブランチ、画像4枚・一次出典・架空会話および引き継ぎ練習、Draft PR、CIとCloudflare隔離previewを許可。既存記事・CTA/コホート・デザイン共通実装変更なし。新画像のデザイン確認とHuman Fact Check、同headのCI/preview、PR経由マージと本番検証までの公開ゲートを維持。公開日は実公開日に合わせる。非公開GSC・キーワード調査数値はGitに記録しない。

@@ -1,3 +1,16 @@
+# USER-SEO-GROWTH-INSIDE-SALES-20261227
+
+- reportId / completedInstructionId: USER-SEO-GROWTH-INSIDE-SALES-20261227
+- status: DRAFT_PENDING_CI_AND_DESIGN_REVIEW
+- branch: editorial/growth-inside-sales-suitable-person-20261227
+- 目的: 接客業の親記事と競合しない、インサイドセールス適性の検索意図へ展開。特徴の羅列ではなく、実在募集3件の担当範囲比較、架空のヒアリングと45秒の引き継ぎメモを用意。
+- 変更: content/articles/inside-sales-suitable-person.md、対応画像4枚、data/article-runs/20261227-inside-sales-suitable-person-image-plan.md、handoff。既刊記事とCTAは未変更。
+- AIによる事前事実確認: Salesforce公式のSDR/BDRの説明、HRBrainとダイニーの企業募集を2026-12-27に確認。雇用・選考通過や適性を保証せず。練習は架空、著者の新職場IS経験は書いていない。画像は承認済みNARUの既存パターンを参照して個別生成し文字・内容を確認、WebP規定サイズ。Human Fact Check/ユーザーデザイン確認・同head CI/Cloudflare preview成功前に本番反映しない。
+- 前回#374は公開・インデックス登録済み。#377/#378は本番の内部リンク2本確認済み。今後マージは本番deploy完了を待って順に実施。
+- 既知の問題: 公開前の段階、データ効果未測定。新規ページなので公開後7/14/28日で観測、因果断定を避ける。
+
+---
+
 # USER-SEO-GROWTH-CUSTOMER-SERVICE-LINKS-20261227
 
 - status: IMPLEMENTED_PENDING_CI_AND_PREVIEW
