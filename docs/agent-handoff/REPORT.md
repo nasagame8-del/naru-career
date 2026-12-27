@@ -1,3 +1,13 @@
+# USER-IS-APTITUDE-REWRITE-20261227
+
+- status: REWRITE_PENDING_QA
+- branch: editorial/inside-sales-aptitude-skill-intent-20261227
+- ユーザーの検索意図修正に従い、ISの適性を読者の既存スキルから理解できる内容へ変更。居酒屋・飲食店、販売、コールセンター、人材営業、店舗管理・事務の行動と営業への活かし方、話好き／聞き上手／人見知り・記録が得意な人、MBTIの具体的な例と注意点、実求人、面接の回答例。架空例と確認済み著者経験を区別。MBTIの公式倫理規定とタイプ説明を参考に、タイプで能力・職業適性を断定しない。
+- 変更ファイル：content/articles/inside-sales-suitable-person.md、handoff。画像4枚、CTA既存設定、URL、公開日、共通デザインを維持。記事内に意味の一致する既存3画像を配置。初版#379は先の承認に基づき本番deploy成功。
+- CI/preview自動検証、実際の表示確認と本番反映はこの記録時点で未完了。
+
+---
+
 # USER-SEO-GROWTH-INSIDE-SALES-20261227
 
 - reportId / completedInstructionId: USER-SEO-GROWTH-INSIDE-SALES-20261227
