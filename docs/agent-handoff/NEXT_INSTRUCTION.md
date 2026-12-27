@@ -153,3 +153,8 @@ User requested implementation using the Xserver readability article as reference
 ## USER-SEO-GROWTH-CUSTOMER-SERVICE-20261226
 
 新規成長を優先するユーザー指示に基づき、接客業から異業種へ転職する20代向け記事の専用ブランチ、Draft PR、検証、隔離Cloudflareプレビューを実施する。既存公開記事で承認済みの画像パターンを参考に新規記事専用画像を4枚用意する。既存記事・画像・CTA・共通デザインは変更しない。GSC・外部KW調査の非公開数値をGitへ保存しない。デザイン確認とHuman Fact Checkが現headに対して成立するまでmerge・本番公開を行わない。Claudeタスク起動なし。
+
+
+## USER-SEO-GROWTH-CUSTOMER-SERVICE-LINKS-20261227
+
+ユーザーの成長SEO運用・非デザイン変更公開委任に基づき、既に本番公開された接客業から転職記事への文脈内リンクを second-new-grad-it-interview-questions から1本追加する。2本目は別PRで実施する。新事実・画像・CTA・タイトル・日付変更なし。専用ブランチ、PR、差分・最新head CI・Cloudflare preview実表示確認後にhead固定squash merge、本番確認を許可。公開実数のGit保存・master直接push・Claude起動なし。
