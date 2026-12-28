@@ -4,6 +4,8 @@ import { useEffect, useId, useRef } from "react";
 import Link from "next/link";
 import { CAREER_CONSULTATION_URL } from "@/lib/career-consultation";
 import { CAREER_CONSULTATION_OPERATOR } from "@/lib/site-operator";
+import { getCareerQuestPopupCreative } from "@/lib/careerquest-creative";
+import { CareerQuestCreativeTracker } from "./CareerQuestCreativeTracker";
 
 export function ReadingConsultationPopup({ slug, afterHeadingId, copy }: {
   slug: string;
@@ -16,6 +18,8 @@ export function ReadingConsultationPopup({ slug, afterHeadingId, copy }: {
   const storageKey = afterHeadingId
     ? "naru-consultation-modal-v1:expanded-pages"
     : `naru-consultation-modal-v1:${slug}`;
+  const popupCreative = copy ? getCareerQuestPopupCreative(slug) ?? "front" : null;
+  const popupImageHeight = popupCreative === "front" || popupCreative === "pixel" ? 786 : 864;
   const titleLines = copy?.titleLines ?? ["今の経験を活かせる", "次の職場を探したい方へ"];
 
   useEffect(() => {
@@ -90,11 +94,12 @@ export function ReadingConsultationPopup({ slug, afterHeadingId, copy }: {
             data-track-cta_kind="career_consultation"
             data-track-article_slug={slug}
             data-track-placement="modal"
-            data-track-variant="reading_front_modal"
+            data-track-variant={`reading_${popupCreative}_modal`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/cta/careerquest-alt-front.webp" alt="キャリアクエストで次のキャリアを見つける。キャリア相談できる日を見る" width="1536" height="786" loading="lazy" decoding="async" />
+            <img src={`/images/cta/careerquest-alt-${popupCreative}.webp`} alt="キャリアクエストで次のキャリアを見つける。キャリア相談できる日を見る" width="1536" height={popupImageHeight} loading="lazy" decoding="async" />
           </a>
+          {popupCreative && <CareerQuestCreativeTracker key={`${slug}:modal`} slug={slug} creative={popupCreative} placement="modal" />}
           <div className="reading-consultation-modal__content">
             <p id={description}>{copy.description}</p>
             <small>相談・職業紹介：{CAREER_CONSULTATION_OPERATOR}<br /><Link href="/privacy#career-consultation">予約情報の取り扱い</Link></small>

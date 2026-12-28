@@ -44,3 +44,23 @@ export function getCareerQuestCreative(slug: string): CareerQuestCreative | null
   }
   return null;
 }
+
+// Existing four scroll-popup articles are a separate fixed cohort; never mix with inline totals.
+export const careerQuestPopupCreativeBySlug = {
+  "contractor-how-to-quit": "front",
+  "offer-letter-before-acceptance-not-provided": "frame",
+  "business-outsourcing-conversion-risk": "speech",
+  "contractor-contract-end-interview-reason": "pixel",
+} as const satisfies Record<string, CareerQuestCreative>;
+
+export function getCareerQuestPopupCreative(slug: string): CareerQuestCreative | null {
+  return Object.hasOwn(careerQuestPopupCreativeBySlug, slug)
+    ? careerQuestPopupCreativeBySlug[slug as keyof typeof careerQuestPopupCreativeBySlug]
+    : null;
+}
+
+export type CareerQuestPlacement = "inline" | "body_inline" | "modal";
+
+export function getCareerQuestCreativeEvent(creative: CareerQuestCreative, placement: CareerQuestPlacement, action: "view" | "click") {
+  return placement === "modal" ? `careerquest_popup_${action}_${creative}` : `careerquest_${action}_${creative}`;
+}
