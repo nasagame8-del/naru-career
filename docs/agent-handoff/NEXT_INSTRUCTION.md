@@ -168,3 +168,6 @@ User requested implementation using the Xserver readability article as reference
 ユーザーの12/27 21:44「デザインは酔いが、内容かえたい。このクエリって、自分の持ってるスキルが行かせるかどうか知りたいから、例えば居酒屋経験があるとか、喋るのが好き、MBTIがこれこれとかいう人向けに作ってやって」に基づき、IS記事本文・タイトル・メタ情報・FAQを経験・性格・MBTIの自己理解中心に修正する。初版は直前の承認で既にマージ済みのため別PRで対応。承認済み画像4枚のblob不変、共通デザイン・CTA・URL・公開日維持。既知の本人の飲食からIT/Web営業への転職と先回りの経験のみ利用。MBTIは適性判定・採用選別・能力評価と混同しない。最新headのCI・隔離preview・一次出典・差分・画像配置の自己QA後、非デザイン修正のみPR経由の本番公開と検証を許可する。
 ## USER-NARU-POPUP-CREATIVE-20261228
 ユーザーの「表示数と、スクロールしたときのCTAにもこの4案つけて、けいそくたのむ」に基づき、既存承認済4案を既存の追加スクロールポップ4記事に1案ずつ配置し、GA4表示/クリックを本文と別のイベント名で計測する。本文26記事の割付・予約先・ポップ発火条件・旧CAポップ・本文/画像は変更しない。承認済み素材と既存レイアウトを再利用。専用Draft PR、同head CI・限定Cloudflareプレビューと実表示検証後、PR経由のsquash merge・本番Cloudflare確認を許可。master直接push・Claude起動なし。
+
+## USER-GROWTH-INTERNAL-LINK-IS-20261228
+優貴の継続SEO成長運用・非デザイン自己QA公開委任に基づく、接客業ガイドの営業職節から公開済IS適性記事への自然な内部リンク1件。本文の新規主張・タイトル・日付・画像・CTA・その他記事は不変。専用Draft PR・同head CI/Cloudflare preview・head固定squash merge・本番検証を許可。Claude起動なし。

@@ -1099,3 +1099,14 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - 変更ファイル: careerquest-creative.ts、CreativeTracker、ReadingConsultationPopup、2テスト、Cloudflareプレビューワークフロー、handoff。
 - 既知の問題: 記事固定の小規模比較のため、母数不足や記事ごとの違いに注意。GA4受信は集計後確認。
 - 次: 4記事の表示・画像と公開環境を確認し、本文とポップを別々に集計。
+
+---
+## USER-GROWTH-INTERNAL-LINK-IS-20261228
+- reportId: USER-GROWTH-INTERNAL-LINK-IS-20261228
+- completedInstructionId: USER-GROWTH-INTERNAL-LINK-IS-20261228
+- status: DRAFT_REVIEW
+- branch: editorial/growth-customer-service-to-inside-sales-20261228
+- 実施: 接客業ガイド営業節にIS適性記事への1文内部リンクを追加。既存事実・本文構成・画像・CTA・タイトル・日付・その他記事を維持。
+- テスト: 既存リンク先公開確認、CI/実preview/本番検証待ち。
+- 変更ファイル: content/articles/customer-service-career-change.md、NEXT_INSTRUCTION.md、REPORT.md。
+- 既知の問題なし。次：同head QA、本番後7/14/28日を観測。新記事の検索需要拡大を継続。
