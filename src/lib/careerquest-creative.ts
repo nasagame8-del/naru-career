@@ -45,12 +45,13 @@ export function getCareerQuestCreative(slug: string): CareerQuestCreative | null
   return null;
 }
 
-// Existing four scroll-popup articles are a separate fixed cohort; never mix with inline totals.
+// Scroll-popup articles are a separate fixed cohort; retain initial four assignments and append new pages. Never mix with inline totals.
 export const careerQuestPopupCreativeBySlug = {
   "contractor-how-to-quit": "front",
   "offer-letter-before-acceptance-not-provided": "frame",
   "business-outsourcing-conversion-risk": "speech",
   "contractor-contract-end-interview-reason": "pixel",
+  "customer-service-not-suited": "speech",
 } as const satisfies Record<string, CareerQuestCreative>;
 
 export function getCareerQuestPopupCreative(slug: string): CareerQuestCreative | null {

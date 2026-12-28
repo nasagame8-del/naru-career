@@ -171,3 +171,9 @@ User requested implementation using the Xserver readability article as reference
 
 ## USER-GROWTH-INTERNAL-LINK-IS-20261228
 優貴の継続SEO成長運用・非デザイン自己QA公開委任に基づく、接客業ガイドの営業職節から公開済IS適性記事への自然な内部リンク1件。本文の新規主張・タイトル・日付・画像・CTA・その他記事は不変。専用Draft PR・同head CI/Cloudflare preview・head固定squash merge・本番検証を許可。Claude起動なし。
+
+## USER-GROWTH-CONTACT-SUITABILITY-20261228
+成長SEO委任に基づく「接客業 向いてない」別の現職・適性判断意図の記事。既存接客業転職ガイド・IS適性記事とは役割を分ける。実体験は飲食→IT/Web法人営業・先回り・福利厚生確認の反省の範囲、架空記入例明記、一次情報リンク確認。専用Draft PR・既存パターン4画像と限定Cloudflare previewを準備、デザイン確認後にのみ本番。Claudeタスク起動なし。
+
+## USER-REVIEW-CONTACT-SUITABILITY-20261228
+ユーザーの19:24「まずポップが無い。同じ表ばっかで見づらい。おもんない」に基づき、#383を同PR上で修正。想定場面と具体的な読み物・職種例、表は5から1（面接質問）に削減。承認済み既存吹き出しCTAを新記事の中盤以降に追加、既存のポップ表示条件・クリック先・4案固定割付・本文26記事・計測イベントを維持。新記事のポップはspeechの追加1記事として計測。新規CTA素材生成なし。既存記事画像4枚維持、同head CI・実previewを再確認、再度ユーザーのデザインOKを得てから公開。Claudeタスク起動なし。
