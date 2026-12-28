@@ -74,7 +74,7 @@ jobs:
           if [ "${#ARTICLES[@]}" -eq 0 ] && [[ "$HEAD_REF" == ui/* || "$HEAD_REF" == fix/* ]]; then
             if [[ "$HEAD_REF" == ui/careerquest-date-banner-pilot || "$HEAD_REF" == fix/career-advisor-popup-visibility ]]; then
               ARTICLES=("content/articles/career-advisor-want-to-quit.md")
-            elif [[ "$HEAD_REF" == ui/expand-reading-consultation-popup ]]; then
+            elif [[ ("$HEAD_REF" == ui/expand-reading-consultation-popup || "$HEAD_REF" == ui/careerquest-popup-creative-test) ]]; then
               ARTICLES=("content/articles/contractor-how-to-quit.md")
             else
               ARTICLES=("content/articles/employee-contractor-pay-comparison.md")
@@ -105,7 +105,7 @@ jobs:
           if [[ "$HEAD_REF" == ui/article-reading-reference-pilot && "$SLUG" == career-advisor-want-to-quit ]]; then
             echo "reading_slugs=backdoor-economy after-resignation-first-week ses-company-bankruptcy" >> "$GITHUB_OUTPUT"
           fi
-          if [[ "$HEAD_REF" == ui/expand-reading-consultation-popup && "$SLUG" == contractor-how-to-quit ]]; then
+          if [[ ("$HEAD_REF" == ui/expand-reading-consultation-popup || "$HEAD_REF" == ui/careerquest-popup-creative-test) && "$SLUG" == contractor-how-to-quit ]]; then
             echo "reading_slugs=offer-letter-before-acceptance-not-provided business-outsourcing-conversion-risk contractor-contract-end-interview-reason" >> "$GITHUB_OUTPUT"
           fi
           echo "Detected article: $SLUG"
@@ -184,7 +184,7 @@ jobs:
           for (const item of (process.env.READING_SLUGS || '').split(' ').filter(Boolean)) {
             const expandedReadingSlugs = new Set(['offer-letter-before-acceptance-not-provided', 'business-outsourcing-conversion-risk', 'contractor-contract-end-interview-reason']);
             const allowed = slug === 'career-advisor-want-to-quit' && allowedReadingSlugs.has(item)
-              || slug === 'contractor-how-to-quit' && process.env.HEAD_REF === 'ui/expand-reading-consultation-popup' && expandedReadingSlugs.has(item);
+              || slug === 'contractor-how-to-quit' && ['ui/expand-reading-consultation-popup', 'ui/careerquest-popup-creative-test'].includes(process.env.HEAD_REF) && expandedReadingSlugs.has(item);
             if (!allowed) throw new Error('Invalid reading preview slug');
             articlePages['/articles/' + item] = fs.readFileSync('.next/server/app/articles/' + item + '.html', 'utf8');
           }
@@ -410,7 +410,7 @@ jobs:
           done
 
       - name: Verify expanded reading popups
-        if: env.HEAD_REF == 'ui/expand-reading-consultation-popup' && steps.images.outputs.ready == 'true'
+        if: (env.HEAD_REF == 'ui/expand-reading-consultation-popup' || env.HEAD_REF == 'ui/careerquest-popup-creative-test') && steps.images.outputs.ready == 'true'
         shell: bash
         env:
           URL: ${{ steps.deploy.outputs.url }}
@@ -423,8 +423,20 @@ jobs:
             curl -fsS --retry 2 --retry-delay 1 -D /tmp/popup-headers -o /tmp/popup-body "$URL/articles/$slug"
             grep -qi '^x-robots-tag:.*noindex' /tmp/popup-headers
             test "$(grep -o 'data-track-placement="modal"' /tmp/popup-body | wc -l)" = 1
-            grep -Fq 'src="/images/cta/careerquest-alt-front.webp"' /tmp/popup-body
-            grep -Fq 'data-track-variant="reading_front_modal"' /tmp/popup-body
+            creative=front
+            if [[ "$HEAD_REF" == ui/careerquest-popup-creative-test ]]; then
+              case "$slug" in
+                contractor-how-to-quit) creative=front ;;
+                offer-letter-before-acceptance-not-provided) creative=frame ;;
+                business-outsourcing-conversion-risk) creative=speech ;;
+                contractor-contract-end-interview-reason) creative=pixel ;;
+                *) exit 1 ;;
+              esac
+            fi
+            grep -Fq "src=\"/images/cta/careerquest-alt-$creative.webp\"" /tmp/popup-body
+            grep -Fq "data-track-variant=\"reading_${creative}_modal\"" /tmp/popup-body
+            curl -fsS --retry 2 -o /tmp/popup-image.webp "$URL/images/cta/careerquest-alt-$creative.webp"
+            test -s /tmp/popup-image.webp
             grep -Fq "data-track-article_slug=\"$slug\"" /tmp/popup-body
             grep -Fq 'https://timerex.net/s/aikawa20030403_ca5a/b518b54f' /tmp/popup-body
           done

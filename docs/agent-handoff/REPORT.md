@@ -1087,3 +1087,15 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - 変更ファイル：新規記事Markdown、同slug専用card/01/02/03 WebP、両handoff記録のみ。
 - 既知の問題／判断事項：実公開日がプレビュー作成日と異なる場合日付を更新し再確認する。現headの画像・文章のユーザー目視承認待ち。公開前にHuman Fact Checkとゲートを満たす。
 - 次の作業：CIとCloudflareプレビューを確認し、リンク・表示を検証してからユーザーへレビュー依頼。master直接push、merge、本番公開なし。
+
+---
+## USER-NARU-POPUP-CREATIVE-20261228
+- reportId: REPORT-NARU-POPUP-CREATIVE-20261228
+- completedInstructionId: USER-NARU-POPUP-CREATIVE-20261228
+- status: DRAFT_REVIEW
+- branch: ui/careerquest-popup-creative-test
+- 変更: 既存追加ポップ4記事にfront/frame/speech/pixelを固定配置。既存画像と表示条件を保持。本文実験は同名イベント継続、ポップの独立イベントcareerquest_popup_view_* / careerquest_popup_click_*を追加。
+- テスト: コホート、イベント名、表示条件、重複防止、プレビュー除外のテストを追加。CI・限定プレビュー・本番検証待ち。
+- 変更ファイル: careerquest-creative.ts、CreativeTracker、ReadingConsultationPopup、2テスト、Cloudflareプレビューワークフロー、handoff。
+- 既知の問題: 記事固定の小規模比較のため、母数不足や記事ごとの違いに注意。GA4受信は集計後確認。
+- 次: 4記事の表示・画像と公開環境を確認し、本文とポップを別々に集計。
