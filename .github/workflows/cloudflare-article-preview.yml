@@ -141,6 +141,10 @@ jobs:
       - run: npm ci
         if: steps.images.outputs.ready == 'true'
 
+      - name: Validate popup measurement and repository tests
+        if: env.HEAD_REF == 'ui/careerquest-popup-creative-test' && steps.images.outputs.ready == 'true'
+        run: npm test
+
       - name: Build Cloudflare output
         if: steps.images.outputs.ready == 'true'
         run: npm run build:cloudflare
