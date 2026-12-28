@@ -1122,3 +1122,14 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - 変更ファイル: content/articles/customer-service-not-suited.md、4 WebP、画像プラン、handoff。
 - 既知の問題: 新規デザイン未承認につき本番未反映。
 - 次: CI・プレビュー確認とデザイン承認、公開後Google登録・7/14/28日観測。
+
+---
+## USER-REVIEW-CONTACT-SUITABILITY-20261228
+- reportId: USER-REVIEW-CONTACT-SUITABILITY-20261228
+- completedInstructionId: USER-REVIEW-CONTACT-SUITABILITY-20261228
+- status: DRAFT_REVIEW
+- branch: editorial/growth-customer-service-not-suited-20261228
+- 実施: 読者の場面から入る構成・具体的な職種転換例・短いモバイル向けメモ形式。表5→1、画像4枚不変。吹き出しポップを新記事の中盤以降へ。元の4案および本文26記事の割付・GA4イベント名維持。新規素材なし。
+- テスト: 新記事の実在H2との一致、固定コホート維持をテスト追加。同head CI/previewと通常スクロール発火確認待ち。
+- 変更: 記事、career-consultation.ts、careerquest-creative.ts/.test.ts、handoff。
+- 次: 再プレビューと承認待ち。公開後に比較集計の追加1記事を記録。

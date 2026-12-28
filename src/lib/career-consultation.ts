@@ -94,6 +94,11 @@ const additionalReadingPopups: Readonly<Record<string, {
     titleLines: ["正社員で働き続けられる","次の職場を探したい方へ"],
     description: "次の求人で譲れない働き方や条件をキャリア相談で整理できます。今の契約変更についての法律相談ではありません。",
   },
+  "customer-service-not-suited": {
+    afterHeading: "得意だったことを活かせる仕事、例えばこんな選択肢があります",
+    titleLines: ["接客で身につけた経験を","次の仕事でも活かしたい方へ"],
+    description: "今の仕事で好きだったことと、次の職場で変えたい条件をキャリア相談で話せます。",
+  },
   "contractor-contract-end-interview-reason": {
     afterHeading: "書類から面接まで、同じ案件をどう説明する？",
     titleLines: ["業務委託の経験を活かして","正社員に転職したい方へ"],
