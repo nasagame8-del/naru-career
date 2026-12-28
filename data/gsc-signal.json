@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-27T01:51:09.177Z",
+  "generatedAt": "2026-12-28T02:20:54.280Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-12-10",
-    "endDate": "2026-12-23"
+    "startDate": "2026-12-11",
+    "endDate": "2026-12-24"
   },
   "previousRange": {
-    "startDate": "2026-11-26",
-    "endDate": "2026-12-09"
+    "startDate": "2026-11-27",
+    "endDate": "2026-12-10"
   },
   "visibleQueryCounts": {
-    "current": 223,
-    "previous": 202,
-    "new": 121
+    "current": 219,
+    "previous": 212,
+    "new": 114
   },
   "positionBuckets": {
     "current": {
-      "top3": 15,
-      "top10": 71,
-      "top20": 116
+      "top3": 18,
+      "top10": 77,
+      "top20": 118
     },
     "previous": {
       "top3": 15,
-      "top10": 77,
-      "top20": 122
+      "top10": 72,
+      "top20": 119
     }
   },
   "querySignals": [
@@ -45,12 +45,7 @@
       "signal": "quick_win"
     },
     {
-      "query": "労働条件通知書 内定承諾前 貰えない",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
-      "query": "業務委託 辞める 言い方",
+      "query": "業務委託 辞める時",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -61,21 +56,11 @@
     },
     {
       "query": "nec 第二新卒",
-      "positionBand": "11-20",
-      "signal": "quick_win"
-    },
-    {
-      "query": "業務委託 辞める時",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
       "query": "業務委託 退職 何 日前",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
-      "query": "業務委託 社員扱い",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -90,6 +75,21 @@
       "signal": "quick_win"
     },
     {
+      "query": "エンド企業とは",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
+      "query": "カムバック制度",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
+      "query": "明確な理由とは",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
       "query": "業務委託 倒産 未払い",
       "positionBand": "4-10",
       "signal": "rising"
@@ -101,7 +101,12 @@
     },
     {
       "query": "nec 第二新卒",
-      "positionBand": "11-20",
+      "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
+      "query": "アルムナイ 事例",
+      "positionBand": "21-40",
       "signal": "rising"
     },
     {
@@ -110,43 +115,38 @@
       "signal": "rising"
     },
     {
+      "query": "アルムナイ採用 事例",
+      "positionBand": "21-40",
+      "signal": "rising"
+    },
+    {
+      "query": "キャリアアドバイザー 辞めたい",
+      "positionBand": "21-40",
+      "signal": "rising"
+    },
+    {
+      "query": "コールセンター から 転職",
+      "positionBand": "41+",
+      "signal": "rising"
+    },
+    {
+      "query": "コールセンターから 転職",
+      "positionBand": "41+",
+      "signal": "rising"
+    },
+    {
       "query": "バックドア エコノミー",
       "positionBand": "4-10",
       "signal": "rising"
     },
     {
-      "query": "ポートフォリオ と は it",
-      "positionBand": "11-20",
-      "signal": "rising"
-    },
-    {
-      "query": "今の職場が好き だけど 転職",
-      "positionBand": "4-10",
-      "signal": "rising"
-    },
-    {
-      "query": "個人事業主 業務委託 辞めたい",
-      "positionBand": "21-40",
-      "signal": "rising"
-    },
-    {
-      "query": "偽装フリーランス",
+      "query": "人材 営業 から 転職",
       "positionBand": "41+",
       "signal": "rising"
     },
     {
-      "query": "偽装フリーランスとは",
-      "positionBand": "11-20",
-      "signal": "rising"
-    },
-    {
-      "query": "内定 労働条件通知書 ない",
-      "positionBand": "11-20",
-      "signal": "rising"
-    },
-    {
-      "query": "業務 委託 から 正社員",
-      "positionBand": "21-40",
+      "query": "人材 派遣 営業 から 転職",
+      "positionBand": "41+",
       "signal": "rising"
     },
     {
@@ -157,12 +157,12 @@
   ],
   "pageSignals": [
     {
-      "page": "/articles/agent-referral-vs-self-apply",
+      "page": "/about",
       "positionBand": "4-10",
       "signal": "rising"
     },
     {
-      "page": "/about",
+      "page": "/articles/agent-referral-vs-self-apply",
       "positionBand": "4-10",
       "signal": "rising"
     },
@@ -188,7 +188,7 @@
     },
     {
       "page": "/articles/second-new-grad-it-offer-acceptance-checks",
-      "positionBand": "21-40",
+      "positionBand": "11-20",
       "signal": "new"
     },
     {
@@ -222,14 +222,14 @@
       "signal": "rising"
     },
     {
-      "page": "/articles/call-center-career-change",
-      "positionBand": "41+",
-      "signal": "new"
+      "page": "/articles/business-outsourcing-conversion-risk",
+      "positionBand": "4-10",
+      "signal": "rising"
     },
     {
-      "page": "/articles/call-center-resume",
-      "positionBand": "21-40",
-      "signal": "new"
+      "page": "/articles/business-outsourcing-conversion-risk",
+      "positionBand": "4-10",
+      "signal": "rising"
     }
   ]
 }
