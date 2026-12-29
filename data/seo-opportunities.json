@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T02:20:57.084Z",
+  "generatedAt": "2026-12-29T04:23:46.067Z",
   "window": "過去28日",
   "privacy": "metrics_omitted",
   "aggregation": "canonical_slug_query; additive_clicks_impressions; impression_weighted_position",
@@ -64,16 +64,16 @@
     },
     {
       "rank": 5,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託 退職",
+      "slug": "offer-letter-before-acceptance-not-provided",
+      "query": "労働条件通知書 内定承諾前",
       "reason": "position_11_30",
       "evidence": "rank_only",
       "opportunity": "positive_scenario"
     },
     {
       "rank": 6,
-      "slug": "offer-letter-before-acceptance-not-provided",
-      "query": "労働条件通知書 内定承諾前",
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託 退職",
       "reason": "position_11_30",
       "evidence": "rank_only",
       "opportunity": "positive_scenario"
@@ -120,14 +120,6 @@
     },
     {
       "rank": 12,
-      "slug": "contractor-attendance-control-worker-status",
-      "query": "業務委託 時間外",
-      "reason": "position_11_30",
-      "evidence": "insufficient_target_evidence",
-      "opportunity": "review_only"
-    },
-    {
-      "rank": 13,
       "slug": "alumni-hiring",
       "query": "ジョブリターン制度",
       "reason": "position_11_30",
@@ -135,9 +127,17 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 14,
+      "rank": 13,
       "slug": "hr-industry-career-change",
       "query": "人材業界から転職",
+      "reason": "position_11_30",
+      "evidence": "insufficient_target_evidence",
+      "opportunity": "review_only"
+    },
+    {
+      "rank": 14,
+      "slug": "contractor-attendance-control-worker-status",
+      "query": "業務委託 時間外",
       "reason": "position_11_30",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
@@ -216,14 +216,6 @@
     },
     {
       "rank": 24,
-      "slug": "job-change-timing-3months",
-      "query": "第二新卒 転職 スケジュール",
-      "reason": "position_11_30",
-      "evidence": "insufficient_target_evidence",
-      "opportunity": "review_only"
-    },
-    {
-      "rank": 25,
       "slug": "career-advisor-want-to-quit",
       "query": "キャリアアドバイザー 辞めたい",
       "reason": "position_11_30",
@@ -231,7 +223,7 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 26,
+      "rank": 25,
       "slug": "contractor-how-to-quit",
       "query": "個人事業主 業務委託 辞めたい",
       "reason": "position_11_30",
@@ -239,7 +231,7 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 27,
+      "rank": 26,
       "slug": "second-new-grad-job-change-traps",
       "query": "第二新卒 転職理由 ランキング",
       "reason": "position_11_30",
@@ -247,7 +239,7 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 28,
+      "rank": 27,
       "slug": "alumni-hiring",
       "query": "アルムナイ 事例",
       "reason": "position_11_30",
@@ -255,9 +247,17 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 29,
+      "rank": 28,
       "slug": "outsourcing-contract-termination-worker-status",
       "query": "業務委託 クビ",
+      "reason": "position_11_30",
+      "evidence": "insufficient_target_evidence",
+      "opportunity": "review_only"
+    },
+    {
+      "rank": 29,
+      "slug": "job-change-timing-3months",
+      "query": "第二新卒 転職 スケジュール",
       "reason": "position_11_30",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
@@ -277,6 +277,14 @@
       "reason": "position_11_30",
       "evidence": "rank_only",
       "opportunity": "no_incremental_scenario"
+    },
+    {
+      "rank": 32,
+      "slug": "offer-letter-before-acceptance-not-provided",
+      "query": "労働条件通知書 欲しい メール例文",
+      "reason": "position_11_30",
+      "evidence": "rank_only",
+      "opportunity": "no_incremental_scenario"
     }
   ],
   "lowCtr": [
@@ -290,8 +298,8 @@
     },
     {
       "rank": 2,
-      "slug": "backdoor-economy",
-      "query": "バックドアエコノミー",
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託 辞める 言い方",
       "reason": "low_ctr_top10",
       "evidence": "rank_only",
       "opportunity": "positive_scenario"
@@ -306,22 +314,14 @@
     },
     {
       "rank": 4,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託 辞める 言い方",
+      "slug": "backdoor-economy",
+      "query": "バックドアエコノミー",
       "reason": "low_ctr_top10",
       "evidence": "rank_only",
       "opportunity": "positive_scenario"
     },
     {
       "rank": 5,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託 辞めさせてくれない",
-      "reason": "low_ctr_top10",
-      "evidence": "rank_device",
-      "opportunity": "positive_scenario"
-    },
-    {
-      "rank": 6,
       "slug": "call-center-resume",
       "query": "コールセンター 職務経歴書",
       "reason": "low_ctr_top10",
@@ -329,9 +329,17 @@
       "opportunity": "positive_scenario"
     },
     {
+      "rank": 6,
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託 辞めさせてくれない",
+      "reason": "low_ctr_top10",
+      "evidence": "rank_device",
+      "opportunity": "positive_scenario"
+    },
+    {
       "rank": 7,
       "slug": "contractor-how-to-quit",
-      "query": "業務委託 辞め方",
+      "query": "業務委託 退職 何 日前",
       "reason": "low_ctr_top10",
       "evidence": "rank_device",
       "opportunity": "positive_scenario"
@@ -339,7 +347,7 @@
     {
       "rank": 8,
       "slug": "contractor-how-to-quit",
-      "query": "業務委託 退職 何 日前",
+      "query": "業務委託 辞め方",
       "reason": "low_ctr_top10",
       "evidence": "rank_device",
       "opportunity": "positive_scenario"
@@ -379,7 +387,7 @@
     {
       "rank": 13,
       "slug": "contractor-how-to-quit",
-      "query": "業務委託 辞める 何日前",
+      "query": "業務委託 辞める メール",
       "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
@@ -387,7 +395,7 @@
     {
       "rank": 14,
       "slug": "contractor-how-to-quit",
-      "query": "業務委託 退職届",
+      "query": "業務委託 辞める 何日前",
       "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
@@ -395,7 +403,7 @@
     {
       "rank": 15,
       "slug": "contractor-how-to-quit",
-      "query": "業務委託 辞める メール",
+      "query": "業務委託 退職届",
       "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
@@ -411,21 +419,13 @@
     {
       "rank": 17,
       "slug": "outsourcing-contract-termination-worker-status",
-      "query": "業務委託 急に切られる",
-      "reason": "low_ctr_top10",
-      "evidence": "insufficient_target_evidence",
-      "opportunity": "review_only"
-    },
-    {
-      "rank": 18,
-      "slug": "outsourcing-contract-termination-worker-status",
       "query": "業務委託 切られる",
       "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
     },
     {
-      "rank": 19,
+      "rank": 18,
       "slug": "agent-comparison-2026",
       "query": "dodax doda違い",
       "reason": "low_ctr_top10",
@@ -433,17 +433,25 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 20,
+      "rank": 19,
       "slug": "outsourcing-contract-termination-worker-status",
-      "query": "業務委託 急に辞める",
+      "query": "業務委託 急に切られる",
+      "reason": "low_ctr_top10",
+      "evidence": "insufficient_target_evidence",
+      "opportunity": "review_only"
+    },
+    {
+      "rank": 20,
+      "slug": "second-new-grad-web-agency-vs-inhouse",
+      "query": "nec 第二新卒",
       "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
     },
     {
       "rank": 21,
-      "slug": "second-new-grad-web-agency-vs-inhouse",
-      "query": "nec 第二新卒",
+      "slug": "outsourcing-contract-termination-worker-status",
+      "query": "業務委託 急に辞める",
       "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
@@ -466,14 +474,6 @@
     },
     {
       "rank": 24,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託契約 辞める時",
-      "reason": "low_ctr_top10",
-      "evidence": "insufficient_target_evidence",
-      "opportunity": "review_only"
-    },
-    {
-      "rank": 25,
       "slug": "outsourcing-contract-termination-worker-status",
       "query": "発注終了日",
       "reason": "low_ctr_top10",
@@ -481,17 +481,25 @@
       "opportunity": "review_only"
     },
     {
+      "rank": 25,
+      "slug": "like-work-but-want-to-leave-company",
+      "query": "今の職場が好き だけど 転職",
+      "reason": "low_ctr_top10",
+      "evidence": "insufficient_target_evidence",
+      "opportunity": "review_only"
+    },
+    {
       "rank": 26,
-      "slug": "ses-explained",
-      "query": "エンド企業とは",
+      "slug": "alumni-hiring",
+      "query": "カムバック制度",
       "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
     },
     {
       "rank": 27,
-      "slug": "alumni-hiring",
-      "query": "カムバック制度",
+      "slug": "ses-explained",
+      "query": "エンド企業とは",
       "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
@@ -506,8 +514,8 @@
     },
     {
       "rank": 29,
-      "slug": "like-work-but-want-to-leave-company",
-      "query": "今の職場が好き だけど 転職",
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託契約 辞める時",
       "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
@@ -522,6 +530,14 @@
     },
     {
       "rank": 31,
+      "slug": "employee-to-contractor-unemployment-benefit",
+      "query": "再就職手当 業務委託",
+      "reason": "low_ctr_top10",
+      "evidence": "insufficient_target_evidence",
+      "opportunity": "review_only"
+    },
+    {
+      "rank": 32,
       "slug": "hr-industry-career-change",
       "query": "人材 紹介 営業 職",
       "reason": "low_ctr_top10",
@@ -529,17 +545,9 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 32,
+      "rank": 33,
       "slug": "agent-comparison-2026",
       "query": "dodax doda 違い",
-      "reason": "low_ctr_top10",
-      "evidence": "insufficient_target_evidence",
-      "opportunity": "review_only"
-    },
-    {
-      "rank": 33,
-      "slug": "employee-to-contractor-unemployment-benefit",
-      "query": "再就職手当 業務委託",
       "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
@@ -593,9 +601,9 @@
   ],
   "prioritySlugs": [
     "business-outsourcing-conversion-risk",
-    "backdoor-economy",
     "contractor-how-to-quit",
     "second-new-grad-april-entry-schedule",
+    "backdoor-economy",
     "offer-letter-before-acceptance-not-provided",
     "contractor-paid-leave-overtime",
     "second-new-grad-sns-background-check",
@@ -605,14 +613,14 @@
     "vaguely-want-to-quit",
     "outsourcing-contract-termination-worker-status",
     "agent-comparison-2026",
-    "contractor-attendance-control-worker-status",
     "alumni-hiring",
     "hr-industry-career-change",
     "second-new-grad-web-agency-vs-inhouse",
+    "contractor-attendance-control-worker-status",
     "employee-to-contractor-unemployment-benefit",
+    "like-work-but-want-to-leave-company",
     "employee-to-contractor-social-insurance",
     "ses-explained",
-    "like-work-but-want-to-leave-company",
     "job-change-timing-3months",
     "career-advisor-want-to-quit",
     "second-new-grad-job-change-traps",
@@ -629,8 +637,8 @@
     },
     {
       "rank": 2,
-      "slug": "backdoor-economy",
-      "query": "バックドアエコノミー",
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託 辞める 言い方",
       "reason": "low_ctr_top10",
       "evidence": "rank_only",
       "opportunity": "positive_scenario"
@@ -653,18 +661,18 @@
     },
     {
       "rank": 5,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託 辞める 言い方",
-      "reason": "low_ctr_top10",
-      "evidence": "rank_only",
-      "opportunity": "positive_scenario"
-    },
-    {
-      "rank": 6,
       "slug": "second-new-grad-april-entry-schedule",
       "query": "第二新卒 4月入社",
       "reason": "position_11_30",
       "evidence": "rank_device",
+      "opportunity": "positive_scenario"
+    },
+    {
+      "rank": 6,
+      "slug": "backdoor-economy",
+      "query": "バックドアエコノミー",
+      "reason": "low_ctr_top10",
+      "evidence": "rank_only",
       "opportunity": "positive_scenario"
     },
     {
@@ -685,22 +693,6 @@
     },
     {
       "rank": 9,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託 退職",
-      "reason": "position_11_30",
-      "evidence": "rank_only",
-      "opportunity": "positive_scenario"
-    },
-    {
-      "rank": 10,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託 辞めさせてくれない",
-      "reason": "low_ctr_top10",
-      "evidence": "rank_device",
-      "opportunity": "positive_scenario"
-    },
-    {
-      "rank": 11,
       "slug": "offer-letter-before-acceptance-not-provided",
       "query": "労働条件通知書 内定承諾前",
       "reason": "position_11_30",
@@ -708,7 +700,15 @@
       "opportunity": "positive_scenario"
     },
     {
-      "rank": 12,
+      "rank": 10,
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託 退職",
+      "reason": "position_11_30",
+      "evidence": "rank_only",
+      "opportunity": "positive_scenario"
+    },
+    {
+      "rank": 11,
       "slug": "second-new-grad-sns-background-check",
       "query": "sns調査 (裏アカ調査) 採用",
       "reason": "position_11_30",
@@ -716,11 +716,19 @@
       "opportunity": "positive_scenario"
     },
     {
-      "rank": 13,
+      "rank": 12,
       "slug": "call-center-resume",
       "query": "コールセンター 職務経歴書",
       "reason": "low_ctr_top10",
       "evidence": "rank_only",
+      "opportunity": "positive_scenario"
+    },
+    {
+      "rank": 13,
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託 辞めさせてくれない",
+      "reason": "low_ctr_top10",
+      "evidence": "rank_device",
       "opportunity": "positive_scenario"
     },
     {
@@ -734,7 +742,7 @@
     {
       "rank": 15,
       "slug": "contractor-how-to-quit",
-      "query": "業務委託 辞め方",
+      "query": "業務委託 退職 何 日前",
       "reason": "low_ctr_top10",
       "evidence": "rank_device",
       "opportunity": "positive_scenario"
@@ -742,7 +750,7 @@
     {
       "rank": 16,
       "slug": "contractor-how-to-quit",
-      "query": "業務委託 退職 何 日前",
+      "query": "業務委託 辞め方",
       "reason": "low_ctr_top10",
       "evidence": "rank_device",
       "opportunity": "positive_scenario"
@@ -790,8 +798,8 @@
     {
       "rank": 22,
       "slug": "contractor-how-to-quit",
-      "query": "業務委託辞める時",
-      "reason": "position_11_30",
+      "query": "業務委託 辞める メール",
+      "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
     },
@@ -806,15 +814,15 @@
     {
       "rank": 24,
       "slug": "contractor-how-to-quit",
-      "query": "業務委託 退職届",
-      "reason": "low_ctr_top10",
+      "query": "業務委託辞める時",
+      "reason": "position_11_30",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
     },
     {
       "rank": 25,
       "slug": "contractor-how-to-quit",
-      "query": "業務委託 辞める メール",
+      "query": "業務委託 退職届",
       "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
@@ -830,29 +838,13 @@
     {
       "rank": 27,
       "slug": "outsourcing-contract-termination-worker-status",
-      "query": "業務委託 急に切られる",
-      "reason": "low_ctr_top10",
-      "evidence": "insufficient_target_evidence",
-      "opportunity": "review_only"
-    },
-    {
-      "rank": 28,
-      "slug": "outsourcing-contract-termination-worker-status",
       "query": "業務委託 切られる",
       "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
     },
     {
-      "rank": 29,
-      "slug": "outsourcing-contract-termination-worker-status",
-      "query": "業務委託 突然解除",
-      "reason": "position_11_30",
-      "evidence": "insufficient_target_evidence",
-      "opportunity": "review_only"
-    },
-    {
-      "rank": 30,
+      "rank": 28,
       "slug": "agent-comparison-2026",
       "query": "dodax doda違い",
       "reason": "low_ctr_top10",
@@ -860,23 +852,23 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 31,
+      "rank": 29,
       "slug": "outsourcing-contract-termination-worker-status",
-      "query": "業務委託 急に辞める",
+      "query": "業務委託 急に切られる",
       "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
     },
     {
-      "rank": 32,
-      "slug": "contractor-attendance-control-worker-status",
-      "query": "業務委託 時間外",
+      "rank": 30,
+      "slug": "outsourcing-contract-termination-worker-status",
+      "query": "業務委託 突然解除",
       "reason": "position_11_30",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
     },
     {
-      "rank": 33,
+      "rank": 31,
       "slug": "alumni-hiring",
       "query": "ジョブリターン制度",
       "reason": "position_11_30",
@@ -884,7 +876,7 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 34,
+      "rank": 32,
       "slug": "hr-industry-career-change",
       "query": "人材業界から転職",
       "reason": "position_11_30",
@@ -892,10 +884,26 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 35,
+      "rank": 33,
       "slug": "second-new-grad-web-agency-vs-inhouse",
       "query": "nec 第二新卒",
       "reason": "low_ctr_top10",
+      "evidence": "insufficient_target_evidence",
+      "opportunity": "review_only"
+    },
+    {
+      "rank": 34,
+      "slug": "outsourcing-contract-termination-worker-status",
+      "query": "業務委託 急に辞める",
+      "reason": "low_ctr_top10",
+      "evidence": "insufficient_target_evidence",
+      "opportunity": "review_only"
+    },
+    {
+      "rank": 35,
+      "slug": "contractor-attendance-control-worker-status",
+      "query": "業務委託 時間外",
+      "reason": "position_11_30",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
     },
@@ -917,14 +925,6 @@
     },
     {
       "rank": 38,
-      "slug": "contractor-how-to-quit",
-      "query": "業務委託契約 辞める時",
-      "reason": "low_ctr_top10",
-      "evidence": "insufficient_target_evidence",
-      "opportunity": "review_only"
-    },
-    {
-      "rank": 39,
       "slug": "outsourcing-contract-termination-worker-status",
       "query": "発注終了日",
       "reason": "low_ctr_top10",
@@ -932,7 +932,23 @@
       "opportunity": "review_only"
     },
     {
+      "rank": 39,
+      "slug": "like-work-but-want-to-leave-company",
+      "query": "今の職場が好き だけど 転職",
+      "reason": "low_ctr_top10",
+      "evidence": "insufficient_target_evidence",
+      "opportunity": "review_only"
+    },
+    {
       "rank": 40,
+      "slug": "alumni-hiring",
+      "query": "カムバック制度",
+      "reason": "low_ctr_top10",
+      "evidence": "insufficient_target_evidence",
+      "opportunity": "review_only"
+    },
+    {
+      "rank": 41,
       "slug": "call-center-resume",
       "query": "職務経歴書 コールセンター",
       "reason": "position_11_30",
@@ -940,7 +956,7 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 41,
+      "rank": 42,
       "slug": "employee-to-contractor-unemployment-benefit",
       "query": "業務委託失業保険",
       "reason": "position_11_30",
@@ -948,7 +964,7 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 42,
+      "rank": 43,
       "slug": "alumni-hiring",
       "query": "アルムナイ採用 事例",
       "reason": "position_11_30",
@@ -956,7 +972,7 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 43,
+      "rank": 44,
       "slug": "employee-to-contractor-social-insurance",
       "query": "業務委託 社会保険",
       "reason": "position_11_30",
@@ -964,17 +980,9 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 44,
+      "rank": 45,
       "slug": "ses-explained",
       "query": "エンド企業とは",
-      "reason": "low_ctr_top10",
-      "evidence": "insufficient_target_evidence",
-      "opportunity": "review_only"
-    },
-    {
-      "rank": 45,
-      "slug": "alumni-hiring",
-      "query": "カムバック制度",
       "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
@@ -997,14 +1005,30 @@
     },
     {
       "rank": 48,
-      "slug": "like-work-but-want-to-leave-company",
-      "query": "今の職場が好き だけど 転職",
+      "slug": "contractor-how-to-quit",
+      "query": "業務委託契約 辞める時",
       "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
     },
     {
       "rank": 49,
+      "slug": "employee-to-contractor-unemployment-benefit",
+      "query": "退職後 業務委託 失業保険",
+      "reason": "low_ctr_top10",
+      "evidence": "insufficient_target_evidence",
+      "opportunity": "review_only"
+    },
+    {
+      "rank": 50,
+      "slug": "employee-to-contractor-unemployment-benefit",
+      "query": "再就職手当 業務委託",
+      "reason": "low_ctr_top10",
+      "evidence": "insufficient_target_evidence",
+      "opportunity": "review_only"
+    },
+    {
+      "rank": 51,
       "slug": "ses-company-bankruptcy",
       "query": "エンジニア の ミカタ 倒産",
       "reason": "position_11_30",
@@ -1012,7 +1036,7 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 50,
+      "rank": 52,
       "slug": "ses-company-bankruptcy",
       "query": "ses企業 倒産",
       "reason": "position_11_30",
@@ -1020,7 +1044,7 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 51,
+      "rank": 53,
       "slug": "employee-to-contractor-unemployment-benefit",
       "query": "業務委託 失業保険",
       "reason": "position_11_30",
@@ -1028,7 +1052,7 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 52,
+      "rank": 54,
       "slug": "job-change-timing-3months",
       "query": "第二新卒 3ヶ月",
       "reason": "position_11_30",
@@ -1036,15 +1060,7 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 53,
-      "slug": "job-change-timing-3months",
-      "query": "第二新卒 転職 スケジュール",
-      "reason": "position_11_30",
-      "evidence": "insufficient_target_evidence",
-      "opportunity": "review_only"
-    },
-    {
-      "rank": 54,
+      "rank": 55,
       "slug": "career-advisor-want-to-quit",
       "query": "キャリアアドバイザー 辞めたい",
       "reason": "position_11_30",
@@ -1052,7 +1068,7 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 55,
+      "rank": 56,
       "slug": "contractor-how-to-quit",
       "query": "個人事業主 業務委託 辞めたい",
       "reason": "position_11_30",
@@ -1060,7 +1076,7 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 56,
+      "rank": 57,
       "slug": "second-new-grad-job-change-traps",
       "query": "第二新卒 転職理由 ランキング",
       "reason": "position_11_30",
@@ -1068,18 +1084,10 @@
       "opportunity": "review_only"
     },
     {
-      "rank": 57,
+      "rank": 58,
       "slug": "alumni-hiring",
       "query": "アルムナイ 事例",
       "reason": "position_11_30",
-      "evidence": "insufficient_target_evidence",
-      "opportunity": "review_only"
-    },
-    {
-      "rank": 58,
-      "slug": "employee-to-contractor-unemployment-benefit",
-      "query": "退職後 業務委託 失業保険",
-      "reason": "low_ctr_top10",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
     },
@@ -1101,16 +1109,16 @@
     },
     {
       "rank": 61,
-      "slug": "employee-to-contractor-unemployment-benefit",
-      "query": "再就職手当 業務委託",
-      "reason": "low_ctr_top10",
+      "slug": "outsourcing-contract-termination-worker-status",
+      "query": "業務委託 クビ",
+      "reason": "position_11_30",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
     },
     {
       "rank": 62,
-      "slug": "outsourcing-contract-termination-worker-status",
-      "query": "業務委託 クビ",
+      "slug": "job-change-timing-3months",
+      "query": "第二新卒 転職 スケジュール",
       "reason": "position_11_30",
       "evidence": "insufficient_target_evidence",
       "opportunity": "review_only"
@@ -1130,6 +1138,14 @@
       "reason": "position_11_30",
       "evidence": "rank_only",
       "opportunity": "no_incremental_scenario"
+    },
+    {
+      "rank": 65,
+      "slug": "offer-letter-before-acceptance-not-provided",
+      "query": "労働条件通知書 欲しい メール例文",
+      "reason": "position_11_30",
+      "evidence": "rank_only",
+      "opportunity": "no_incremental_scenario"
     }
   ],
   "coverageSignals": [
@@ -1144,20 +1160,20 @@
     },
     {
       "rank": 2,
-      "query": "人材 営業 から 転職",
-      "reason": "weak_visible_article_rank",
-      "next": "expansion_or_distinct_intent_review",
-      "slugs": [
-        "hr-industry-career-change"
-      ]
-    },
-    {
-      "rank": 3,
       "query": "コールセンターから 転職",
       "reason": "weak_visible_article_rank",
       "next": "expansion_or_distinct_intent_review",
       "slugs": [
         "call-center-career-change"
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "人材 営業 から 転職",
+      "reason": "weak_visible_article_rank",
+      "next": "expansion_or_distinct_intent_review",
+      "slugs": [
+        "hr-industry-career-change"
       ]
     },
     {
@@ -1289,15 +1305,6 @@
     },
     {
       "rank": 18,
-      "query": "アルムナイ 例",
-      "reason": "weak_visible_article_rank",
-      "next": "expansion_or_distinct_intent_review",
-      "slugs": [
-        "alumni-hiring"
-      ]
-    },
-    {
-      "rank": 19,
       "query": "フリーランス 契約解除",
       "reason": "weak_visible_article_rank",
       "next": "expansion_or_distinct_intent_review",
@@ -1306,7 +1313,7 @@
       ]
     },
     {
-      "rank": 20,
+      "rank": 19,
       "query": "試用期間後 給料 下がる",
       "reason": "weak_visible_article_rank",
       "next": "expansion_or_distinct_intent_review",
