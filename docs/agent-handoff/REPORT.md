@@ -1133,3 +1133,13 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - テスト: 新記事の実在H2との一致、固定コホート維持をテスト追加。同head CI/previewと通常スクロール発火確認待ち。
 - 変更: 記事、career-consultation.ts、careerquest-creative.ts/.test.ts、handoff。
 - 次: 再プレビューと承認待ち。公開後に比較集計の追加1記事を記録。
+
+
+---
+## USER-GROWTH-CONTACT-SUITABILITY-LINK-20261229
+- reportId / completedInstructionId: USER-GROWTH-CONTACT-SUITABILITY-LINK-20261229
+- status: DRAFT_REVIEW
+- branch: editorial/growth-contact-suitability-link-20261229
+- 変更: content/articles/like-work-but-want-to-leave-company.md の本文に公開済み接客適性記事への自然な案内を1文追加。両handoff記録のみ併せて更新。
+- 新事実なし。既存本文・画像・CTA・検索メタ・日付維持。内部リンク先の公開、最新headのCIと実preview、本番の確認を実施する。
+- 次: 現headのQA後にPR経由マージ、Cloudflare本番確認。リンク先記事の公開後7/14/28日観測を継続。
