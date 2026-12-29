@@ -177,3 +177,7 @@ User requested implementation using the Xserver readability article as reference
 
 ## USER-REVIEW-CONTACT-SUITABILITY-20261228
 ユーザーの19:24「まずポップが無い。同じ表ばっかで見づらい。おもんない」に基づき、#383を同PR上で修正。想定場面と具体的な読み物・職種例、表は5から1（面接質問）に削減。承認済み既存吹き出しCTAを新記事の中盤以降に追加、既存のポップ表示条件・クリック先・4案固定割付・本文26記事・計測イベントを維持。新記事のポップはspeechの追加1記事として計測。新規CTA素材生成なし。既存記事画像4枚維持、同head CI・実previewを再確認、再度ユーザーのデザインOKを得てから公開。Claudeタスク起動なし。
+
+
+## USER-GROWTH-CONTACT-SUITABILITY-LINK-20261229
+ユーザーの成長SEO運用と非デザイン自己QA公開委任に基づき、既存の仕事は好きだけど会社を辞めたい記事から公開済み接客適性記事への文脈内リンクを1本追加する。新規事実・タイトル・日付・画像・CTAの変更なし。専用Draft PR、同head CI・Cloudflare実プレビュー、head固定squash merge、本番確認を許可。master直接push・Claude起動なし。
