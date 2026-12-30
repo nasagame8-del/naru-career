@@ -1154,3 +1154,13 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - 変更ファイル: content/articles/second-new-grad-job-change-traps.md とhandoff記録。タイトル、本文、FAQ、更新日を調整。公開日・URL・既存画像・CTAと実験割付は維持。
 - テスト: 同headのCI・Cloudflareプレビュー、本番の本文/リンク/画像/CTA確認待ち。新しい外部事実・求人条件は追加なし。
 - 次: 確定日を記録し公開後7/14/28日で表示・順位・クリックを観測。対照不適の場合因果を断定しない。
+
+---
+## USER-GROWTH-SECOND-NEW-GRAD-FAILURE-IMAGES-20261230
+- reportId / completedInstructionId: USER-GROWTH-SECOND-NEW-GRAD-FAILURE-IMAGES-20261230
+- status: DRAFT_REVIEW
+- branch: editorial/growth-second-new-grad-failure-20261230
+- 実施: 旧heroそのまま、cardは旧絵を余白付きWebP化。本文3枚は NARU 採用済みの和紙色・明朝・橙差し色を参照。繰り返し表を用いない。4枚の寸法・日本語・見切れ目視確認。
+- テスト: 旧headのpreviewは4WebP不足で失敗。4枚追加後に最新headのCI・実プレビューを再実施。5内部リンク先は公開HTTP200確認済み。既存CTAの素材・割付・掲載予定先不変。
+- 判断: 新規画像デザインの承認が必要。未承認の公開禁止。
+- 次: 実previewと承認後の本番検証、既存原稿の置き換えは承認後に行う。

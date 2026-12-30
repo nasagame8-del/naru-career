@@ -185,3 +185,6 @@ User requested implementation using the Xserver readability article as reference
 
 ## USER-GROWTH-SECOND-NEW-GRAD-FAILURE-20261230
 優貴の成長SEO・非デザイン変更の自己QA後公開委任に基づき、既存の第二新卒転職失敗記事を同一URLで見直す。確定済み本人の初回転職の記録のみ利用し、架空の書類・面接・質問例は明記。求人選び・面接・条件確認を各既刊へ案内し、断定的な応募件数制限等を修正する。既存画像・CTA素材/割付・共通デザインに変更なし。専用Draft PR、同headのCI/Cloudflare previewと差分・本文/リンク/画像/CTA確認後のPR経由head固定マージ・本番確認を許可する。非公開実測値の公開Git保存、master直接push、Claude起動なし。
+
+## USER-GROWTH-SECOND-NEW-GRAD-FAILURE-IMAGES-20261230
+既存の旧形式記事の必須4画像WebPゲート不成立を解消し、既存NARUスタイルに揃えた本文3枚を追加。既存hero PNGはそのまま、cardは同じ絵の縮小と背景余白で作る。数字や新規事実は画像に含めない。既存CTAクリエイティブ・コホートは不変。デザインのユーザー承認前に本番公開しない。専用PR #385のheadを更新し、同headのCI・実previewを再確認する。
