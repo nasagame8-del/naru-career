@@ -1143,3 +1143,14 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - 変更: content/articles/like-work-but-want-to-leave-company.md の本文に公開済み接客適性記事への自然な案内を1文追加。両handoff記録のみ併せて更新。
 - 新事実なし。既存本文・画像・CTA・検索メタ・日付維持。内部リンク先の公開、最新headのCIと実preview、本番の確認を実施する。
 - 次: 現headのQA後にPR経由マージ、Cloudflare本番確認。リンク先記事の公開後7/14/28日観測を継続。
+
+
+---
+## USER-GROWTH-SECOND-NEW-GRAD-FAILURE-20261230
+- reportId / completedInstructionId: USER-GROWTH-SECOND-NEW-GRAD-FAILURE-20261230
+- status: DRAFT_REVIEW
+- branch: editorial/growth-second-new-grad-failure-20261230
+- 実施: 既存の初回転職体験と、書類・面接・内定後の迷い各段階に対応する具体例・既刊への文脈リンク。表は追加しない。本人の経験と架空例を区別し、採用側の理由を推測で断定しない。応募数上限の一般化を削除した。
+- 変更ファイル: content/articles/second-new-grad-job-change-traps.md とhandoff記録。タイトル、本文、FAQ、更新日を調整。公開日・URL・既存画像・CTAと実験割付は維持。
+- テスト: 同headのCI・Cloudflareプレビュー、本番の本文/リンク/画像/CTA確認待ち。新しい外部事実・求人条件は追加なし。
+- 次: 確定日を記録し公開後7/14/28日で表示・順位・クリックを観測。対照不適の場合因果を断定しない。
