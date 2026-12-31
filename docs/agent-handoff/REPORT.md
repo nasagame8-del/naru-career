@@ -1164,3 +1164,13 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - テスト: 旧headのpreviewは4WebP不足で失敗。4枚追加後に最新headのCI・実プレビューを再実施。5内部リンク先は公開HTTP200確認済み。既存CTAの素材・割付・掲載予定先不変。
 - 判断: 新規画像デザインの承認が必要。未承認の公開禁止。
 - 次: 実previewと承認後の本番検証、既存原稿の置き換えは承認後に行う。
+
+
+---
+## USER-GROWTH-IT-CAREER-FAILURE-LINK-20261231
+- reportId / completedInstructionId: USER-GROWTH-IT-CAREER-FAILURE-LINK-20261231
+- status: DRAFT_REVIEW
+- branch: editorial/growth-it-career-failure-link-20261231
+- 実施：既存IT転職体験談の選考失敗の段落後に立て直し記事への案内1文を追加。新事実・画像・CTA・既存タイトル、日付およびほかの記事不変。
+- 変更ファイル：content/articles/second-new-grad-it-career-change.md と両handoff記録。
+- テスト：最新headのCI、実プレビュー、リンク先・画像・CTA、本番の自己QA。次：公開後7/14/28日測定（リンク先の直近改稿と因果は分離できない）。
