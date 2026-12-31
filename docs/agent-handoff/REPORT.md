@@ -1174,3 +1174,13 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - 実施：既存IT転職体験談の選考失敗の段落後に立て直し記事への案内1文を追加。新事実・画像・CTA・既存タイトル、日付およびほかの記事不変。
 - 変更ファイル：content/articles/second-new-grad-it-career-change.md と両handoff記録。
 - テスト：最新headのCI、実プレビュー、リンク先・画像・CTA、本番の自己QA。次：公開後7/14/28日測定（リンク先の直近改稿と因果は分離できない）。
+
+
+---
+## USER-GROWTH-APPAREL-EC-20261231
+- reportId / completedInstructionId: USER-GROWTH-APPAREL-EC-20261231
+- status: DRAFT_REVIEW
+- branch: editorial/growth-apparel-ec-no-experience-20261231
+- 実施: 企業公式2求人・ハローワーク求人1件（2026-12-31確認）、仕事内容と経験／技能の必須条件、架空商品ページの改善案。旧記事との意図分離、図解3枚とcard1枚。新規事実は一次資料から確認、著者の架空実績なし。
+- テスト: WebP規定寸法・文字・画像目視、Drive原稿・保存画像確認済み。同head CI/preview・内部リンク・実表示を検証する。デザイン未承認につき本番不可。
+- 次: プレビューとユーザー確認、公開日が変わった場合は更新し再QA、承認後本番確認。
