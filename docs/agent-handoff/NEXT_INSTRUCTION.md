@@ -192,3 +192,7 @@ User requested implementation using the Xserver readability article as reference
 
 ## USER-GROWTH-IT-CAREER-FAILURE-LINK-20261231
 ユーザーの成長SEO運用と非デザイン自己QA公開委任に基づき、IT転職体験談から本番公開済の選考段階別の立て直し記事への自然な内部リンク1本を追加する。新規事実・画像・CTA・タイトル・日付変更なし。専用Draft PR・同head CI/Cloudflare実preview・head固定squash merge・本番検証を許可。master直接push・Claude起動なし。
+
+
+## USER-GROWTH-APPAREL-EC-20261231
+継続成長SEO・記事選定委任に基づく、アパレル販売からECに移る前の応募可能性、同一企業の経験者・未経験者向けの条件、店舗業務も含む求人例、自主制作メモの新規記事作成。専用Draft PR・新規画像4枚・同head CI・Cloudflare隔離previewを許可。デザインユーザー承認前は未公開。既存記事・画像・CTA割付・共通デザイン変更なし。非公開GSCやKW調査数字はGitへ記録しない。
