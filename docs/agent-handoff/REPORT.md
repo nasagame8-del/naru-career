@@ -1194,3 +1194,15 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - 実施: 接客業転職ガイドのEC運営節に公開済みアパレルEC記事への本文リンク1本。新しい外部主張なし、既存画像・CTA・タイトル・日付不変。
 - 変更: content/articles/customer-service-career-change.md、両handoff記録。
 - テスト: 同headのCI・実previewと公開状態、画像およびリンクを確認予定。次: 7/14/28日観測。対象新記事の公開と近接するため因果を分離しない。
+
+
+---
+## USER-GROWTH-TURNOVER-CONTAGION-20270101
+- reportId: USER-GROWTH-TURNOVER-CONTAGION-20270101
+- completedInstructionId: USER-GROWTH-TURNOVER-CONTAGION-20270101
+- status: DRAFT_REVIEW
+- branch: editorial/growth-turnover-contagion-20270101
+- 実施：連鎖退職の記事、本人が確認した先に辞めた側と連鎖側を匿名記載、新規図解3枚とcard。一次出典と架空例を分離。既存CTA等不変。
+- テスト：画像4枚のWebP規定寸法・日本語・絵の意味確認。現headのCI、隔離preview・実表示を確認予定。デザイン承認待ち。
+- 変更：新規記事Markdown、4WebP、画像プラン、handoff。
+- 次：PRの確認とデザイン承認の後に本番。公開日調整と7/14/28日観測。
