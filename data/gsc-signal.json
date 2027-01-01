@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-31T02:59:45.553Z",
+  "generatedAt": "2027-01-01T03:07:25.683Z",
   "source": "Google Search Console API via NARU Cloudflare Worker",
   "dataState": "final",
   "privacy": "traffic_metrics_omitted",
   "currentRange": {
-    "startDate": "2026-12-14",
-    "endDate": "2026-12-27"
+    "startDate": "2026-12-15",
+    "endDate": "2026-12-28"
   },
   "previousRange": {
-    "startDate": "2026-11-30",
-    "endDate": "2026-12-13"
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-14"
   },
   "visibleQueryCounts": {
-    "current": 211,
-    "previous": 227,
-    "new": 106
+    "current": 204,
+    "previous": 234,
+    "new": 95
   },
   "positionBuckets": {
     "current": {
-      "top3": 17,
-      "top10": 75,
-      "top20": 117
+      "top3": 19,
+      "top10": 74,
+      "top20": 120
     },
     "previous": {
-      "top3": 16,
+      "top3": 18,
       "top10": 76,
-      "top20": 122
+      "top20": 124
     }
   },
   "querySignals": [
@@ -36,7 +36,7 @@
     },
     {
       "query": "コールセンター 職務経歴書",
-      "positionBand": "4-10",
+      "positionBand": "11-20",
       "signal": "quick_win"
     },
     {
@@ -50,27 +50,17 @@
       "signal": "quick_win"
     },
     {
-      "query": "nec 第二新卒",
-      "positionBand": "4-10",
-      "signal": "quick_win"
-    },
-    {
       "query": "カムバック制度",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "第二新卒 4月入社",
-      "positionBand": "11-20",
-      "signal": "quick_win"
-    },
-    {
-      "query": "今の職場が好き だけど 転職",
+      "query": "nec 第二新卒",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
     {
-      "query": "業務委託 退職 何 日前",
+      "query": "今の職場が好き だけど 転職",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -86,6 +76,16 @@
     },
     {
       "query": "明確な理由とは",
+      "positionBand": "4-10",
+      "signal": "quick_win"
+    },
+    {
+      "query": "第二新卒 4月入社",
+      "positionBand": "11-20",
+      "signal": "quick_win"
+    },
+    {
+      "query": "再就職手当 業務委託",
       "positionBand": "4-10",
       "signal": "quick_win"
     },
@@ -110,8 +110,18 @@
       "signal": "rising"
     },
     {
+      "query": "とらばーゆ 意味",
+      "positionBand": "41+",
+      "signal": "rising"
+    },
+    {
       "query": "アルムナイ 事例",
       "positionBand": "21-40",
+      "signal": "rising"
+    },
+    {
+      "query": "カムバック制度",
+      "positionBand": "4-10",
       "signal": "rising"
     },
     {
@@ -130,45 +140,25 @@
       "signal": "rising"
     },
     {
+      "query": "コールセンター 職務経歴書",
+      "positionBand": "11-20",
+      "signal": "rising"
+    },
+    {
       "query": "コールセンターから 転職",
       "positionBand": "41+",
       "signal": "rising"
     },
     {
-      "query": "コールセンターから転職",
-      "positionBand": "21-40",
-      "signal": "rising"
-    },
-    {
-      "query": "ジョブリターン制度",
-      "positionBand": "21-40",
-      "signal": "rising"
-    },
-    {
-      "query": "バックドア エコノミー",
-      "positionBand": "4-10",
-      "signal": "rising"
-    },
-    {
-      "query": "職務 経歴 書 コールセンター アウトバウンド",
-      "positionBand": "21-40",
+      "query": "コールセンター 転職 有利",
+      "positionBand": "41+",
       "signal": "new"
     }
   ],
   "pageSignals": [
     {
-      "page": "/about",
-      "positionBand": "4-10",
-      "signal": "rising"
-    },
-    {
       "page": "/articles/alumni-hiring",
       "positionBand": "21-40",
-      "signal": "rising"
-    },
-    {
-      "page": "/articles/agent-site-vs-agent-usage",
-      "positionBand": "4-10",
       "signal": "rising"
     },
     {
@@ -183,12 +173,12 @@
     },
     {
       "page": "/articles/second-new-grad-it-offer-acceptance-checks",
-      "positionBand": "11-20",
-      "signal": "new"
+      "positionBand": "4-10",
+      "signal": "rising"
     },
     {
       "page": "/",
-      "positionBand": "21-40",
+      "positionBand": "41+",
       "signal": "rising"
     },
     {
@@ -229,6 +219,16 @@
     {
       "page": "/articles/business-outsourcing-conversion-risk",
       "positionBand": "4-10",
+      "signal": "rising"
+    },
+    {
+      "page": "/articles/call-center-career-change",
+      "positionBand": "41+",
+      "signal": "rising"
+    },
+    {
+      "page": "/articles/call-center-resume",
+      "positionBand": "21-40",
       "signal": "rising"
     }
   ]
