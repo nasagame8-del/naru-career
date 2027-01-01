@@ -200,3 +200,7 @@ User requested implementation using the Xserver readability article as reference
 
 ## USER-GROWTH-APPAREL-EC-LINK-20270101
 成長SEO・非デザイン自己QA公開委任に基づく、接客業転職ガイドのEC運営節から公開済みアパレルEC記事への自然な本文リンク1本。新規事実・既存画像・CTA・タイトル・日付変更なし。専用Draft PR、同head CI・Cloudflare実preview、head固定squash mergeと本番確認を許可する。master直接pushなし。
+
+
+## USER-GROWTH-TURNOVER-CONTAGION-20270101
+ユーザーが退職インフルエンサー関連の記事を希望し、最初の飲食業界の勤務先では先に退職、次のIT/Web勤務先では連鎖側だったと明示。匿名の実体験、2022年Adecco調査と2009年学術研究、架空ケース・残る側の判断と行動、既存パターンの専用4画像を用いた記事Draft PR・隔離Cloudflare previewを許可。企業実名・未確認の退職理由は掲載しない。既存記事・CTA・共通UIは変更しない。デザインの最新head確認・Human Fact Check・CI・previewを満たすまでは公開禁止。公開日が変われば合わせる。非公開検索データはGitに保存しない。
