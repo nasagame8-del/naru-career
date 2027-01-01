@@ -1184,3 +1184,13 @@ PR #15 のマージ / master への push / 本番デプロイ / 実記事生成 
 - 実施: 企業公式2求人・ハローワーク求人1件（2026-12-31確認）、仕事内容と経験／技能の必須条件、架空商品ページの改善案。旧記事との意図分離、図解3枚とcard1枚。新規事実は一次資料から確認、著者の架空実績なし。
 - テスト: WebP規定寸法・文字・画像目視、Drive原稿・保存画像確認済み。同head CI/preview・内部リンク・実表示を検証する。デザイン未承認につき本番不可。
 - 次: プレビューとユーザー確認、公開日が変わった場合は更新し再QA、承認後本番確認。
+
+
+---
+## USER-GROWTH-APPAREL-EC-LINK-20270101
+- reportId / completedInstructionId: USER-GROWTH-APPAREL-EC-LINK-20270101
+- status: DRAFT_REVIEW
+- branch: editorial/growth-apparel-ec-link-20270101
+- 実施: 接客業転職ガイドのEC運営節に公開済みアパレルEC記事への本文リンク1本。新しい外部主張なし、既存画像・CTA・タイトル・日付不変。
+- 変更: content/articles/customer-service-career-change.md、両handoff記録。
+- テスト: 同headのCI・実previewと公開状態、画像およびリンクを確認予定。次: 7/14/28日観測。対象新記事の公開と近接するため因果を分離しない。

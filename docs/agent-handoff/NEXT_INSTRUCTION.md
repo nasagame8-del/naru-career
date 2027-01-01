@@ -196,3 +196,7 @@ User requested implementation using the Xserver readability article as reference
 
 ## USER-GROWTH-APPAREL-EC-20261231
 継続成長SEO・記事選定委任に基づく、アパレル販売からECに移る前の応募可能性、同一企業の経験者・未経験者向けの条件、店舗業務も含む求人例、自主制作メモの新規記事作成。専用Draft PR・新規画像4枚・同head CI・Cloudflare隔離previewを許可。デザインユーザー承認前は未公開。既存記事・画像・CTA割付・共通デザイン変更なし。非公開GSCやKW調査数字はGitへ記録しない。
+
+
+## USER-GROWTH-APPAREL-EC-LINK-20270101
+成長SEO・非デザイン自己QA公開委任に基づく、接客業転職ガイドのEC運営節から公開済みアパレルEC記事への自然な本文リンク1本。新規事実・既存画像・CTA・タイトル・日付変更なし。専用Draft PR、同head CI・Cloudflare実preview、head固定squash mergeと本番確認を許可する。master直接pushなし。
