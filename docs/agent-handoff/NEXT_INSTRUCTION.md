@@ -209,3 +209,8 @@ User requested implementation using the Xserver readability article as reference
 ## USER-GROWTH-TURNOVER-CONTAGION-LINK-ALTERNATE-20270102
 
 継続成長SEO・非デザインの自己QA後公開委任に基づき、短期離職の既刊の『短期離職は本人だけで完結しない』節から連鎖退職記事へ、残る側の読者に役立つ本文内リンク1本を追加する。先行#390は既存画像規格のQA不成立でDraft保留。代替元記事の既存WebP4枚、本文、タイトル、日付、CTA・共通UIを維持し新規事実は加えない。専用Draft PR、最新head CI/Cloudflare実preview・head固定マージ・本番確認を許可。master直接pushなし、QAを回避しない。
+
+
+## USER-GSC-PRIVATE-POSITION-BANDS-20270102
+
+1月回復計画に基づき、その日に取得している現在/前期14日確定Web page×query行の平均順位を1–3、4–10、11–20、21+に分類し、可視行数・表示・クリック・CTRとTop20内外を既存の認可済み非公開Slack日次digestにだけ追加する。順位不明や無効・重複、返却上限、サイト総計との集計粒度差を明記。新規API呼び出しなし、公開gsc-signal.jsonのschema・既存記事・CTA・画像・公開指標は変更しない。合成fixtureの単体/entrypointテスト、専用Draft PRとCI・head固定マージ・既存運用の実行確認を許可。公開Git/ログに実測値を置かない。
