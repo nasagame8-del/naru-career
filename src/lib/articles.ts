@@ -1,4 +1,5 @@
 import { stripAffiliateMarkup } from "./strip-affiliate-markup";
+import { getArticleSearchDescription } from "./seo-editor/article-search-description";
 import { getArticleAd, type ArticleAd } from "./article-ads";
 import fs from "fs";
 import path from "path";
@@ -203,6 +204,8 @@ export type Heading = {
 };
 
 export type Article = ArticleMeta & {
+  /** Search-only description; never replace the article excerpt. */
+  searchDescription?: string;
   contentHtml: string;
   headings: Heading[];
 };
@@ -381,6 +384,7 @@ export async function getArticle(slug: string): Promise<Article> {
     datePublished: data.datePublished ?? "",
     dateModified: data.dateModified ?? "",
     excerpt: data.excerpt ?? "",
+    searchDescription: getArticleSearchDescription(data.searchDescription, data.excerpt ?? ""),
     faq: data.faq ?? [],
     cta_agents: data.cta_agents ?? [],
     note_published: data.note_published ?? false,
