@@ -204,3 +204,8 @@ User requested implementation using the Xserver readability article as reference
 
 ## USER-GROWTH-TURNOVER-CONTAGION-20270101
 ユーザーが退職インフルエンサー関連の記事を希望し、最初の飲食業界の勤務先では先に退職、次のIT/Web勤務先では連鎖側だったと明示。匿名の実体験、2022年Adecco調査と2009年学術研究、架空ケース・残る側の判断と行動、既存パターンの専用4画像を用いた記事Draft PR・隔離Cloudflare previewを許可。企業実名・未確認の退職理由は掲載しない。既存記事・CTA・共通UIは変更しない。デザインの最新head確認・Human Fact Check・CI・previewを満たすまでは公開禁止。公開日が変われば合わせる。非公開検索データはGitに保存しない。
+
+
+## USER-GROWTH-TURNOVER-CONTAGION-LINK-ALTERNATE-20270102
+
+継続成長SEO・非デザインの自己QA後公開委任に基づき、短期離職の既刊の『短期離職は本人だけで完結しない』節から連鎖退職記事へ、残る側の読者に役立つ本文内リンク1本を追加する。先行#390は既存画像規格のQA不成立でDraft保留。代替元記事の既存WebP4枚、本文、タイトル、日付、CTA・共通UIを維持し新規事実は加えない。専用Draft PR、最新head CI/Cloudflare実preview・head固定マージ・本番確認を許可。master直接pushなし、QAを回避しない。

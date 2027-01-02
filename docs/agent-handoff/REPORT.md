@@ -1,3 +1,14 @@
+# USER-GROWTH-TURNOVER-CONTAGION-LINK-ALTERNATE-20270102
+
+- reportId / completedInstructionId: USER-GROWTH-TURNOVER-CONTAGION-LINK-ALTERNATE-20270102
+- status: IMPLEMENTED_PENDING_CI_AND_PREVIEW
+- branch: `editorial/growth-turnover-contagion-link-early-resignation-20270102`
+- 実施内容: `content/articles/new-grad-early-resignation-career-plan.md` の短期離職が周囲に及ぼす影響の節末に既公開の連鎖退職記事への文脈内リンクを追加。1文のみ。既存画像・CTA・タイトル・日付・本文を維持し、新事実なし。先行PR #390は画像規格QA不足のため保留（ゲート変更なし）。
+- 既存WebP4枚と本文3参照、リンク先本番のタイトル・canonicalを確認済み。最新head CI/preview・本番は未完、ゲート通過後のみマージする。
+- 既知の問題: 検索・クリック効果未検証、公開時点を記録し7/14/28日観測する。次の作業はQA・本番確認。
+
+---
+
 # USER-IS-APTITUDE-REWRITE-20261227
 
 - status: REWRITE_PENDING_QA
