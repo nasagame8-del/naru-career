@@ -42,7 +42,7 @@ export async function generateMetadata(props: {
   const article = await getArticle(slug);
   return {
     title: article.title,
-    description: article.excerpt,
+    description: article.searchDescription ?? article.excerpt,
     alternates: {
       canonical: `/articles/${slug}`,
     },
