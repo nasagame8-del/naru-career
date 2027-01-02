@@ -26,7 +26,6 @@ import { getAdditionalReadingPopup, getCareerConsultationOffset } from "@/lib/ca
 import { CareerConsultationArticleEnd, CareerConsultationCard, CareerQuestDateBanner } from "@/components/CareerConsultationCard";
 import { LabeledBox } from "@/components/LabeledBox";
 import { ARTICLE_WIDGETS } from "@/lib/article-widgets";
-import { getArticleSearchDescription } from "@/lib/seo-editor/article-search-description";
 
 export const revalidate = 3600;
 
@@ -43,7 +42,7 @@ export async function generateMetadata(props: {
   const article = await getArticle(slug);
   return {
     title: article.title,
-    description: getArticleSearchDescription(slug, article.excerpt),
+    description: article.searchDescription ?? article.excerpt,
     alternates: {
       canonical: `/articles/${slug}`,
     },
