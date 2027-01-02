@@ -1,3 +1,14 @@
+# USER-GSC-PRIVATE-POSITION-BANDS-20270102
+
+- reportId / completedInstructionId: USER-GSC-PRIVATE-POSITION-BANDS-20270102
+- status: IMPLEMENTED_PENDING_CI
+- branch: `seo/private-page-query-position-bands-20270102`
+- 実施内容: 既存14日Web page×query行の平均順位で境界を区切り、Top20内外、可視行合計、順位不明/除外を非公開日次Slack digestにのみ追加する。追加クエリなし。既存public signalとraw runner-localの処理/公開記事/UI/CTA不変。
+- 変更ファイル: scripts/generate-gsc-daily-snapshot.mjs、src/lib/gsc-page-query-bands.mjs、同test、handoff。合成fixtureで境界・無効/重複・欠測・公開signal非流出を検証予定。CI未実行、実データ/増分クリックは未確認。
+- 判断: QA失敗は修正、不合格のままマージしない。次の認証済み日次実行で非公開digestの出力を確認する。
+
+---
+
 # USER-GROWTH-TURNOVER-CONTAGION-LINK-ALTERNATE-20270102
 
 - reportId / completedInstructionId: USER-GROWTH-TURNOVER-CONTAGION-LINK-ALTERNATE-20270102

@@ -22,6 +22,7 @@ import {
   resolveSearchConsoleAuth,
 } from "./lib/gsc-auth.mjs";
 import { fetchGenerativeAiComparison, generativeAiDigest } from "../src/lib/gsc-generative-ai.mjs";
+import { pageQueryBandDigest } from "../src/lib/gsc-page-query-bands.mjs";
 
 const TMP_DIR = path.join(process.cwd(), "tmp");
 const RAW_PATH = path.join(TMP_DIR, "gsc-daily-snapshot.json");
@@ -250,6 +251,7 @@ function buildSlackText(snapshot, signals) {
     );
   }
 
+  lines.push(...pageQueryBandDigest(snapshot.current14, snapshot.previous14));
   lines.push(...generativeAiDigest(snapshot.generativeAi));
 
   lines.push(
