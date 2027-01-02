@@ -1,3 +1,14 @@
+# USER-GROWTH-TURNOVER-CONTAGION-LINK-20270102
+
+- reportId / completedInstructionId: USER-GROWTH-TURNOVER-CONTAGION-LINK-20270102
+- status: IMPLEMENTED_PENDING_CI_AND_PREVIEW
+- branch: `editorial/growth-turnover-contagion-link-20270102`
+- 差分: `content/articles/vaguely-want-to-quit.md` の人間関係節に既公開 `turnover-contagion` への自然な本文リンクを1件追加。他の本文・タイトル・日付・画像・CTAは不変。新たな事実主張なし。
+- 本番リンク先のタイトル・canonicalを確認済み。PRの最新head CI・実プレビュー・マージ・本番確認は未完、確認後のみ公開する。
+- 既知の問題: 公開直後の新規記事への導線なので、その検索効果は未計測。公開日を固定し観測、因果を断定しない。次の作業は最新head QA・本番検証。
+
+---
+
 # USER-IS-APTITUDE-REWRITE-20261227
 
 - status: REWRITE_PENDING_QA
